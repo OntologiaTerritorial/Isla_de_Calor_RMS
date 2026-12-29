@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=0e17de45f2" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=696f633c6a" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Ir al contenido principal</a>
@@ -54,11 +54,14 @@
         <p>Diagnóstico empírico multiescalar sobre la generación, evolución diurna y nocturna, exposición social y proyección espacial del calor urbano en las 52 comunas de la Región Metropolitana (meteorología 1950–2026, Landsat a 30 m, MODIS día y noche 2000–2026, series NOAA ENOS/SAM/PDO y Censo 2024).</p>
         <div class="author-line"><strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID 0009-0000-5982-8863</a> · <a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.25769693</a> · <a href="https://github.com/OntologiaTerritorial/Isla_de_Calor_RMS" target="_blank" rel="noopener noreferrer">GitHub</a> · Obra complementaria: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a></div>
       </div>
-      <div class="hero-actions no-print">
-        <button type="button" id="btnOpenMapQuick" class="btn btn-sm btn-dark" onclick="irACapitulo('sec2', true, 'sec2MapAnchor')">Mapa regional</button>
-        <button type="button" class="btn btn-sm" onclick="copiarApa()">Copiar cita (APA 7)</button>
-        <button type="button" class="btn-xls btn-sm" onclick="descargarLibroExcelMultihoja()">Excel (.xlsx)</button>
-        <button type="button" class="btn btn-sm" onclick="imprimirLibroCompleto()">Imprimir / PDF</button>
+      <div class="editorial-hero-right no-print">
+        <a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer" class="doi-pill" title="Registro permanente citable en Zenodo (Concept DOI)">DOI · 10.5281/zenodo.25769693 ↗</a>
+        <div class="hero-actions">
+          <button type="button" id="btnOpenMapQuick" class="btn btn-sm btn-dark" onclick="irACapitulo('sec2', true, 'sec2MapAnchor')">Mapa regional</button>
+          <button type="button" class="btn btn-sm" onclick="copiarApa()">Copiar cita (APA 7)</button>
+          <button type="button" class="btn-xls btn-sm" onclick="descargarLibroExcelMultihoja()">Excel (.xlsx)</button>
+          <button type="button" class="btn btn-sm" onclick="imprimirLibroCompleto()">Imprimir / PDF</button>
+        </div>
       </div>
     </div>
   </section>
@@ -88,6 +91,7 @@
           <button type="button" class="mode-btn" data-mode="full" aria-pressed="false" onclick="setViewMode('full')">Todo el texto</button>
         </div>
         <strong>Cobertura empírica:</strong><br/>DMC 1949–2026 + pronóstico 5d · Cubo Data Cube Chile 30 m 1985–2026 (DJF/JJA · 13.227 H3) · MODIS 2000–2026 · NOAA ENOS/SAM/PDO (1950–2026) · Censo 2024 (70.096 mz)
+        <div class="toc-doi-strip"><strong>DOI oficial (Zenodo):</strong><br/><a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25769693</code></a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>
       </div>
             <div class="toc-meta" style="margin-top:0.7rem;">
         <strong>Colaboración humano–IA:</strong> Autoría responsable en dirección científica y validación empírica; apoyo auxiliar de IA en programación y láminas. <a href="datos.html#etica" style="color:var(--cit-navy);font-weight:700;text-decoration:underline;">Nota ético-legal (Datos abiertos) →</a>
@@ -162,6 +166,17 @@
             <li><strong>4. El impacto sanitario se divide entre el golpe térmico diurno y el desgaste nocturno (<a href="#sec6" onclick="irACapitulo('sec6');return false;">Cap. 6</a>):</strong> a escala fina H3 R9 (~9 ha), <strong>400.684 personas</strong> viven en islas críticas <em>HH</em> (76.851 niños y mayores); en la agregación operativa H3 R8 (~64 ha) cruzada con olas DMC, <strong>210.634 personas</strong> habitan sectores de <em>riesgo compuesto</em> y <strong>70.213</strong> de <em>riesgo triple</em> con carga nocturna MODIS ≥ +2,0 °C. De día predomina el riesgo de agotamiento térmico y golpe de calor en polos impermeables; de noche, la falta de enfriamiento impide la recuperación fisiológica y recarga el sistema cardiovascular y renal. La cartera integrada <strong>E3 (22.921,1 ha)</strong> estima −0,958 °C, pero en una cuenca seca exige especies xerófilas/nativas y techos fríos.</li>
             <li><strong>5. Anticipación verificable y cierre del recorrido 2013–2026 (<a href="#sec7" onclick="irACapitulo('sec7');return false;">Caps. 7 y 8</a>):</strong> la susceptibilidad de coalescencia en el borde del Gran Santiago (<strong>13.259,6 ha</strong>; ROC-AUC = 0,950) se acopla a la <strong>ventana sinóptica vigente 29 dic. 2026 – 2 ene. 2027</strong> (7/20 olas diurnas y <strong>18/20 rachas nocturnas ≥ P90</strong>) y al boletín estacional NOAA. El Capítulo 8 sintetiza las decisiones por actor con confianza calibrada IPCC y cierra el balance desde la tesis de 2013.</li>
           </ul>
+
+          <div class="cite-doi-box" aria-label="Citación oficial y DOI persistente en Zenodo">
+            <div style="flex:1 1 420px;min-width:0;">
+              <strong style="font-size:0.78rem;color:var(--cit-navy);text-transform:uppercase;letter-spacing:0.04em;">Citación oficial y archivado persistente (Zenodo · Licencia CC BY 4.0)</strong>
+              <p>Treimun Ríos, J. (2026). <em>Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición Censo 2024 y pronóstico espacial</em> [Software y conjunto de datos]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer"><strong>https://doi.org/10.5281/zenodo.25769693</strong></a></p>
+            </div>
+            <div class="no-print" style="display:flex;gap:0.4rem;flex-wrap:wrap;flex-shrink:0;">
+              <button type="button" class="btn btn-sm btn-navy" onclick="copiarApa()">Copiar cita APA 7</button>
+              <a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Ver en Zenodo ↗</a>
+            </div>
+          </div>
 
           <div class="flow-spine-box" aria-label="Hilo conductor principal del observatorio a través de sus escalas">
             <div class="flow-spine-head">Hilo conductor del observatorio: cómo se encadenan las escalas espaciales y temporales</div>
@@ -1851,7 +1866,7 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>window.CIT_OVERLAY_V = '20261226v24';</script>
-  <script src="assets/observatorio_data.js?v=d18efe5c5e"></script>
+  <script src="assets/observatorio_data.js?v=6b4609ca2b"></script>
   <script src="assets/observatorio_enos_ipcc_data.js?v=b0cae1263e"></script>
   <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
   <script src="assets/cit_ui_kit.js?v=6af54a580d"></script>

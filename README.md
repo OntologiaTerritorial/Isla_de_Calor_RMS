@@ -8,6 +8,7 @@ Desarrollado por **John Treimun Ríos**, Geógrafo e Investigador Territorial Ap
 
 > **Sitio web (GitHub Pages):** **[https://ontologiaterritorial.github.io/Isla_de_Calor_RMS/](https://ontologiaterritorial.github.io/Isla_de_Calor_RMS/)**  
 > **DOI citable (Zenodo):** **[https://doi.org/10.5281/zenodo.25769693](https://doi.org/10.5281/zenodo.25769693)** (Concept DOI · versión `v1.0.0`: [`10.5281/zenodo.25769694`](https://doi.org/10.5281/zenodo.25769694))  
+> **Video resumen (`36 s · 1080p`):** [`media/observatorio_isla_calor_rms_linkedin.mp4`](media/observatorio_isla_calor_rms_linkedin.mp4)  
 > **Infraestructura de procesamiento satelital:** **[Data Cube Chile](https://datacubechile.cl/)** (iniciativa científica de la Universidad Adolfo Ibáñez, Data Observatory y CSIRO Chile)  
 > **Marco teórico vinculado:** [Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad (Tomo I)](https://zenodo.org/records/17444604) (`doi:10.5281/zenodo.17444604`)
 
@@ -29,7 +30,7 @@ A partir de una tesis de pregrado de 2013 en Antofagasta, esta investigación re
 | **Visor H3** | [`visor.html`](visor.html) | Diagnóstico histórico retrospectivo (`1985–2026`) sobre `13.227` hexágonos [H3](https://h3geo.org/) (`~64 ha/celda`), temperatura ajustada a `520 m`, cubo [Data Cube Chile](https://datacubechile.cl/) de `42 años`, comparación `A vs. B`, ficha comunal y Excel (`.xlsx`). |
 | **Olas de calor** | [`olas.html`](olas.html) | Laboratorio guiado en 4 bandas: 5 estaciones oficiales DMC (`1961–2025`), efecto línea base móvil (`+1,11 °C`), sinergia nocturna CLUHI (`+0,58 °C` diurnas / `+1,98 °C` nocturnas), respuesta satelital sin tendencia (42 años), riesgo compuesto Censo 2024 y ventana sinóptica vigente de 5 días. |
 | **Monografía** | [`monografia.html`](monografia.html) | Obra completa guiada por preguntas en `4` partes (`Prólogo` + `9` capítulos) con gráficos Plotly, mapas Leaflet (`Mapas 2.1, 3.1, 5.1 y 7.1`), ecuaciones KaTeX, **`Sección 3.4` de islas de frío**, salud pública día vs. noche (`Sección 6.1`) y `81` referencias APA 7. |
-| **Datos abiertos** | [`datos.html`](datos.html) | Libro Excel multihoja, contornos GeoJSON, `36` matrices CSV en UTF-8, diccionario técnico filtrable de `45` variables, trazabilidad en [Data Cube Chile](https://datacubechile.cl/) y declaración ético-legal humano–IA (`#etica`). |
+| **Datos abiertos** | [`datos.html`](datos.html) | Libro Excel multihoja, contornos GeoJSON, `36` matrices CSV en UTF-8, video resumen Full HD (`MP4`), diccionario técnico filtrable de `45` variables, trazabilidad en [Data Cube Chile](https://datacubechile.cl/) y declaración ético-legal humano–IA (`#etica`). |
 
 ---
 
@@ -55,7 +56,7 @@ El flujo [`.github/workflows/actualizar_datos.yml`](.github/workflows/actualizar
 
 - **Licencia:** Esta obra (monografía, visualizaciones, conjuntos de datos abiertos y scripts de publicación) se distribuye bajo licencia **[Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE)** (`CC-BY-4.0`). Puede compartirse y adaptarse libremente citando la autoría original.
 - **Metadatos de citación:** Disponibles en formato estándar [`CITATION.cff`](CITATION.cff) (botón *Cite this repository* en GitHub) y [`.zenodo.json`](.zenodo.json) para archivado persistente con DOI en Zenodo.
-- **Cita sugerida (APA 7):** Treimun Ríos, J. (2026). *Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición Censo 2024 y pronóstico espacial* (Versión 1.0.0) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25769693
+- **Cita sugerida (APA 7):** Treimun Ríos, J. (2026). *Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición Censo 2024 y pronóstico espacial* (Versión 1.0.1) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25769693
 
 ---
 
