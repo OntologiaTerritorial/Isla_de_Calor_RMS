@@ -1,0 +1,13 @@
+﻿variable,condicion,n_ola,n_basal,med_basal_c,med_ola_c,delta_med_c,ic95_inf_c,ic95_sup_c,p95_basal_c,p95_ola_c,cliffs_delta,p_mann_whitney
+"CLUHI madrugada (00–05 h, 520 m)",Ola diurna (HW_TX ≥ 3 d),95,758,2.031,2.607,0.575,0.337,0.828,7.02,7.94,0.306,1e-06
+"CLUHI madrugada (00–05 h, 520 m)",Ola nocturna (HW_TN ≥ 3 n),36,758,2.031,4.011,1.98,-0.54,4.088,7.02,7.94,0.206,0.037062
+"CLUHI madrugada (00–05 h, 520 m)",Ola compuesta (TXdTNd ≥ 3 d),11,758,2.031,2.331,0.299,-1.977,3.887,7.02,7.22,0.09,0.609611
+CLUHI temperatura mínima (520 m),Ola diurna (HW_TX ≥ 3 d),95,758,1.589,2.368,0.779,0.317,0.973,6.8,8.0,0.274,1.4e-05
+CLUHI temperatura mínima (520 m),Ola nocturna (HW_TN ≥ 3 n),36,758,1.589,3.594,2.004,-0.346,4.062,6.8,7.59,0.261,0.008068
+CLUHI temperatura mínima (520 m),Ola compuesta (TXdTNd ≥ 3 d),11,758,1.589,2.527,0.937,-1.02,4.264,6.8,7.22,0.185,0.293105
+CLUHI media diaria (520 m),Ola diurna (HW_TX ≥ 3 d),95,758,1.44,1.73,0.289,0.113,0.489,5.14,5.53,0.227,0.000297
+CLUHI media diaria (520 m),Ola nocturna (HW_TN ≥ 3 n),36,758,1.44,2.641,1.2,-0.304,2.722,5.14,5.42,0.191,0.052059
+CLUHI media diaria (520 m),Ola compuesta (TXdTNd ≥ 3 d),11,758,1.44,1.502,0.061,-1.925,2.555,5.14,4.8,-0.018,0.918331
+CLUHI máxima diaria (520 m),Ola diurna (HW_TX ≥ 3 d),95,758,1.393,1.444,0.051,-0.202,0.481,4.38,3.93,0.066,0.297178
+CLUHI máxima diaria (520 m),Ola nocturna (HW_TN ≥ 3 n),36,758,1.393,1.839,0.446,-0.801,1.326,4.38,3.97,0.091,0.356986
+CLUHI máxima diaria (520 m),Ola compuesta (TXdTNd ≥ 3 d),11,758,1.393,0.518,-0.875,-2.443,0.705,4.38,3.16,-0.295,0.092914

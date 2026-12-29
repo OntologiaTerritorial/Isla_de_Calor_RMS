@@ -1,0 +1,7 @@
+﻿temporada,zona_radial,area_ha,suhi_fin_c,vel_intra_42y_c_dec,acel_42y_c_dec2,jerk_max_42y,anio_pettitt_med,delta_pettitt_c
+INVIERNO_JJA,1_Halo_-300_0m,20976.3,0.39,0.15,0.29,3.98,2006,0.24
+INVIERNO_JJA,2_Borde_0_150m,5401.8,2.97,0.51,0.47,4.37,2007,1.08
+INVIERNO_JJA,3_Corona_150_450m,1191.0,3.66,0.61,0.63,4.86,2010,1.16
+INVIERNO_JJA,4_Interior_gt450m,57.3,3.17,0.63,0.56,4.11,2002,0.98
+INVIERNO_JJA,5_Archipielago_interno_ge2c,7572.3,3.04,0.52,0.49,4.41,2007,1.09
+INVIERNO_JJA,6_Maximos_ge4c,1428.0,5.41,0.77,0.69,5.21,2010,1.55

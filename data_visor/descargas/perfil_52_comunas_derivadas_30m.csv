@@ -1,0 +1,53 @@
+﻿cod_com,nom_com,dominio_eval,n_px_eval,ha_eval,suhi_23_25_c,vel_suhi_c_dec,vel_intra_c_dec,acel_c_dec2,jerk_max,dist_4d,contraste_300m_abs_c,pend_temp_t_ndvi_01,anio_quiebre_modal,pct_nucleo_sat,pct_frente_shock,pct_enfr_oasis,fase_cinematica,pend_esp_ndvi_01_med,contraste_300m_med
+13605,PEÑAFLOR,Urbano 30 m,12517,1126.5,1.82,0.1,1.25,3.28,1.55,1.47,0.54,0.34,2021,3.4,55.4,19.8,Frente en expansión acelerada,-0.76,0.7
+13604,PADRE HURTADO,Urbano 30 m,13480,1213.2,1.87,0.16,1.3,1.64,1.58,2.07,0.58,-0.04,2021,5.1,47.5,20.3,Frente en expansión acelerada,-0.74,0.71
+13118,MACUL,Urbano 30 m,12574,1131.7,2.28,-0.75,0.39,1.27,2.61,1.13,0.64,2.15,2016,17.6,39.0,6.7,Frente en expansión acelerada,-0.08,0.62
+13110,LA FLORIDA,Urbano 30 m,40678,3661.0,1.71,-0.59,0.55,-3.02,2.62,1.27,0.61,1.22,2020,8.9,35.0,18.0,Frente en expansión acelerada,-0.12,0.58
+13120,ÑUÑOA,Urbano 30 m,16320,1468.8,1.02,-0.66,0.48,6.18,2.36,1.23,0.53,1.83,2017,6.3,33.9,28.0,Frente en expansión acelerada,-0.12,0.48
+13502,ALHUÉ,Urbano 30 m,3354,301.9,1.54,0.17,1.31,2.75,1.52,1.41,0.64,0.54,2017,5.8,33.1,42.9,Frente en expansión acelerada,-1.42,0.89
+13403,CALERA DE TANGO,Urbano 30 m,2696,242.6,0.47,0.03,1.17,4.8,1.46,1.61,0.53,0.37,2020,0.2,32.8,49.7,Frente en expansión acelerada,-0.71,0.73
+13302,LAMPA,Urbano 30 m,29624,2666.2,3.84,-1.12,0.02,4.65,1.79,1.91,0.68,0.92,2024,37.9,30.8,12.5,Frente en expansión acelerada,-0.75,0.74
+13603,ISLA DE MAIPO,Urbano 30 m,8812,793.1,0.17,0.64,1.79,-0.03,1.97,1.69,0.62,-0.39,2021,1.1,30.7,62.3,Frente en expansión acelerada,-1.0,0.88
+13501,MELIPILLA,Urbano 30 m,21281,1915.3,0.86,-0.21,0.93,4.77,1.9,1.57,0.75,-0.02,2023,1.9,29.6,46.3,Frente en expansión acelerada,-1.13,0.86
+13122,PEÑALOLÉN,Urbano 30 m,31585,2842.7,1.21,-0.59,0.55,0.72,2.71,1.3,0.63,1.33,2017,4.9,28.7,29.7,Frente en expansión acelerada,-0.23,0.6
+13404,PAINE,Urbano 30 m,16593,1493.4,0.58,0.32,1.46,-0.76,1.59,1.54,0.6,-0.03,2019,1.0,28.0,57.7,Frente en expansión acelerada,-0.97,0.78
+13113,LA REINA,Urbano 30 m,19262,1733.6,0.74,-0.31,0.83,4.81,3.1,1.13,0.55,1.72,2017,4.3,26.8,54.9,Frente en expansión acelerada,-0.29,0.56
+13123,PROVIDENCIA,Urbano 30 m,13814,1243.3,0.73,-0.46,0.68,6.92,2.59,1.01,0.51,1.72,2017,2.2,26.7,37.7,Frente en expansión acelerada,-0.16,0.49
+13601,TALAGANTE,Urbano 30 m,10332,929.9,0.97,-0.59,0.55,3.1,1.9,1.76,0.54,0.17,2021,3.8,26.1,34.3,Frente en expansión acelerada,-0.67,0.7
+13401,SAN BERNARDO,Urbano 30 m,57592,5183.3,2.42,-0.81,0.33,1.75,1.97,1.81,0.71,0.62,2020,27.3,23.5,20.5,Frente en expansión acelerada,-0.57,0.74
+13303,TILTIL,Urbano 30 m,6505,585.4,4.56,-1.42,-0.28,7.31,2.41,1.54,0.75,0.91,2020,46.6,22.1,22.1,Frente en expansión acelerada,-0.72,0.88
+13107,HUECHURABA,Urbano 30 m,21041,1893.7,1.8,-0.86,0.28,2.02,2.9,1.34,0.71,0.98,2016,21.9,21.9,26.9,Transición periurbana o mixta,-0.24,0.78
+13402,BUIN,Urbano 30 m,22336,2010.2,0.86,-0.38,0.77,0.77,1.42,1.77,0.61,0.14,2021,5.9,20.8,41.9,Frente en expansión acelerada,-0.76,0.72
+13503,CURACAVÍ,Urbano 30 m,4572,411.5,0.19,-0.2,0.94,0.58,2.09,1.34,0.6,-0.16,2019,1.7,20.6,51.4,Frente en expansión acelerada,-1.63,0.99
+13102,CERRILLOS,Urbano 30 m,16914,1522.3,3.74,-1.38,-0.24,3.92,1.72,1.54,0.65,1.08,2021,43.3,20.3,11.5,Núcleo cálido sostenido,0.02,0.62
+13105,EL BOSQUE,Urbano 30 m,14099,1268.9,2.31,-1.11,0.03,0.69,1.92,1.29,0.48,1.32,2021,28.2,19.8,2.4,Transición periurbana o mixta,0.21,0.46
+13201,PUENTE ALTO,Urbano 30 m,73899,6650.9,2.02,-1.27,-0.13,-1.84,3.09,1.68,0.77,0.87,2017,24.7,19.8,22.0,Transición periurbana o mixta,-0.1,0.73
+13119,MAIPÚ,Urbano 30 m,56574,5091.7,2.72,-1.13,0.01,2.9,1.89,1.32,0.54,1.13,2021,27.8,19.2,14.0,Transición periurbana o mixta,-0.55,0.63
+13129,SAN JOAQUÍN,Urbano 30 m,9559,860.3,2.48,-1.2,-0.06,5.04,2.36,1.27,0.54,2.43,2021,20.0,17.7,5.0,Transición periurbana o mixta,0.06,0.58
+13130,SAN MIGUEL,Urbano 30 m,9405,846.4,2.08,-1.15,-0.01,6.46,2.44,1.32,0.57,2.48,2021,16.8,17.4,6.9,Transición periurbana o mixta,-0.13,0.59
+13301,COLINA,Urbano 30 m,41645,3748.0,3.46,-1.97,-0.83,3.25,2.53,2.33,0.79,0.46,2017,34.5,17.3,35.1,Núcleo cálido consolidado en convergencia,-0.52,0.81
+13108,INDEPENDENCIA,Urbano 30 m,7096,638.6,2.52,-1.24,-0.1,10.98,2.41,1.32,0.64,2.52,2020,24.0,17.2,4.6,Transición periurbana o mixta,0.11,0.61
+13128,RENCA,Urbano 30 m,23644,2128.0,3.31,-1.47,-0.33,3.69,2.34,2.16,0.76,0.37,2020,30.5,17.1,26.4,Núcleo cálido sostenido,-0.03,0.7
+13112,LA PINTANA,Urbano 30 m,31608,2844.7,1.22,-1.67,-0.53,-2.18,2.73,2.13,0.68,0.1,2020,16.5,16.4,34.1,Corredor con moderación relativa,-0.24,0.68
+13104,CONCHALÍ,Urbano 30 m,10597,953.7,2.79,-1.33,-0.19,3.31,2.65,1.1,0.46,2.46,2016,41.4,15.1,3.8,Transición periurbana o mixta,0.06,0.44
+13202,PIRQUE,Urbano 30 m,9168,825.1,0.75,-1.79,-0.65,-6.2,2.88,1.93,0.78,0.2,2021,7.6,14.6,64.1,Corredor con moderación relativa,-0.79,0.75
+13125,QUILICURA,Urbano 30 m,42594,3833.5,4.16,-1.51,-0.36,7.12,1.91,1.85,0.85,0.73,2020,46.7,14.0,23.1,Núcleo cálido consolidado en convergencia,-0.15,0.75
+13114,LAS CONDES,Urbano 30 m,37720,3394.8,0.55,-1.1,0.04,4.11,3.21,1.14,0.57,2.06,2016,4.2,13.7,53.7,Transición periurbana o mixta,-0.2,0.54
+13101,SANTIAGO,Urbano 30 m,21886,1969.7,2.07,-1.28,-0.14,6.59,2.96,1.29,0.61,2.14,2017,22.2,13.0,13.5,Transición periurbana o mixta,-0.09,0.61
+13127,RECOLETA,Urbano 30 m,15385,1384.6,1.47,-1.21,-0.07,8.22,2.66,1.1,0.59,2.33,2020,17.3,12.8,22.7,Transición periurbana o mixta,-0.07,0.57
+13106,ESTACIÓN CENTRAL,Urbano 30 m,14108,1269.7,3.11,-1.6,-0.46,7.72,2.15,1.44,0.6,1.95,2023,36.8,11.1,12.7,Núcleo cálido sostenido,-0.02,0.53
+13132,VITACURA,Urbano 30 m,22896,2060.6,0.66,-0.91,0.23,4.85,3.15,1.01,0.61,1.72,2018,5.4,10.5,46.8,Transición periurbana o mixta,-0.25,0.56
+13504,MARÍA PINTO,Urbano 30 m,4457,401.1,-0.43,-0.38,0.76,9.87,2.36,1.61,0.67,0.04,2019,0.6,9.3,85.3,Frente en expansión acelerada,-1.22,0.82
+13116,LO ESPEJO,Urbano 30 m,7980,718.2,2.84,-1.46,-0.32,5.69,1.98,1.31,0.48,1.94,2021,37.8,8.7,3.2,Núcleo cálido sostenido,0.11,0.42
+13121,PEDRO AGUIRRE CERDA,Urbano 30 m,8310,747.9,2.37,-1.75,-0.61,4.07,1.97,1.44,0.49,2.14,2021,37.3,8.6,8.8,Corredor con moderación relativa,0.15,0.42
+13111,LA GRANJA,Urbano 30 m,9704,873.4,1.82,-1.73,-0.59,-4.81,2.72,1.44,0.62,2.76,2021,43.9,8.5,4.9,Corredor con moderación relativa,0.34,0.57
+13109,LA CISTERNA,Urbano 30 m,9796,881.6,2.21,-1.29,-0.15,1.86,1.89,1.21,0.45,2.07,2021,19.4,7.8,2.5,Transición periurbana o mixta,-0.04,0.42
+13117,LO PRADO,Urbano 30 m,6308,567.7,2.6,-1.48,-0.34,7.49,2.07,1.25,0.51,2.67,2021,28.5,7.8,2.8,Transición periurbana o mixta,0.16,0.46
+13115,LO BARNECHEA,Urbano 30 m,19293,1736.4,0.44,-1.3,-0.16,6.22,3.21,1.34,0.7,1.67,2017,5.4,7.3,70.1,Transición periurbana o mixta,-0.36,0.65
+13124,PUDAHUEL,Urbano 30 m,19620,1765.8,2.68,-2.05,-0.9,4.35,1.96,1.69,0.54,1.33,2021,46.5,6.8,18.2,Corredor con moderación relativa,-0.54,0.85
+13602,EL MONTE,Urbano 30 m,12416,1117.4,-1.09,-0.4,0.74,10.36,1.49,1.58,0.53,0.11,2021,0.0,6.7,87.3,Frente en expansión acelerada,-0.75,0.65
+13126,QUINTA NORMAL,Urbano 30 m,11524,1037.2,2.56,-1.57,-0.43,8.96,2.21,1.29,0.47,2.49,2017,33.3,6.1,6.4,Corredor con moderación relativa,-0.06,0.44
+13103,CERRO NAVIA,Urbano 30 m,10787,970.8,2.82,-1.83,-0.69,9.16,2.11,1.8,0.46,2.14,2020,43.2,5.7,13.8,Núcleo cálido sostenido,-0.08,0.43
+13203,SAN JOSÉ DE MAIPO,Urbano 30 m,3127,281.4,-1.23,-1.2,-0.06,2.0,2.33,1.17,0.65,1.26,2021,0.9,3.6,78.3,Transición periurbana o mixta,0.0,0.85
+13131,SAN RAMÓN,Urbano 30 m,6023,542.1,1.86,-2.11,-0.96,-0.48,2.97,1.53,0.47,3.53,2021,63.3,2.9,5.1,Corredor con moderación relativa,0.2,0.47
+13505,SAN PEDRO,Piso comunal (≤900 m),862005,77580.4,-0.36,-1.04,0.1,-0.06,1.9,1.76,0.81,-1.01,2024,0.0,2.6,0.0,Transición periurbana o mixta,-1.21,0.79

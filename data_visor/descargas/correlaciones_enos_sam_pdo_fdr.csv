@@ -1,0 +1,65 @@
+﻿indice,col_idx,variable,col_var,n,rho_spearman,r_pearson,p_valor,q_fdr,sig_fdr05
+ONI JJA (mismo año),oni_jja_cur,TN90p noches cálidas (1961–2023),tn90p,63,0.488,0.49,5e-05,0.0032,True
+ONI JJA (mismo año),oni_jja_cur,Tmáx media DJF (QN),qn_tmax_c,38,0.434,0.378,0.00648,0.20736,False
+Niño 1+2 DJF,nino12_djf,TN90p noches cálidas (1961–2023),tn90p,63,0.266,0.233,0.03517,0.55477,False
+Niño 1+2 DJF,nino12_djf,Días ola de calor DJF (QN),qn_dias_hw_tx,38,0.318,0.228,0.05201,0.55477,False
+PDO DJF,pdo_djf,TN90p noches cálidas (1961–2023),tn90p,63,0.253,0.262,0.04551,0.55477,False
+PDO DJF,pdo_djf,TST* urbana 520 m (30 m),tst_urbano_p50_c,38,-0.344,-0.31,0.03454,0.55477,False
+PDO DJF,pdo_djf,"Oasis frescos ≤−1,5 °C (ha)",oasis_area_ha,38,0.29,0.291,0.07761,0.62088,False
+ONI JJA (mismo año),oni_jja_cur,Días ola de calor DJF (QN),qn_dias_hw_tx,38,0.298,0.334,0.0688,0.62088,False
+SAM/AAO DJF,sam_djf,WSDI anual (1961–2023),wsdi,45,0.251,0.296,0.09681,0.65751,False
+PDO DJF,pdo_djf,Envolvente cálida ≥+2 °C (ha),env_area_ha,38,-0.261,-0.229,0.11301,0.65751,False
+ONI DJF,oni_djf,Días ola de calor DJF (QN),qn_dias_hw_tx,38,0.264,0.212,0.10906,0.65751,False
+SAM/AAO DJF,sam_djf,Envolvente cálida ≥+2 °C (ha),env_area_ha,38,0.231,0.226,0.16252,0.69342,False
+SAM/AAO JJA,sam_jja_cur,Días ola de calor DJF (QN),qn_dias_hw_tx,38,0.233,0.185,0.15993,0.69342,False
+SAM/AAO DJF,sam_djf,TST* urbana 520 m (30 m),tst_urbano_p50_c,38,0.246,0.252,0.13712,0.69342,False
+SAM/AAO DJF,sam_djf,"Oasis frescos ≤−1,5 °C (ha)",oasis_area_ha,38,-0.233,-0.212,0.15847,0.69342,False
+RONI DJF,roni_djf,Envolvente cálida ≥+2 °C (ha),env_area_ha,37,-0.212,-0.141,0.20767,0.69541,False
+ONI JJA (mismo año),oni_jja_cur,WSDI anual (1961–2023),wsdi,63,0.151,0.221,0.23607,0.69541,False
+SAM/AAO JJA,sam_jja_cur,Tmáx media DJF (QN),qn_tmax_c,38,0.192,0.127,0.24918,0.69541,False
+SAM/AAO DJF,sam_djf,TN90p noches cálidas (1961–2023),tn90p,45,-0.166,-0.16,0.27489,0.69541,False
+SAM/AAO DJF,sam_djf,SUHI urbana vs. irrigado,suhi_urb_vs_irrig_c,38,0.179,0.185,0.28251,0.69541,False
+RONI DJF,roni_djf,"Oasis frescos ≤−1,5 °C (ha)",oasis_area_ha,37,0.214,0.173,0.20276,0.69541,False
+Niño 1+2 DJF,nino12_djf,Tmáx media DJF (QN),qn_tmax_c,38,0.192,0.072,0.24885,0.69541,False
+RONI DJF,roni_djf,TST* urbana 520 m (30 m),tst_urbano_p50_c,37,-0.194,-0.131,0.25106,0.69541,False
+PDO DJF,pdo_djf,Tmáx media DJF (QN),qn_tmax_c,38,-0.181,-0.23,0.27622,0.69541,False
+SAM/AAO JJA,sam_jja_cur,"Oasis frescos ≤−1,5 °C (ha)",oasis_area_ha,38,-0.193,-0.152,0.2448,0.69541,False
+SAM/AAO JJA,sam_jja_cur,TN90p noches cálidas (1961–2023),tn90p,45,0.17,0.092,0.2646,0.69541,False
+ONI DJF,oni_djf,Tmáx media DJF (QN),qn_tmax_c,38,0.167,0.112,0.3163,0.71894,False
+ONI DJF,oni_djf,TN90p noches cálidas (1961–2023),tn90p,63,0.126,0.165,0.32577,0.71894,False
+SAM/AAO JJA,sam_jja_cur,WSDI anual (1961–2023),wsdi,45,0.156,0.125,0.30587,0.71894,False
+RONI DJF,roni_djf,TN90p noches cálidas (1961–2023),tn90p,63,0.115,0.14,0.36827,0.7603,False
+SAM/AAO DJF,sam_djf,Días ola de calor DJF (QN),qn_dias_hw_tx,38,0.15,0.058,0.36746,0.7603,False
+SAM/AAO JJA,sam_jja_cur,TST* urbana 520 m (30 m),tst_urbano_p50_c,38,0.141,0.114,0.39831,0.79662,False
+RONI DJF,roni_djf,Días ola de calor DJF (QN),qn_dias_hw_tx,37,0.131,0.083,0.43941,0.82171,False
+ONI JJA (t−1),oni_jja_prev,Días ola de calor DJF (QN),qn_dias_hw_tx,38,0.126,0.094,0.44937,0.82171,False
+ONI JJA (mismo año),oni_jja_cur,TST* urbana 520 m (30 m),tst_urbano_p50_c,38,0.132,0.18,0.43,0.82171,False
+SAM/AAO DJF,sam_djf,Tmáx media DJF (QN),qn_tmax_c,38,0.121,0.076,0.468,0.832,False
+Niño 1+2 DJF,nino12_djf,WSDI anual (1961–2023),wsdi,63,0.061,0.059,0.63574,0.88842,False
+RONI DJF,roni_djf,WSDI anual (1961–2023),wsdi,63,-0.066,-0.02,0.60636,0.88842,False
+RONI DJF,roni_djf,SUHI urbana vs. irrigado,suhi_urb_vs_irrig_c,37,-0.104,-0.085,0.53896,0.88842,False
+ONI DJF,oni_djf,WSDI anual (1961–2023),wsdi,63,0.064,0.118,0.61925,0.88842,False
+PDO DJF,pdo_djf,SUHI urbana vs. irrigado,suhi_urb_vs_irrig_c,38,-0.092,-0.086,0.58398,0.88842,False
+PDO DJF,pdo_djf,Días ola de calor DJF (QN),qn_dias_hw_tx,38,-0.079,-0.078,0.63855,0.88842,False
+ONI JJA (mismo año),oni_jja_cur,Envolvente cálida ≥+2 °C (ha),env_area_ha,38,0.087,0.124,0.60167,0.88842,False
+ONI JJA (t−1),oni_jja_prev,Tmáx media DJF (QN),qn_tmax_c,38,0.094,0.026,0.57317,0.88842,False
+ONI JJA (t−1),oni_jja_prev,WSDI anual (1961–2023),wsdi,63,-0.061,0.013,0.63513,0.88842,False
+Niño 1+2 DJF,nino12_djf,"Oasis frescos ≤−1,5 °C (ha)",oasis_area_ha,38,-0.079,-0.029,0.63774,0.88842,False
+ONI JJA (t−1),oni_jja_prev,"Oasis frescos ≤−1,5 °C (ha)",oasis_area_ha,38,0.075,0.045,0.65369,0.89013,False
+SAM/AAO JJA,sam_jja_cur,SUHI urbana vs. irrigado,suhi_urb_vs_irrig_c,38,-0.071,-0.047,0.67276,0.89701,False
+ONI JJA (mismo año),oni_jja_cur,"Oasis frescos ≤−1,5 °C (ha)",oasis_area_ha,38,-0.06,-0.149,0.72256,0.93741,False
+ONI JJA (t−1),oni_jja_prev,SUHI urbana vs. irrigado,suhi_urb_vs_irrig_c,38,0.057,-0.043,0.73235,0.93741,False
+ONI DJF,oni_djf,Envolvente cálida ≥+2 °C (ha),env_area_ha,38,-0.048,-0.014,0.77656,0.97451,False
+Niño 1+2 DJF,nino12_djf,Envolvente cálida ≥+2 °C (ha),env_area_ha,38,0.037,0.06,0.82601,0.97897,False
+ONI DJF,oni_djf,SUHI urbana vs. irrigado,suhi_urb_vs_irrig_c,38,-0.04,-0.032,0.80978,0.97897,False
+ONI JJA (t−1),oni_jja_prev,TN90p noches cálidas (1961–2023),tn90p,63,-0.029,0.016,0.82305,0.97897,False
+RONI DJF,roni_djf,Tmáx media DJF (QN),qn_tmax_c,37,0.001,-0.043,0.99333,0.99333,False
+ONI DJF,oni_djf,TST* urbana 520 m (30 m),tst_urbano_p50_c,38,-0.004,0.044,0.98231,0.99333,False
+ONI JJA (t−1),oni_jja_prev,Envolvente cálida ≥+2 °C (ha),env_area_ha,38,-0.005,-0.075,0.97607,0.99333,False
+ONI JJA (t−1),oni_jja_prev,TST* urbana 520 m (30 m),tst_urbano_p50_c,38,0.02,0.018,0.905,0.99333,False
+Niño 1+2 DJF,nino12_djf,SUHI urbana vs. irrigado,suhi_urb_vs_irrig_c,38,-0.011,0.014,0.94957,0.99333,False
+Niño 1+2 DJF,nino12_djf,TST* urbana 520 m (30 m),tst_urbano_p50_c,38,-0.025,0.012,0.88334,0.99333,False
+ONI DJF,oni_djf,"Oasis frescos ≤−1,5 °C (ha)",oasis_area_ha,38,0.007,-0.013,0.96775,0.99333,False
+ONI JJA (mismo año),oni_jja_cur,SUHI urbana vs. irrigado,suhi_urb_vs_irrig_c,38,0.02,0.051,0.90294,0.99333,False
+SAM/AAO JJA,sam_jja_cur,Envolvente cálida ≥+2 °C (ha),env_area_ha,38,0.013,0.004,0.93608,0.99333,False
+PDO DJF,pdo_djf,WSDI anual (1961–2023),wsdi,63,-0.013,-0.026,0.92143,0.99333,False

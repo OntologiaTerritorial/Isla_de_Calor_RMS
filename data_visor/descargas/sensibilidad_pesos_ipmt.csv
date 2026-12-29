@@ -1,0 +1,8 @@
+﻿escenario,rho_spearman_vs_base,p_valor,solapamiento_top15,pct_top15_estable
+Base (40/35/25),1.0,0.0,15,100.0
+Énfasis calor diurno (55/25/20),0.956,0.0,13,86.7
+Énfasis exposición social (30/50/20),0.994,0.0,15,100.0
+Énfasis déficit biofísico (30/30/40),0.96,0.0,13,86.7
+Pesos iguales (33/33/33),0.984,0.0,14,93.3
+Dual día+noche (20d+20n/35/25),0.89,0.0,13,86.7
+Enfoque sanitario nocturno (40n/35/25),0.649,0.0,10,66.7

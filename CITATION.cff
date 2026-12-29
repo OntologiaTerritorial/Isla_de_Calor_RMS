@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: "Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026)"
+message: "Si utiliza esta monografía digital, sus visores interactivos o los conjuntos CSV/GeoJSON abiertos, cite esta obra según las referencias siguientes."
+type: software
+license: CC-BY-4.0
+authors:
+  - family-names: "Treimun Ríos"
+    given-names: "John"
+    orcid: "https://orcid.org/0009-0000-5982-8863"
+    email: "john.treimun.r@uai.cl"
+    affiliation: "Investigación Territorial Aplicada"
+repository-code: "https://github.com/OntologiaTerritorial/Isla_de_Calor_RMS"
+url: "https://ontologiaterritorial.github.io/Isla_de_Calor_RMS/"
+date-released: "2026-12-29"
+version: "1.0.0"
+keywords:
+  - urban-heat-island
+  - land-surface-temperature
+  - santiago-chile
+  - h3-hexagons
+  - heatwaves
+  - fourier-analysis
+  - wavelet
+  - enso
+  - modis
+  - landsat
+  - data-cube-chile
+  - territorial-ontology
+references:
+  - type: book
+    title: "Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad. Tomo I"
+    authors:
+      - family-names: "Treimun Ríos"
+        given-names: "John Paul"
+        orcid: "https://orcid.org/0009-0000-5982-8863"
+    year: 2025
+    doi: "10.5281/zenodo.17444604"
+    url: "https://zenodo.org/records/17444604"

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago · John Treimun Ríos</title>
+  <meta name="description" content="Observatorio territorial abierto sobre la isla de calor urbana en las 52 comunas de la Región Metropolitana de Santiago (1950–2026): visores H3, pronóstico 5 días, Data Cube Chile a 30 m, MODIS noche, series NOAA ENOS/SAM/PDO y Censo 2024, por John Treimun Ríos." />
+  <meta name="author" content="John Treimun Ríos" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Observatorio de la isla de calor urbana en la RMS (1950–2026)" />
+  <meta property="og:description" content="Plataforma científica abierta con visores H3, esquema interactivo día/noche/invierno, monografía en 9 capítulos y datos descargables, por John Treimun Ríos." />
+  <meta property="og:image" content="assets/img/hero_santiago_icu.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=0e17de45f2" />
+</head>
+<body>
+  <a href="#main-inicio" class="skip-link">Ir al contenido principal</a>
+  <header class="ide-header" role="banner">
+    <div class="ide-header-inner">
+      <div class="ide-brand">
+        <span class="ide-wordmark">OBSERVATORIO ISLA DE CALOR · RMS</span>
+        <span class="ide-brand-divider" aria-hidden="true"></span>
+        <span class="ide-brand-title">Investigación Territorial Aplicada</span>
+      </div>
+      <nav class="app-tabs no-print" aria-label="Navegación principal del observatorio">
+        <a href="index.html" class="app-tab-btn active" aria-current="page">Inicio</a>
+        <a href="visor.html" class="app-tab-btn">Visor H3</a>
+        <a href="olas.html" class="app-tab-btn">Olas de calor</a>
+        <a href="monografia.html" class="app-tab-btn">Monografía</a>
+        <a href="datos.html" class="app-tab-btn">Datos abiertos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-inicio">
+    <section class="home-hero">
+      <div class="editorial-hero-bg" style="background-image:url('assets/img/hero_santiago_icu.jpg');" aria-hidden="true"></div>
+      <div class="home-scrim" aria-hidden="true"></div>
+      <div class="home-hero-inner">
+        <div class="home-hero-copy">
+          <span class="home-kicker">Clima urbano y series multidecadales · 1950–2026</span>
+          <h1>Comprender el calor urbano de Santiago de día, de noche y en siete décadas</h1>
+          <p class="home-lead">
+            Integra <strong>meteorología DMC (77 años)</strong>, imágenes a <strong>30 m en <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer" style="color:var(--term-amber-light);text-decoration:underline;text-underline-offset:2px;">Data Cube Chile</a></strong>, <strong>MODIS día–noche</strong>, oscilaciones <strong>NOAA</strong> y el <strong>Censo 2024</strong> sobre <strong>13.227 hexágonos <a href="https://h3geo.org/" target="_blank" rel="noopener noreferrer" style="color:var(--term-amber-light);text-decoration:underline;text-underline-offset:2px;">H3</a></strong>. A partir de una tesis de pregrado (2013), amplía ese enfoque con métodos espacio-temporales compuestos para estudiar fenómenos urbanos en Santiago y en futuras ciudades.
+          </p>
+          <div class="home-cta-row no-print">
+            <a href="visor.html" class="home-cta-primary">Explorar visor H3 →</a>
+            <a href="olas.html" class="home-cta-secondary">Olas de calor DMC</a>
+            <a href="monografia.html" class="home-cta-secondary">Leer monografía (9 cap.)</a>
+          </div>
+          <div class="author-line" style="margin-top:1.05rem;"><strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID 0009-0000-5982-8863</a> · <a href="https://github.com/OntologiaTerritorial" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a></div>
+        </div>
+        <div class="inicio-stage" aria-label="Esquema interactivo de la isla de calor en la cuenca de Santiago">
+          <div class="inicio-stage-head">
+            <div class="inicio-mode-bar" role="group" aria-label="Condición atmosférica del esquema">
+              <button type="button" class="inicio-mode-btn" aria-pressed="false" onclick="setInicioModo('dia', this)">Día · ~10:30 h</button>
+              <button type="button" class="inicio-mode-btn active" aria-pressed="true" onclick="setInicioModo('noche', this)">Noche · ~01:30 h</button>
+              <button type="button" class="inicio-mode-btn" aria-pressed="false" onclick="setInicioModo('invierno', this)">Invierno · inversión</button>
+            </div>
+            <a href="monografia.html?cap=sec7" class="inicio-enso-chip" title="Ver boletín oficial NOAA CPC (SON 2026 · El Niño Advisory)">NOAA · El Niño +2,73 °C</a>
+          </div>
+          <svg id="svgHeroAtmosfera" viewBox="0 0 760 400" role="img" aria-label="Corte atmosférico interactivo de la isla de calor urbana en Santiago">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="skyStop1" offset="0%" stop-color="#040a14"/>
+                <stop id="skyStop2" offset="58%" stop-color="#09182b"/>
+                <stop id="skyStop3" offset="100%" stop-color="#122943"/>
+              </linearGradient>
+              <radialGradient id="domeGrad" cx="50%" cy="100%" r="72%">
+                <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+                <stop offset="55%" stop-color="#f97316" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="invGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.04"/>
+                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.08"/>
+              </linearGradient>
+              <filter id="glowSoft" x="-15%" y="-15%" width="130%" height="130%">
+                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect x="0" y="0" width="760" height="400" rx="10" fill="url(#skyGrad)"/>
+            <g stroke="rgba(148,163,184,0.10)" stroke-width="1">
+              <line x1="0" y1="120" x2="760" y2="120"/>
+              <line x1="0" y1="200" x2="760" y2="200"/>
+              <line x1="0" y1="280" x2="760" y2="280"/>
+            </g>
+            <!-- Sol / Luna -->
+            <g id="svgSunOrb" opacity="0">
+              <circle cx="662" cy="64" r="24" fill="#fbbf24" fill-opacity="0.18"/>
+              <circle cx="662" cy="64" r="13" fill="#fde047"/>
+            </g>
+            <g id="svgMoonOrb" opacity="1">
+              <circle cx="662" cy="64" r="12" fill="#e2e8f0" fill-opacity="0.9"/>
+              <circle cx="667" cy="60" r="10" fill="#09182b"/>
+            </g>
+            <!-- Domo térmico CLUHI -->
+            <g id="svgDomeLayer" opacity="0.9" style="transition:opacity 0.35s ease;">
+              <path d="M 140 330 Q 410 72 670 330 Z" fill="url(#domeGrad)"/>
+              <path d="M 162 330 Q 410 108 652 330" fill="none" stroke="#fb923c" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="6 5"/>
+            </g>
+            <!-- Tapa de inversión térmica invernal -->
+            <g id="svgInvLayer" opacity="0" style="transition:opacity 0.35s ease;">
+              <rect x="30" y="182" width="690" height="36" fill="url(#invGrad)"/>
+              <line x1="30" y1="182" x2="720" y2="182" stroke="#38bdf8" stroke-width="2" stroke-dasharray="7 4"/>
+              <text x="58" y="174" fill="#7dd3fc" font-size="11" font-family="Roboto,sans-serif" font-weight="600">Tapa de inversión térmica (~1.000 m · 71,4 % madrugadas)</text>
+              <line x1="650" y1="226" x2="545" y2="250" stroke="#7dd3fc" stroke-width="1.4" stroke-dasharray="3 3"/>
+              <line x1="160" y1="224" x2="250" y2="248" stroke="#7dd3fc" stroke-width="1.4" stroke-dasharray="3 3"/>
+            </g>
+            <!-- Silueta cordillera andina (fondo) -->
+            <path d="M 590 330 L 650 220 L 690 158 L 722 184 L 760 122 L 760 330 Z" fill="#1e3a5f" fill-opacity="0.72"/>
+            <path d="M 650 220 L 690 158 L 712 178 L 695 190 L 682 182 L 664 212 Z" fill="#cbd5e1" fill-opacity="0.32"/>
+            <!-- Terreno base y cota rural -->
+            <rect x="0" y="330" width="760" height="70" fill="#0b1523"/>
+            <line x1="0" y1="330" x2="760" y2="330" stroke="#334155" stroke-width="1.5"/>
+            <!-- 1. Valle irrigado -->
+            <g fill="#0e7490" fill-opacity="0.82">
+              <rect x="44" y="316" width="90" height="14" rx="2" fill="#0e7490" fill-opacity="0.35"/>
+              <circle cx="62" cy="316" r="10"/><circle cx="84" cy="312" r="12"/><circle cx="110" cy="317" r="9"/>
+            </g>
+            <!-- 2. Borde periurbano -->
+            <g fill="#475569">
+              <rect x="166" y="314" width="22" height="16" rx="1"/><rect x="194" y="308" width="26" height="22" rx="1"/><rect x="225" y="316" width="18" height="14" rx="1"/>
+            </g>
+            <!-- 3. Polos industriales (techos planos) -->
+            <g fill="#64748b">
+              <rect x="268" y="302" width="44" height="28" rx="1"/><rect x="318" y="306" width="38" height="24" rx="1"/>
+              <rect x="272" y="299" width="36" height="3" fill="#b8332a" fill-opacity="0.85"/>
+              <rect x="322" y="303" width="30" height="3" fill="#b8332a" fill-opacity="0.85"/>
+            </g>
+            <!-- 4. Oasis verde central -->
+            <g fill="#15803d" fill-opacity="0.85">
+              <circle cx="486" cy="318" r="10"/><circle cx="504" cy="312" r="13"/><circle cx="521" cy="319" r="9"/>
+            </g>
+            <!-- 5. Cañón edificado centro-oriente -->
+            <g fill="#334155">
+              <rect x="380" y="280" width="24" height="50" rx="1"/><rect x="408" y="254" width="26" height="76" rx="1"/>
+              <rect x="438" y="270" width="22" height="60" rx="1"/>
+              <rect x="546" y="274" width="24" height="56" rx="1"/><rect x="574" y="246" width="28" height="84" rx="1"/>
+              <rect x="606" y="266" width="24" height="64" rx="1"/>
+            </g>
+            <!-- Ventanas cálidas sutiles -->
+            <g fill="#fde68a" fill-opacity="0.45">
+              <rect x="413" y="262" width="4" height="4"/><rect x="423" y="262" width="4" height="4"/>
+              <rect x="413" y="274" width="4" height="4"/><rect x="423" y="274" width="4" height="4"/>
+              <rect x="580" y="256" width="4" height="4"/><rect x="590" y="256" width="4" height="4"/>
+              <rect x="580" y="268" width="4" height="4"/><rect x="590" y="268" width="4" height="4"/>
+            </g>
+            <!-- Curva térmica dinámica -->
+            <path id="svgThermalCurveGlow" d="M 40 294 C 115 292, 165 278, 225 256 C 285 234, 330 208, 390 194 C 445 182, 472 232, 502 236 C 534 240, 560 198, 598 206 C 648 216, 682 274, 730 288" fill="none" stroke="#fb923c" stroke-opacity="0.32" stroke-width="7" stroke-linecap="round" filter="url(#glowSoft)"/>
+            <path id="svgThermalCurve" d="M 40 294 C 115 292, 165 278, 225 256 C 285 234, 330 208, 390 194 C 445 182, 472 232, 502 236 C 534 240, 560 198, 598 206 C 648 216, 682 274, 730 288" fill="none" stroke="#fb923c" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Etiquetas de referencia inferior -->
+            <g font-family="Roboto,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">
+              <text x="88" y="358">Valle irrigado</text>
+              <text x="204" y="358">Borde GS</text>
+              <text x="312" y="358">Industria 30 m</text>
+              <text x="421" y="358">Cañón</text>
+              <text x="504" y="358">Oasis</text>
+              <text x="588" y="358">Centro-oriente</text>
+              <text x="698" y="358">Lo Prado / Andes</text>
+            </g>
+            <!-- 6 nodos cliqueables -->
+            <g data-node="valle" class="ini-node">
+              <circle class="ini-ring" cx="88" cy="292" r="14"/><circle cx="88" cy="292" r="6.5" fill="#0e7490" stroke="#ffffff" stroke-width="2"/>
+              <text x="88" y="295.5" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">1</text>
+            </g>
+            <g data-node="borde" class="ini-node">
+              <circle class="ini-ring" cx="204" cy="272" r="14"/><circle cx="204" cy="272" r="6.5" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
+              <text x="204" y="275.5" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">2</text>
+            </g>
+            <g data-node="industria" class="ini-node">
+              <circle class="ini-ring" cx="312" cy="262" r="14"/><circle cx="312" cy="262" r="6.5" fill="#b8332a" stroke="#ffffff" stroke-width="2"/>
+              <text x="312" y="265.5" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">3</text>
+            </g>
+            <g data-node="canon" class="ini-node is-active">
+              <circle class="ini-ring" cx="588" cy="212" r="14"/><circle cx="588" cy="212" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+              <text x="588" y="215.5" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">4</text>
+            </g>
+            <g data-node="domo" class="ini-node">
+              <circle class="ini-ring" cx="421" cy="140" r="14"/><circle cx="421" cy="140" r="6.5" fill="#3b6e9c" stroke="#ffffff" stroke-width="2"/>
+              <text x="421" y="143.5" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">5</text>
+            </g>
+            <g data-node="oasis" class="ini-node">
+              <circle class="ini-ring" cx="504" cy="278" r="14"/><circle cx="504" cy="278" r="6.5" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
+              <text x="504" y="281.5" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">6</text>
+            </g>
+            <!-- Leyenda superior izquierda dentro del SVG -->
+            <text id="svgModeCaption" x="22" y="30" fill="#e2e8f0" font-size="11.5" font-family="Roboto,sans-serif" font-weight="600">Burbuja de aire CLUHI (~01:30 h) y MODIS noche (1 km)</text>
+            <text x="22" y="47" fill="#94a3b8" font-size="10" font-family="Roboto,sans-serif">Pulse los nodos 1–6 para explorar cada proceso y abrir su módulo.</text>
+            <text x="380" y="384" text-anchor="middle" fill="#64748b" font-size="9.5" font-family="JetBrains Mono,monospace">Esquema conceptual interactivo · datos verificados RMS (1950–2026)</text>
+          </svg>
+          <p id="iniModeSummary" class="inicio-mode-summary">Tras el ocaso desaparece la paradoja del secano (+0,29 °C) y el calor atrapado se concentra en los cañones edificados del eje centro-oriente (Providencia +4,04 °C; CLUHI P95 +6,59 °C).</p>
+          <div class="inicio-detail-bar" aria-live="polite">
+            <div style="min-width:0;flex:1 1 280px;">
+              <div class="inicio-detail-meta"><span id="iniNodeKicker" class="inicio-node-kicker">4 · Calor nocturno (1 km)</span><span id="iniNodeMetric" class="inicio-node-metric">MODIS noche +4,04 °C (Providencia)</span></div>
+              <strong id="iniNodeTitle">Cañón edificado del eje centro-oriente</strong>
+              <p id="iniNodeDesc">MODIS nocturno (2000–2026; r = 0,9478 frente al aire 00–05 h) muestra que el máximo migra tras el ocaso a Providencia (+4,04 °C), Ñuñoa (+3,31 °C) y Las Condes (+2,83 °C).</p>
+            </div>
+            <a id="iniNodeLink" href="monografia.html?cap=sec3#sec4MapNocheAnchor" class="btn btn-sm btn-header-primary" style="flex-shrink:0;">Ver mapa MODIS noche →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-band-kpis" aria-label="Indicadores clave del observatorio">
+      <div class="home-band-label">Alcance empírico del observatorio</div>
+      <div class="home-kpi-strip">
+        <div class="home-kpi"><span class="v">77 años</span><span class="l">Serie DMC dic. 1949–2026 (20 est.)</span></div>
+        <div class="home-kpi"><span class="v">42 años</span><span class="l">Cubo 30 m (DJF y JJA · DCC)</span></div>
+        <div class="home-kpi"><span class="v">13.227</span><span class="l">Hexágonos H3 en cuenca RMS</span></div>
+        <div class="home-kpi"><span class="v">400.684</span><span class="l">Residentes en islas HH (2024)</span></div>
+        <div class="home-kpi"><span class="v">81 refs.</span><span class="l">APA 7 y 36 CSV abiertos</span></div>
+      </div>
+    </section>
+
+    <section class="home-band-cards" aria-label="Módulos de acceso directo">
+      <div class="home-band-label">Módulos principales del observatorio</div>
+      <div class="home-cards-grid">
+        <article class="home-entry-card">
+          <div>
+            <h3>1. Visor histórico H3 (1985–2026)</h3>
+            <p>Recorra los 13.227 hexágonos del sistema espacial global <a href="https://h3geo.org/" target="_blank" rel="noopener noreferrer">H3</a> (resolución 8, ~64 ha/celda) en las 52 comunas con temperatura superficial normalizada a 520 m, derivadas cinemáticas a 30 m, núcleos térmicos internos, sensibilidad verde local y ficha comunal imprimible.</p>
+          </div>
+          <div class="home-mz-links">
+            <a href="visor.html" class="btn btn-sm btn-navy">Abrir visor H3 →</a>
+            <a href="visor.html?var=suhi_irr" class="btn btn-sm">SUHI estival</a>
+          </div>
+        </article>
+
+        <article class="home-entry-card">
+          <div>
+            <h3>2. Olas de calor · DMC × ICU</h3>
+            <p>Explore 65 años de registros oficiales DMC (1961–2025), el efecto de la línea base móvil (1961–1990 vs. 1991–2020), la amplificación nocturna del aire urbano, la respuesta de archipiélagos y el riesgo compuesto por comuna.</p>
+          </div>
+          <div class="home-mz-links">
+            <a href="olas.html" class="btn btn-sm btn-navy">Explorar olas DMC →</a>
+            <a href="monografia.html?cap=sec5" class="btn btn-sm">Cap. 5 (análisis)</a>
+          </div>
+        </article>
+
+        <article class="home-entry-card">
+          <div>
+            <h3>3. Monografía guiada por preguntas</h3>
+            <p>Relato científico en cuatro partes: del origen en la tesis de 2013 y su revisión crítica hasta la anatomía día/noche/frío, las olas DMC y archipiélagos, el Censo 2024, el pronóstico 5d y el balance 2013–2026.</p>
+          </div>
+          <div class="home-mz-links">
+            <a href="monografia.html" class="btn btn-sm btn-navy">Leer monografía →</a>
+            <a href="monografia.html?cap=sec1" class="btn btn-sm">Cap. 1 (tesis 2013)</a>
+          </div>
+        </article>
+
+        <article class="home-entry-card">
+          <div>
+            <h3>4. Datos abiertos y reproducibilidad</h3>
+            <p>Descargue el libro Excel multihoja, contornos GeoJSON de islas térmicas y núcleos internos, 36 matrices CSV en UTF-8, el diccionario técnico filtrable y la declaración ético-legal de apoyo IA.</p>
+          </div>
+          <div class="home-mz-links">
+            <a href="datos.html" class="btn btn-sm btn-navy">Centro de datos →</a>
+            <a href="monografia.html?cap=sec9" class="btn btn-sm">Bibliografía APA 7</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ide-footer">
+    <div class="ide-footer-inner">
+      <div><strong>Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026)</strong><br/><span style="color:#94a3b8;font-size:0.73rem;">Autoría: John Treimun Ríos (<a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID</a>) · Investigación Territorial Aplicada · Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Apoyo técnico auxiliar de inteligencia artificial bajo marcos nacional e internacional.</span></div>
+      <div>Fuentes: DMC · <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer">Data Cube Chile</a> · USGS Landsat · NASA MODIS · NOAA CPC/NCEI · INE Censo 2024 · <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a> · <a href="datos.html">Datos abiertos y nota ética</a></div>
+    </div>
+  </footer>
+  <script src="assets/inicio_esquema_vivo.js?v=51ef527e1d"></script>
+</body>
+</html>

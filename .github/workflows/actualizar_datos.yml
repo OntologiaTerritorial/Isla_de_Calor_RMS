@@ -1,0 +1,78 @@
+name: Actualizar NOAA mensual y desplegar Pages
+
+on:
+  schedule:
+    # Mensual día 12 a las 14:00 UTC (actualización oficial NOAA CPC ONI)
+    - cron: '0 14 12 * *'
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: actualizar-datos-icu
+  cancel-in-progress: false
+
+jobs:
+  refrescar_y_desplegar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Actualizar índice NOAA CPC (solo en schedule o ejecución manual)
+        if: github.event_name != 'push'
+        run: python scripts/actualizar_live_5d.py --mode noaa
+
+      - name: Validar JSON estricto RFC 8259
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def reject(c): raise ValueError(f"JSON inválido: {c}")
+          p = Path("data_visor/live_noaa.json")
+          if p.exists():
+              json.loads(p.read_text(encoding="utf-8"), parse_constant=reject)
+              print(f"[OK] {p} ({p.stat().st_size} B)")
+          PY
+
+      - name: Guardar cambios en main si hubo datos NOAA nuevos
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data_visor/live_noaa.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Sin cambios nuevos en NOAA."
+          else
+            git commit -m "chore(data): actualización mensual NOAA $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Preparar artefacto de GitHub Pages (5 pestañas limpias)
+        run: |
+          rm -rf _site && mkdir -p _site
+          cp -r index.html visor.html olas.html monografia.html datos.html .nojekyll assets data_visor gifs _site/
+
+      - name: Subir artefacto GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

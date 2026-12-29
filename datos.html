@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datos abiertos y ciencia reproducible · Observatorio RMS · John Treimun Ríos</title>
+  <meta name="description" content="Centro de descargas abiertas (Excel multihoja, GeoJSON y 36 tablas CSV en UTF-8), diccionario metodológico autocontenido filtrable y nota ético-legal de colaboración humano–IA del Observatorio Isla de Calor Urbana RMS." />
+  <meta name="author" content="John Treimun Ríos" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=0e17de45f2" />
+</head>
+<body>
+  <a href="#main-datos" class="skip-link">Ir al centro de descargas y diccionario</a>
+  <header class="ide-header" role="banner">
+    <div class="ide-header-inner">
+      <div class="ide-brand">
+        <span class="ide-wordmark">OBSERVATORIO ISLA DE CALOR · RMS</span>
+        <span class="ide-brand-divider" aria-hidden="true"></span>
+        <span class="ide-brand-title">Investigación Territorial Aplicada</span>
+      </div>
+      <nav class="app-tabs no-print" aria-label="Navegación principal del observatorio">
+        <a href="index.html" class="app-tab-btn">Inicio</a>
+        <a href="visor.html" class="app-tab-btn">Visor H3</a>
+        <a href="olas.html" class="app-tab-btn">Olas de calor</a>
+        <a href="monografia.html" class="app-tab-btn">Monografía</a>
+        <a href="datos.html" class="app-tab-btn active" aria-current="page">Datos abiertos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="visor-hero">
+    <div class="editorial-hero-bg" style="background-image:url('assets/img/fig2_archipielago_domo.jpg');" aria-hidden="true"></div>
+    <div class="visor-hero-scrim" aria-hidden="true"></div>
+    <div class="visor-hero-inner">
+      <div>
+        <span class="visor-kicker">Ciencia abierta, trazabilidad FAIR y diccionario metodológico</span>
+        <h1>Centro de datos abiertos, diccionario técnico y nota ética</h1>
+        <p><strong>Función y alcance:</strong> reúne todos los productos descargables del observatorio (libro Excel multihoja con diccionario incluido, cartografías vectoriales GeoJSON y 36 matrices CSV en UTF-8 listas para R, Python o SIG) junto con el glosario filtrable de variables y la declaración de colaboración humano–IA bajo principios FAIR.</p>
+      </div>
+      <div class="visor-hero-meta">
+        <span>UTF-8 · Excel (.xlsx) · GeoJSON · 36 CSV abiertos</span>
+        <a href="monografia.html?cap=sec9" class="visor-hero-switch">Ver bibliografía APA 7 (81 refs.) →</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-datos">
+    <section class="obs-band-std" aria-label="Descargas abiertas">
+      <div class="obs-band-inner">
+        <div class="obs-band-head">
+          <div>
+            <span class="obs-band-kicker">Descarga directa sin registro</span>
+            <h2>Paquete maestro y catálogo ordenado de tablas abiertas</h2>
+            <p class="obs-band-lead">Descargue todo el estudio en un solo libro Excel, elija un archivo específico desde el menú desplegable o despliegue los cinco bloques temáticos para revisar cada matriz antes de bajarla.</p>
+          </div>
+        </div>
+
+        <div class="dl-hero-grid">
+          <div class="dl-panel">
+            <div>
+              <h3>Libro maestro Excel multihoja y cita APA 7</h3>
+              <p>Integra en un único archivo Excel las series DMC, Fourier, MODIS, Data Cube Chile, Censo 2024, pronóstico a 5 días y la hoja autocontenida del diccionario de variables.</p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-navy" onclick="descargarLibroExcelMultihoja()">Descargar Excel completo (.xlsx)</button>
+              <button type="button" class="btn" onclick="copiarApaDatos()">Copiar cita (APA 7)</button>
+            </div>
+          </div>
+
+          <div class="dl-panel is-crimson">
+            <div>
+              <h3>Selector rápido de descarga directa (36 CSV y 2 GeoJSON)</h3>
+              <p>Elija cualquier tabla o capa vectorial por bloque temático y descárguela directamente en formato estándar.</p>
+            </div>
+            <div class="dl-quick-row">
+              <label for="selDescargaRapida" class="sr-only">Seleccionar archivo descargable</label>
+              <select id="selDescargaRapida" class="cit-select" onchange="actualizarPreviewDescarga()">
+                <optgroup label="1. Cartografía vectorial y diccionario metodológico">
+                  <option value="data_visor/islas_archipielago_1994_2026.geojson">Islas térmicas H3 (1994–2026) (GeoJSON)</option>
+                  <option value="data_visor/archipielagos_internos_y_maximos_gs.geojson">Núcleos internos y polos máximos a 30 m (GeoJSON)</option>
+                  <option value="data_visor/descargas/diccionario_variables_observatorio.csv">Diccionario técnico de variables (45 códigos) (CSV · UTF-8)</option>
+                </optgroup>
+                <optgroup label="2. Olas de calor oficiales DMC, sinergia nocturna y riesgo compuesto (1961–2026)">
+                  <option value="data_visor/descargas/dmc_rms_etccdi_oficial_1961_2025.csv">Series oficiales DMC ETCCDI (1961–2025) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/dmc_shifting_baseline_quinta_normal.csv">Efecto línea base móvil P90 (Quinta Normal) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/dmc_tendencias_oficiales_1961_2025.csv">Tendencias oficiales DMC (65 años) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/sinergia_cluhi_bajo_olas_dmc.csv">Sinergia CLUHI en aire bajo olas DMC (520 m) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/acoplamiento_olas_dmc_archipielagos_42a.csv">Acoplamiento sin tendencia olas × archipiélagos (42 años) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/riesgo_compuesto_52_comunas_olas_hh_censo2024.csv">Riesgo compuesto y triple en 52 comunas (H3 R8 × Censo 2024) (CSV · UTF-8)</option>
+                </optgroup>
+                <optgroup label="3. Meteorología histórica DMC, ciclos espectrales y oscilaciones NOAA (1950–2026)">
+                  <option value="data_visor/descargas/estaciones_dmc_rms_clasificadas_censo2024.csv">Catálogo clasificado de 20 estaciones DMC (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/quiebres_megasequia_tipologia_temporada_1984_2026.csv">Quiebres estructurales de megasequía en estaciones (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/ciclo_diurno_24h_cluhi_e_inversion.csv">Ciclo horario de 24 h (CLUHI e inversión térmica) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/fourier_armonicos_k1_12.csv">Espectro armónico de Fourier (k = 1..12) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/oscilaciones_climaticas_noaa_1950_2026.csv">Series mensuales oficiales NOAA CPC/NCEI (1950–2026) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/correlaciones_enos_sam_pdo_fdr.csv">Pruebas ENOS/SAM/PDO con corrección FDR (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/resumen_fases_oni_dcc42y.csv">Medianas estivales por fase ONI (42 años) (CSV · UTF-8)</option>
+                </optgroup>
+                <optgroup label="4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos">
+                  <option value="data_visor/descargas/serie_acoplada_olas_calor_dcc_1985_2026.csv">Serie acoplada olas DMC y cubo 30 m (1985–2026) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/regimenes_antes_despues_dcc42y.csv">Regímenes pre/post-2010 y veranos con olas (42a) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/pettitt_h3_anios_dcc42y.csv">Calendario de quiebres Pettitt en H3 (42a) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/perfil_52_comunas_dcc42y.csv">Perfil multidecadal de 42 años por comuna (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/dcc_mrct_anual_archipielagos_VERANO_DJF.csv">Núcleos internos y oasis en verano DJF (42a) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/dcc_mrct_anual_archipielagos_INVIERNO_JJA.csv">Núcleos internos en invierno JJA (42a) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/dcc_mrct_perfil_radial_VERANO_DJF.csv">Perfil radial borde–interior en verano DJF (42a) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/dcc_mrct_perfil_radial_INVIERNO_JJA.csv">Perfil radial borde–interior en invierno JJA (42a) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/trayectoria_ire_poincare_mrct.csv">Trayectoria anual de estabilidad IRE y Poincaré H² (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/serie_anual_archipielagos_internos_30m.csv">Serie anual de archipiélagos internos 30 m (2014–2025) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/dinamica_direccional_bordes_mrct.csv">Dinámica direccional de bordes a 30 m (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/morfometria_archipielago_1994_2026.csv">Morfometría de archipiélagos H3 (1994–2026) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/regimenes_cinematicos_pixel30m_2014_2025.csv">Regímenes cinemáticos píxel a píxel a 30 m (2014–2025) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/anios_quiebre_30m_estratos.csv">Años de quiebre térmico a 30 m por estrato (2016–2024) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/perfil_52_comunas_derivadas_30m.csv">Fases comunales y derivadas a 30 m (52 comunas) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/perfil_radial_borde_interior_mrct.csv">Gradiente radial de contorno 30 m (2014–2025) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/subarchipielagos_internos_nombrados_2023_2025.csv">Catálogo de subarchipiélagos internos nombrados (243 registros) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/modis_suhi_dia_noche_2000_2026.csv">Serie MODIS Terra/Aqua día y noche (2000–2026) (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/modis_52_comunas_dia_vs_noche_2000_2026.csv">MODIS día frente a noche en 52 comunas (CSV · UTF-8)</option>
+                </optgroup>
+                <optgroup label="5. Exposición social Censo 2024, mitigación E3 y pronóstico sinóptico a 5 días">
+                  <option value="data_visor/descargas/tabla_aplicada_52_comunas_exposicion_y_mitigacion.csv">52 comunas: Censo 2024 (H3 R9), IPMT y cartera E3 (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/sensibilidad_pesos_ipmt.csv">Sensibilidad de ponderaciones del índice IPMT (CSV · UTF-8)</option>
+                  <option value="data_visor/descargas/pronostico_52_comunas_5d_coalescencia.csv">Pronóstico sinóptico 5 días y frontera de coalescencia (CSV · UTF-8)</option>
+                </optgroup>
+              </select>
+              <button type="button" class="btn btn-navy" onclick="descargarSeleccionRapida()">Descargar ↓</button>
+            </div>
+            <div id="dlQuickMeta" class="dl-quick-meta" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="dl-acc-head">
+          <h3>Catálogo temático desplegable (5 bloques · 38 archivos)</h3>
+          <button type="button" id="btnToggleAccDatos" class="btn btn-sm no-print" onclick="toggleTodosAcordeonesDatos()">Expandir todos</button>
+        </div>
+        <div id="dlAccContainer" class="dl-acc-list">
+          <details class="dl-acc">
+            <summary>
+              <span class="dl-acc-title-wrap">
+                <span class="dl-acc-title">1. Cartografía vectorial y diccionario metodológico</span>
+                <span class="dl-acc-sub">Capas geoespaciales listas para QGIS o ArcGIS Pro y glosario completo de las 45 variables del observatorio.</span>
+              </span>
+              <span class="dl-acc-right">
+                <span class="dl-acc-badge">2 GeoJSON · 1 CSV</span>
+                <span class="dl-acc-chev" aria-hidden="true">▸</span>
+              </span>
+            </summary>
+            <div class="dl-acc-body">
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Islas térmicas H3 (1994–2026)</span>
+                  <span class="dl-file-desc">220 polígonos disueltos del archipiélago térmico en las siete fechas satelitales (WGS84).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">GeoJSON</span>
+                  <a href="data_visor/islas_archipielago_1994_2026.geojson" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Núcleos internos y polos máximos a 30 m</span>
+                  <span class="dl-file-desc">133 polígonos de subarchipiélagos críticos y máximos locales en el Gran Santiago (WGS84).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">GeoJSON</span>
+                  <a href="data_visor/archipielagos_internos_y_maximos_gs.geojson" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Diccionario técnico de variables (45 códigos)</span>
+                  <span class="dl-file-desc">Definiciones, unidades, escalas espaciales, bloques y fuentes metodológicas en UTF-8.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/diccionario_variables_observatorio.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="dl-acc">
+            <summary>
+              <span class="dl-acc-title-wrap">
+                <span class="dl-acc-title">2. Olas de calor oficiales DMC, sinergia nocturna y riesgo compuesto (1961–2026)</span>
+                <span class="dl-acc-sub">Series oficiales ETCCDI en cinco estaciones, desplazamiento de línea base P90, pruebas CLUHI y 52 comunas.</span>
+              </span>
+              <span class="dl-acc-right">
+                <span class="dl-acc-badge">6 CSV</span>
+                <span class="dl-acc-chev" aria-hidden="true">▸</span>
+              </span>
+            </summary>
+            <div class="dl-acc-body">
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Series oficiales DMC ETCCDI (1961–2025)</span>
+                  <span class="dl-file-desc">Cinco estaciones oficiales (Quinta Normal, Tobalaba, Pudahuel, El Yeso y Santo Domingo).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/dmc_rms_etccdi_oficial_1961_2025.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Efecto línea base móvil P90 (Quinta Normal)</span>
+                  <span class="dl-file-desc">Comparación del umbral armónico P90 y conteo de olas bajo 1961–1990, 1981–2010 y 1991–2020.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/dmc_shifting_baseline_quinta_normal.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Tendencias oficiales DMC (65 años)</span>
+                  <span class="dl-file-desc">Pendientes Theil–Sen, Mann–Kendall, razón post/pre-2010 y años de quiebre Pettitt.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/dmc_tendencias_oficiales_1961_2025.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Sinergia CLUHI en aire bajo olas DMC (520 m)</span>
+                  <span class="dl-file-desc">Pruebas Mann–Whitney, IC 95 % bootstrap y Cliff δ por franja horaria y tipo de ola.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/sinergia_cluhi_bajo_olas_dmc.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Acoplamiento sin tendencia olas × archipiélagos (42 años)</span>
+                  <span class="dl-file-desc">Correlaciones brutas y sin tendencia lineal entre indicadores DMC y respuesta satelital.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/acoplamiento_olas_dmc_archipielagos_42a.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Riesgo compuesto y triple en 52 comunas (H3 R8 × Censo 2024)</span>
+                  <span class="dl-file-desc">Población total, vulnerable, isla HH (R8), riesgo compuesto y riesgo triple con MODIS noche.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/riesgo_compuesto_52_comunas_olas_hh_censo2024.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="dl-acc">
+            <summary>
+              <span class="dl-acc-title-wrap">
+                <span class="dl-acc-title">3. Meteorología histórica DMC, ciclos espectrales y oscilaciones NOAA (1950–2026)</span>
+                <span class="dl-acc-sub">Red de 20 estaciones, inversión andina de 24 h, análisis de Fourier y siete series macroclimáticas NOAA.</span>
+              </span>
+              <span class="dl-acc-right">
+                <span class="dl-acc-badge">7 CSV</span>
+                <span class="dl-acc-chev" aria-hidden="true">▸</span>
+              </span>
+            </summary>
+            <div class="dl-acc-body">
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Catálogo clasificado de 20 estaciones DMC</span>
+                  <span class="dl-file-desc">Coordenadas, cota, tipología urbano–rural multivariada y longitud de registro (1949–2026).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/estaciones_dmc_rms_clasificadas_censo2024.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Quiebres estructurales de megasequía en estaciones</span>
+                  <span class="dl-file-desc">Contrastes pre/post-2010, pendientes Theil–Sen, Pettitt y ΔNDVI por tipología territorial.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/quiebres_megasequia_tipologia_temporada_1984_2026.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Ciclo horario de 24 h (CLUHI e inversión térmica)</span>
+                  <span class="dl-file-desc">Perfil horario promedio y P95 de la brecha urbano–rural y gradiente Lo Prado–Pudahuel.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/ciclo_diurno_24h_cluhi_e_inversion.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Espectro armónico de Fourier (k = 1..12)</span>
+                  <span class="dl-file-desc">Amplitudes, fases, energía relativa y retardo estacional urbano (+2,72 días).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/fourier_armonicos_k1_12.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Series mensuales oficiales NOAA CPC/NCEI (1950–2026)</span>
+                  <span class="dl-file-desc">923 meses continuos de ONI, RONI, Niño 1+2, Niño 3.4, SOI, SAM/AAO y PDO.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/oscilaciones_climaticas_noaa_1950_2026.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Pruebas ENOS/SAM/PDO con corrección FDR</span>
+                  <span class="dl-file-desc">Batería de 64 correlaciones de Spearman y valores q de Benjamini–Hochberg.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/correlaciones_enos_sam_pdo_fdr.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Medianas estivales por fase ONI (42 años)</span>
+                  <span class="dl-file-desc">Respuesta térmica de superficie en veranos El Niño, Neutro y La Niña (1985–2026).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/resumen_fases_oni_dcc42y.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="dl-acc">
+            <summary>
+              <span class="dl-acc-title-wrap">
+                <span class="dl-acc-title">4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos</span>
+                <span class="dl-acc-sub">Series estacionales verano/invierno a 30 m, quiebres Pettitt en H3, cinemática 2014–2025 y radiometría MODIS.</span>
+              </span>
+              <span class="dl-acc-right">
+                <span class="dl-acc-badge">19 CSV</span>
+                <span class="dl-acc-chev" aria-hidden="true">▸</span>
+              </span>
+            </summary>
+            <div class="dl-acc-body">
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Serie acoplada olas DMC y cubo 30 m (1985–2026)</span>
+                  <span class="dl-file-desc">78 registros estacionales DJF y JJA (1985–2026) con control de calidad nubosa, TST urbana, SUHI, envolvente y oasis.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/serie_acoplada_olas_calor_dcc_1985_2026.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Regímenes pre/post-2010 y veranos con olas (42a)</span>
+                  <span class="dl-file-desc">Pruebas Mann–Whitney en verano DJF e invierno JJA sobre el cubo de 42 años.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/regimenes_antes_despues_dcc42y.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Calendario de quiebres Pettitt en H3 (42a)</span>
+                  <span class="dl-file-desc">Distribución anual de celdas H3 con quiebre significativo (p &lt; 0,05) y salto térmico mediano ΔT por temporada.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/pettitt_h3_anios_dcc42y.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Perfil multidecadal de 42 años por comuna</span>
+                  <span class="dl-file-desc">SUHI media DJF/JJA, tendencias intraurbanas y salto Pettitt en las 52 comunas.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/perfil_52_comunas_dcc42y.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Núcleos internos y oasis en verano DJF (42a)</span>
+                  <span class="dl-file-desc">Superficie anual de envolvente ≥ +2 °C, núcleos internos, polos ≥ +4 °C y oasis.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/dcc_mrct_anual_archipielagos_VERANO_DJF.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Núcleos internos en invierno JJA (42a)</span>
+                  <span class="dl-file-desc">Serie estacional invernal de estructura térmica urbana a 30 m (1986–2026).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/dcc_mrct_anual_archipielagos_INVIERNO_JJA.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Perfil radial borde–interior en verano DJF (42a)</span>
+                  <span class="dl-file-desc">Gradiente térmico espacial por anillos desde el contorno hacia el núcleo urbano.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/dcc_mrct_perfil_radial_VERANO_DJF.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Perfil radial borde–interior en invierno JJA (42a)</span>
+                  <span class="dl-file-desc">Estructura radial de temperaturas superficiales en invierno sobre cuatro décadas.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/dcc_mrct_perfil_radial_INVIERNO_JJA.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Trayectoria anual de estabilidad IRE y Poincaré H²</span>
+                  <span class="dl-file-desc">Índice de estabilidad térmica, distancia hiperbólica y coherencia temporal.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/trayectoria_ire_poincare_mrct.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Serie anual de archipiélagos internos 30 m (2014–2025)</span>
+                  <span class="dl-file-desc">Evolución de alta frecuencia de componentes internos críticos en el Gran Santiago.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/serie_anual_archipielagos_internos_30m.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Dinámica direccional de bordes a 30 m</span>
+                  <span class="dl-file-desc">Velocidad y gradiente térmico por cuadrantes geográficos del borde urbano.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/dinamica_direccional_bordes_mrct.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Morfometría de archipiélagos H3 (1994–2026)</span>
+                  <span class="dl-file-desc">Número de islas, isla máxima, LPI, LSI y distancia al vecino más cercano (ENN).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/morfometria_archipielago_1994_2026.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Regímenes cinemáticos píxel a píxel a 30 m (2014–2025)</span>
+                  <span class="dl-file-desc">Superficie, velocidad SUHI, velocidad intraurbana y ΔNDVI por estrato y régimen.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/regimenes_cinematicos_pixel30m_2014_2025.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Años de quiebre térmico a 30 m por estrato (2016–2024)</span>
+                  <span class="dl-file-desc">Conteo de píxeles activos con mayor salto interanual en ciudad, borde y valle.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/anios_quiebre_30m_estratos.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Fases comunales y derivadas a 30 m (52 comunas)</span>
+                  <span class="dl-file-desc">Velocidad, aceleración, Jerk y sensibilidad verde local por comuna.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/perfil_52_comunas_derivadas_30m.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Gradiente radial de contorno 30 m (2014–2025)</span>
+                  <span class="dl-file-desc">Gradientes abruptos frente a transiciones graduales en el borde térmico metropolitano.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/perfil_radial_borde_interior_mrct.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Catálogo de subarchipiélagos internos nombrados (243 registros)</span>
+                  <span class="dl-file-desc">Superficie, máximos locales, gradiente de borde y año modal de quiebre (2023–2025; Top 15 en Cuadro 5.5).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/subarchipielagos_internos_nombrados_2023_2025.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Serie MODIS Terra/Aqua día y noche (2000–2026)</span>
+                  <span class="dl-file-desc">Anomalía superficial diurna y nocturna frente a valle irrigado y secano (1 km).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/modis_suhi_dia_noche_2000_2026.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">MODIS día frente a noche en 52 comunas</span>
+                  <span class="dl-file-desc">Inversión geográfica entre polos diurnos norponiente y cañones nocturnos centro-oriente.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/modis_52_comunas_dia_vs_noche_2000_2026.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="dl-acc">
+            <summary>
+              <span class="dl-acc-title-wrap">
+                <span class="dl-acc-title">5. Exposición social Censo 2024, mitigación E3 y pronóstico sinóptico a 5 días</span>
+                <span class="dl-acc-sub">Priorización territorial municipal, sensibilidad de ponderaciones IPMT y frontera de coalescencia.</span>
+              </span>
+              <span class="dl-acc-right">
+                <span class="dl-acc-badge">3 CSV</span>
+                <span class="dl-acc-chev" aria-hidden="true">▸</span>
+              </span>
+            </summary>
+            <div class="dl-acc-body">
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">52 comunas: Censo 2024 (H3 R9), IPMT y cartera E3</span>
+                  <span class="dl-file-desc">Residentes en islas HH (R9), grupos vulnerables, prioridad IPMT, metas de superficie y enfriamiento estimado E3.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/tabla_aplicada_52_comunas_exposicion_y_mitigacion.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Sensibilidad de ponderaciones del índice IPMT</span>
+                  <span class="dl-file-desc">Estabilidad del ranking comunal frente al esquema base y seis combinaciones alternativas de pesos (7 filas).</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/sensibilidad_pesos_ipmt.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+              <div class="dl-file-row">
+                <div class="dl-file-info">
+                  <span class="dl-file-name">Pronóstico sinóptico 5 días y frontera de coalescencia</span>
+                  <span class="dl-file-desc">Superficie en frontera de alta susceptibilidad y anomalías proyectadas frente a P90.</span>
+                </div>
+                <div class="dl-file-meta">
+                  <span class="dl-fmt-tag">CSV · UTF-8</span>
+                  <a href="data_visor/descargas/pronostico_52_comunas_5d_coalescencia.csv" download class="dl-file-link">Descargar ↓</a>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="obs-band-alt" aria-label="Diccionario metodológico de variables">
+      <div class="obs-band-inner">
+        <div class="obs-band-head">
+          <div>
+            <span class="obs-band-kicker">Documentación autocontenida</span>
+            <h2>Diccionario técnico de variables y códigos</h2>
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+            <input id="inpFiltroDiccDatos" type="search" placeholder="Filtrar variable, unidad o método..." oninput="filtrarDiccionarioDatos()" style="min-width:260px;padding:0.36rem 0.65rem;border:1px solid var(--cit-border-strong);border-radius:7px;font-size:0.8rem;" />
+            <span id="cntDiccDatos" style="font-size:0.78rem;color:var(--cit-muted);"></span>
+          </div>
+        </div>
+        <div class="card" style="padding:0.85rem;">
+          <div class="table-wrap" style="max-height:460px;margin:0;">
+            <table data-title="Diccionario_Variables_Observatorio" data-label="Diccionario metodológico autocontenido de variables y códigos">
+              <thead><tr><th>Código</th><th>Nombre</th><th>Unidad</th><th>Escala</th><th>Bloque</th><th>Definición</th><th>Método / fuente</th></tr></thead>
+              <tbody id="tblDiccDatosBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="etica" class="obs-band-std" aria-label="Trazabilidad, Data Cube Chile y nota ético-legal" style="scroll-margin-top:76px;">
+      <div class="obs-band-inner">
+        <div class="card">
+          <div class="sec-kicker">Gobernanza científica · Estándar FAIR</div>
+          <h2>Reproducibilidad, infraestructura en nube y colaboración humano–IA</h2>
+          <p><strong>Procesamiento en <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer">Data Cube Chile</a> (1985–2026) y plataformas satelitales abiertas:</strong> la serie continua de 42 años a 30 m se procesó en la nube sobre <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer"><strong>Data Cube Chile</strong></a> (Data Cube Chile, 2026), iniciativa científica de la Universidad Adolfo Ibáñez, Data Observatory y CSIRO Chile basada en Open Data Cube (Lewis et al., 2017). A partir de insumos Landsat Collection 2 Level-2 (EROS Center / USGS, 2020) y MODIS v061 consultados vía Planetary Computer (Microsoft Open Source et al., 2022), se compilaron 38 veranos DJF y 35 inviernos JJA limpios tras filtro objetivo de nubosidad, con prueba vectorizada de Pettitt y agregación a 13.227 celdas de la malla espacial hexagonal <a href="https://h3geo.org/" target="_blank" rel="noopener noreferrer"><strong>H3</strong></a> en resolución 8 (~64 ha, seis vecinos equidistantes; Brodsky, 2018), manteniendo en este sitio web únicamente capas derivadas livianas y 36 matrices abiertas para acceso autónomo. <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="margin-left:0.35rem;vertical-align:middle;">Sitio oficial Data Cube Chile ↗</a> <a href="https://h3geo.org/" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="margin-left:0.25rem;vertical-align:middle;">Documentación H3 ↗</a></p>
+          
+          <h3>Colaboración humano–IA, apoyo gráfico y marco ético-legal</h3>
+          <p>En continuidad con los estándares de transparencia científica, la dirección científica, la formulación de hipótesis, la experiencia territorial, la curaduría de datos y la validación empírica corresponden en su totalidad al autor responsable, quien asume el contenido científico y editorial de la publicación (República de Chile, 1970a; COPE, 2023; ICMJE, 2024).</p>
+          <p>Las herramientas de inteligencia artificial se utilizaron únicamente como apoyo técnico auxiliar bajo revisión humana continua para la estructuración de componentes web interactivos, asistencia editorial y confección de láminas gráficas ilustrativas de apoyo pedagógico (Figuras 1.1, 1.2 y 4.1), posteriormente verificadas y rotuladas sobre los datos del estudio. Ninguna herramienta automatizada sustituye el criterio científico ni figura en calidad de autoría.</p>
+          <div class="chart-grid" style="margin-top:0.75rem;">
+            <div class="info-card">
+              <h4 style="margin:0 0 0.4rem 0;color:#003865;font-size:0.86rem;">Marco de referencia nacional (República de Chile)</h4>
+              <ul style="font-size:0.8rem;line-height:1.58;margin:0;padding-left:1.1rem;color:#334155;">
+                <li><strong>Ley N.º 17.336 (Propiedad Intelectual) y Ley N.º 17.374 Art. 29 (Secreto Estadístico):</strong> resguardan la autoría humana irrenunciable de la creación científica y prohíben divulgar microdatos censales individualizables (República de Chile, 1970a, 1970b).</li>
+                <li><strong>Ley N.º 21.719 (Protección de Datos Personales, reforma Ley N.º 19.628):</strong> establece principios de tratamiento lícito y proporcional; este observatorio restringe la publicación a agregados espaciales anónimos en manzanas, hexágonos y comunas sin datos personales (República de Chile, 2024).</li>
+                <li><strong>Política Nacional de IA y Boletín N.º 16.821-19:</strong> consagran transparencia técnica, trazabilidad metodológica y supervisión humana permanente (MinCiencia, 2024; Congreso Nacional de Chile, 2024).</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4 style="margin:0 0 0.4rem 0;color:#003865;font-size:0.86rem;">Marco de referencia internacional comparado</h4>
+              <ul style="font-size:0.8rem;line-height:1.58;margin:0;padding-left:1.1rem;color:#334155;">
+                <li><strong>UNESCO (2021) y OCDE (2024b):</strong> la Recomendación sobre la Ética de la IA (Resolución 41 C/23) y los Principios de la OCDE orientan el uso responsable de la IA hacia la equidad territorial, la explicabilidad y la rendición de cuentas.</li>
+                <li><strong>Reglamento (UE) 2024/1689 (Ley de IA de la Unión Europea):</strong> referente comparado en transparencia técnica (Art. 50) para señalar explícitamente contenido gráfico o apoyo técnico asistido por IA, manteniendo la jurisdicción chilena aplicable (Parlamento Europeo y Consejo de la Unión Europea, 2024).</li>
+                <li><strong>COPE (2023) e ICMJE (2024):</strong> directrices internacionales de ética editorial científica que exigen declarar de forma genérica y transparente el rol auxiliar de la IA bajo responsabilidad exclusiva de los autores humanos.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Resguardo de privacidad, trazabilidad y vínculo bibliográfico:</strong> En la práctica, estos marcos se traducen en dos salvaguardas concretas: toda información demográfica se publica únicamente agregada por manzanas estadísticas, hexágonos H3 y comunas (sin posibilidad de reidentificar hogares, conforme a las Leyes N.º 17.374 y N.º 21.719), y cada figura, fórmula o parámetro remite a fuentes arbitradas, conjuntos públicos y normativa oficial listados en la bibliografía.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ide-footer">
+    <div class="ide-footer-inner">
+      <div><strong>Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026)</strong><br/><span style="color:#94a3b8;font-size:0.73rem;">Autoría: John Treimun Ríos (<a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID</a>) · Investigación Territorial Aplicada · Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Apoyo técnico auxiliar de inteligencia artificial bajo marcos nacional e internacional.</span></div>
+      <div>Fuentes: DMC · <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer">Data Cube Chile</a> · USGS Landsat · NASA MODIS · NOAA CPC/NCEI · INE Censo 2024 · <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a> · <a href="datos.html">Datos abiertos y nota ética</a></div>
+    </div>
+  </footer>
+  <div id="citToast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="assets/cit_ui_kit.js?v=6af54a580d"></script>
+  <script src="assets/observatorio_data.js?v=6dccb3a5f5"></script>
+  <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
+  <script>
+    (function () {
+      const D = window.CIT_ICU_DATA || {};
+      const rows = D.diccionario_variables || [];
+      const DL_META = {"data_visor/islas_archipielago_1994_2026.geojson": {"nombre": "Islas térmicas H3 (1994–2026)", "desc": "220 polígonos disueltos del archipiélago térmico en las siete fechas satelitales (WGS84).", "fmt": "GeoJSON", "archivo": "islas_archipielago_1994_2026.geojson", "grupo": "1. Cartografía vectorial y diccionario metodológico"}, "data_visor/archipielagos_internos_y_maximos_gs.geojson": {"nombre": "Núcleos internos y polos máximos a 30 m", "desc": "133 polígonos de subarchipiélagos críticos y máximos locales en el Gran Santiago (WGS84).", "fmt": "GeoJSON", "archivo": "archipielagos_internos_y_maximos_gs.geojson", "grupo": "1. Cartografía vectorial y diccionario metodológico"}, "data_visor/descargas/diccionario_variables_observatorio.csv": {"nombre": "Diccionario técnico de variables (45 códigos)", "desc": "Definiciones, unidades, escalas espaciales, bloques y fuentes metodológicas en UTF-8.", "fmt": "CSV · UTF-8", "archivo": "diccionario_variables_observatorio.csv", "grupo": "1. Cartografía vectorial y diccionario metodológico"}, "data_visor/descargas/dmc_rms_etccdi_oficial_1961_2025.csv": {"nombre": "Series oficiales DMC ETCCDI (1961–2025)", "desc": "Cinco estaciones oficiales (Quinta Normal, Tobalaba, Pudahuel, El Yeso y Santo Domingo).", "fmt": "CSV · UTF-8", "archivo": "dmc_rms_etccdi_oficial_1961_2025.csv", "grupo": "2. Olas de calor oficiales DMC, sinergia nocturna y riesgo compuesto (1961–2026)"}, "data_visor/descargas/dmc_shifting_baseline_quinta_normal.csv": {"nombre": "Efecto línea base móvil P90 (Quinta Normal)", "desc": "Comparación del umbral armónico P90 y conteo de olas bajo 1961–1990, 1981–2010 y 1991–2020.", "fmt": "CSV · UTF-8", "archivo": "dmc_shifting_baseline_quinta_normal.csv", "grupo": "2. Olas de calor oficiales DMC, sinergia nocturna y riesgo compuesto (1961–2026)"}, "data_visor/descargas/dmc_tendencias_oficiales_1961_2025.csv": {"nombre": "Tendencias oficiales DMC (65 años)", "desc": "Pendientes Theil–Sen, Mann–Kendall, razón post/pre-2010 y años de quiebre Pettitt.", "fmt": "CSV · UTF-8", "archivo": "dmc_tendencias_oficiales_1961_2025.csv", "grupo": "2. Olas de calor oficiales DMC, sinergia nocturna y riesgo compuesto (1961–2026)"}, "data_visor/descargas/sinergia_cluhi_bajo_olas_dmc.csv": {"nombre": "Sinergia CLUHI en aire bajo olas DMC (520 m)", "desc": "Pruebas Mann–Whitney, IC 95 % bootstrap y Cliff δ por franja horaria y tipo de ola.", "fmt": "CSV · UTF-8", "archivo": "sinergia_cluhi_bajo_olas_dmc.csv", "grupo": "2. Olas de calor oficiales DMC, sinergia nocturna y riesgo compuesto (1961–2026)"}, "data_visor/descargas/acoplamiento_olas_dmc_archipielagos_42a.csv": {"nombre": "Acoplamiento sin tendencia olas × archipiélagos (42 años)", "desc": "Correlaciones brutas y sin tendencia lineal entre indicadores DMC y respuesta satelital.", "fmt": "CSV · UTF-8", "archivo": "acoplamiento_olas_dmc_archipielagos_42a.csv", "grupo": "2. Olas de calor oficiales DMC, sinergia nocturna y riesgo compuesto (1961–2026)"}, "data_visor/descargas/riesgo_compuesto_52_comunas_olas_hh_censo2024.csv": {"nombre": "Riesgo compuesto y triple en 52 comunas (H3 R8 × Censo 2024)", "desc": "Población total, vulnerable, isla HH (R8), riesgo compuesto y riesgo triple con MODIS noche.", "fmt": "CSV · UTF-8", "archivo": "riesgo_compuesto_52_comunas_olas_hh_censo2024.csv", "grupo": "2. Olas de calor oficiales DMC, sinergia nocturna y riesgo compuesto (1961–2026)"}, "data_visor/descargas/estaciones_dmc_rms_clasificadas_censo2024.csv": {"nombre": "Catálogo clasificado de 20 estaciones DMC", "desc": "Coordenadas, cota, tipología urbano–rural multivariada y longitud de registro (1949–2026).", "fmt": "CSV · UTF-8", "archivo": "estaciones_dmc_rms_clasificadas_censo2024.csv", "grupo": "3. Meteorología histórica DMC, ciclos espectrales y oscilaciones NOAA (1950–2026)"}, "data_visor/descargas/quiebres_megasequia_tipologia_temporada_1984_2026.csv": {"nombre": "Quiebres estructurales de megasequía en estaciones", "desc": "Contrastes pre/post-2010, pendientes Theil–Sen, Pettitt y ΔNDVI por tipología territorial.", "fmt": "CSV · UTF-8", "archivo": "quiebres_megasequia_tipologia_temporada_1984_2026.csv", "grupo": "3. Meteorología histórica DMC, ciclos espectrales y oscilaciones NOAA (1950–2026)"}, "data_visor/descargas/ciclo_diurno_24h_cluhi_e_inversion.csv": {"nombre": "Ciclo horario de 24 h (CLUHI e inversión térmica)", "desc": "Perfil horario promedio y P95 de la brecha urbano–rural y gradiente Lo Prado–Pudahuel.", "fmt": "CSV · UTF-8", "archivo": "ciclo_diurno_24h_cluhi_e_inversion.csv", "grupo": "3. Meteorología histórica DMC, ciclos espectrales y oscilaciones NOAA (1950–2026)"}, "data_visor/descargas/fourier_armonicos_k1_12.csv": {"nombre": "Espectro armónico de Fourier (k = 1..12)", "desc": "Amplitudes, fases, energía relativa y retardo estacional urbano (+2,72 días).", "fmt": "CSV · UTF-8", "archivo": "fourier_armonicos_k1_12.csv", "grupo": "3. Meteorología histórica DMC, ciclos espectrales y oscilaciones NOAA (1950–2026)"}, "data_visor/descargas/oscilaciones_climaticas_noaa_1950_2026.csv": {"nombre": "Series mensuales oficiales NOAA CPC/NCEI (1950–2026)", "desc": "923 meses continuos de ONI, RONI, Niño 1+2, Niño 3.4, SOI, SAM/AAO y PDO.", "fmt": "CSV · UTF-8", "archivo": "oscilaciones_climaticas_noaa_1950_2026.csv", "grupo": "3. Meteorología histórica DMC, ciclos espectrales y oscilaciones NOAA (1950–2026)"}, "data_visor/descargas/correlaciones_enos_sam_pdo_fdr.csv": {"nombre": "Pruebas ENOS/SAM/PDO con corrección FDR", "desc": "Batería de 64 correlaciones de Spearman y valores q de Benjamini–Hochberg.", "fmt": "CSV · UTF-8", "archivo": "correlaciones_enos_sam_pdo_fdr.csv", "grupo": "3. Meteorología histórica DMC, ciclos espectrales y oscilaciones NOAA (1950–2026)"}, "data_visor/descargas/resumen_fases_oni_dcc42y.csv": {"nombre": "Medianas estivales por fase ONI (42 años)", "desc": "Respuesta térmica de superficie en veranos El Niño, Neutro y La Niña (1985–2026).", "fmt": "CSV · UTF-8", "archivo": "resumen_fases_oni_dcc42y.csv", "grupo": "3. Meteorología histórica DMC, ciclos espectrales y oscilaciones NOAA (1950–2026)"}, "data_visor/descargas/serie_acoplada_olas_calor_dcc_1985_2026.csv": {"nombre": "Serie acoplada olas DMC y cubo 30 m (1985–2026)", "desc": "78 registros estacionales DJF y JJA (1985–2026) con control de calidad nubosa, TST urbana, SUHI, envolvente y oasis.", "fmt": "CSV · UTF-8", "archivo": "serie_acoplada_olas_calor_dcc_1985_2026.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/regimenes_antes_despues_dcc42y.csv": {"nombre": "Regímenes pre/post-2010 y veranos con olas (42a)", "desc": "Pruebas Mann–Whitney en verano DJF e invierno JJA sobre el cubo de 42 años.", "fmt": "CSV · UTF-8", "archivo": "regimenes_antes_despues_dcc42y.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/pettitt_h3_anios_dcc42y.csv": {"nombre": "Calendario de quiebres Pettitt en H3 (42a)", "desc": "Distribución anual de celdas H3 con quiebre significativo (p < 0,05) y salto térmico mediano ΔT por temporada.", "fmt": "CSV · UTF-8", "archivo": "pettitt_h3_anios_dcc42y.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/perfil_52_comunas_dcc42y.csv": {"nombre": "Perfil multidecadal de 42 años por comuna", "desc": "SUHI media DJF/JJA, tendencias intraurbanas y salto Pettitt en las 52 comunas.", "fmt": "CSV · UTF-8", "archivo": "perfil_52_comunas_dcc42y.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/dcc_mrct_anual_archipielagos_VERANO_DJF.csv": {"nombre": "Núcleos internos y oasis en verano DJF (42a)", "desc": "Superficie anual de envolvente ≥ +2 °C, núcleos internos, polos ≥ +4 °C y oasis.", "fmt": "CSV · UTF-8", "archivo": "dcc_mrct_anual_archipielagos_VERANO_DJF.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/dcc_mrct_anual_archipielagos_INVIERNO_JJA.csv": {"nombre": "Núcleos internos en invierno JJA (42a)", "desc": "Serie estacional invernal de estructura térmica urbana a 30 m (1986–2026).", "fmt": "CSV · UTF-8", "archivo": "dcc_mrct_anual_archipielagos_INVIERNO_JJA.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/dcc_mrct_perfil_radial_VERANO_DJF.csv": {"nombre": "Perfil radial borde–interior en verano DJF (42a)", "desc": "Gradiente térmico espacial por anillos desde el contorno hacia el núcleo urbano.", "fmt": "CSV · UTF-8", "archivo": "dcc_mrct_perfil_radial_VERANO_DJF.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/dcc_mrct_perfil_radial_INVIERNO_JJA.csv": {"nombre": "Perfil radial borde–interior en invierno JJA (42a)", "desc": "Estructura radial de temperaturas superficiales en invierno sobre cuatro décadas.", "fmt": "CSV · UTF-8", "archivo": "dcc_mrct_perfil_radial_INVIERNO_JJA.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/trayectoria_ire_poincare_mrct.csv": {"nombre": "Trayectoria anual de estabilidad IRE y Poincaré H²", "desc": "Índice de estabilidad térmica, distancia hiperbólica y coherencia temporal.", "fmt": "CSV · UTF-8", "archivo": "trayectoria_ire_poincare_mrct.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/serie_anual_archipielagos_internos_30m.csv": {"nombre": "Serie anual de archipiélagos internos 30 m (2014–2025)", "desc": "Evolución de alta frecuencia de componentes internos críticos en el Gran Santiago.", "fmt": "CSV · UTF-8", "archivo": "serie_anual_archipielagos_internos_30m.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/dinamica_direccional_bordes_mrct.csv": {"nombre": "Dinámica direccional de bordes a 30 m", "desc": "Velocidad y gradiente térmico por cuadrantes geográficos del borde urbano.", "fmt": "CSV · UTF-8", "archivo": "dinamica_direccional_bordes_mrct.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/morfometria_archipielago_1994_2026.csv": {"nombre": "Morfometría de archipiélagos H3 (1994–2026)", "desc": "Número de islas, isla máxima, LPI, LSI y distancia al vecino más cercano (ENN).", "fmt": "CSV · UTF-8", "archivo": "morfometria_archipielago_1994_2026.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/regimenes_cinematicos_pixel30m_2014_2025.csv": {"nombre": "Regímenes cinemáticos píxel a píxel a 30 m (2014–2025)", "desc": "Superficie, velocidad SUHI, velocidad intraurbana y ΔNDVI por estrato y régimen.", "fmt": "CSV · UTF-8", "archivo": "regimenes_cinematicos_pixel30m_2014_2025.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/anios_quiebre_30m_estratos.csv": {"nombre": "Años de quiebre térmico a 30 m por estrato (2016–2024)", "desc": "Conteo de píxeles activos con mayor salto interanual en ciudad, borde y valle.", "fmt": "CSV · UTF-8", "archivo": "anios_quiebre_30m_estratos.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/perfil_52_comunas_derivadas_30m.csv": {"nombre": "Fases comunales y derivadas a 30 m (52 comunas)", "desc": "Velocidad, aceleración, Jerk y sensibilidad verde local por comuna.", "fmt": "CSV · UTF-8", "archivo": "perfil_52_comunas_derivadas_30m.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/perfil_radial_borde_interior_mrct.csv": {"nombre": "Gradiente radial de contorno 30 m (2014–2025)", "desc": "Gradientes abruptos frente a transiciones graduales en el borde térmico metropolitano.", "fmt": "CSV · UTF-8", "archivo": "perfil_radial_borde_interior_mrct.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/subarchipielagos_internos_nombrados_2023_2025.csv": {"nombre": "Catálogo de subarchipiélagos internos nombrados (243 registros)", "desc": "Superficie, máximos locales, gradiente de borde y año modal de quiebre (2023–2025; Top 15 en Cuadro 5.5).", "fmt": "CSV · UTF-8", "archivo": "subarchipielagos_internos_nombrados_2023_2025.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/modis_suhi_dia_noche_2000_2026.csv": {"nombre": "Serie MODIS Terra/Aqua día y noche (2000–2026)", "desc": "Anomalía superficial diurna y nocturna frente a valle irrigado y secano (1 km).", "fmt": "CSV · UTF-8", "archivo": "modis_suhi_dia_noche_2000_2026.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/modis_52_comunas_dia_vs_noche_2000_2026.csv": {"nombre": "MODIS día frente a noche en 52 comunas", "desc": "Inversión geográfica entre polos diurnos norponiente y cañones nocturnos centro-oriente.", "fmt": "CSV · UTF-8", "archivo": "modis_52_comunas_dia_vs_noche_2000_2026.csv", "grupo": "4. Cubo Data Cube Chile (42 años a 30 m), MODIS noche y morfometría de archipiélagos"}, "data_visor/descargas/tabla_aplicada_52_comunas_exposicion_y_mitigacion.csv": {"nombre": "52 comunas: Censo 2024 (H3 R9), IPMT y cartera E3", "desc": "Residentes en islas HH (R9), grupos vulnerables, prioridad IPMT, metas de superficie y enfriamiento estimado E3.", "fmt": "CSV · UTF-8", "archivo": "tabla_aplicada_52_comunas_exposicion_y_mitigacion.csv", "grupo": "5. Exposición social Censo 2024, mitigación E3 y pronóstico sinóptico a 5 días"}, "data_visor/descargas/sensibilidad_pesos_ipmt.csv": {"nombre": "Sensibilidad de ponderaciones del índice IPMT", "desc": "Estabilidad del ranking comunal frente al esquema base y seis combinaciones alternativas de pesos (7 filas).", "fmt": "CSV · UTF-8", "archivo": "sensibilidad_pesos_ipmt.csv", "grupo": "5. Exposición social Censo 2024, mitigación E3 y pronóstico sinóptico a 5 días"}, "data_visor/descargas/pronostico_52_comunas_5d_coalescencia.csv": {"nombre": "Pronóstico sinóptico 5 días y frontera de coalescencia", "desc": "Superficie en frontera de alta susceptibilidad y anomalías proyectadas frente a P90.", "fmt": "CSV · UTF-8", "archivo": "pronostico_52_comunas_5d_coalescencia.csv", "grupo": "5. Exposición social Censo 2024, mitigación E3 y pronóstico sinóptico a 5 días"}};
+      let toastTimer = null;
+      window.showToast = function (msg) {
+        const el = document.getElementById('citToast');
+        if (!el) return;
+        el.textContent = String(msg || '');
+        el.style.display = 'block';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3000);
+      };
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+      window.actualizarPreviewDescarga = function () {
+        const sel = document.getElementById('selDescargaRapida');
+        const box = document.getElementById('dlQuickMeta');
+        if (!sel || !box) return;
+        const m = DL_META[sel.value];
+        if (!m) return;
+        box.innerHTML = `<strong>${esc(m.fmt)}</strong> · ${esc(m.grupo)}<br/>${esc(m.desc)}`;
+      };
+      window.descargarSeleccionRapida = function () {
+        const sel = document.getElementById('selDescargaRapida');
+        if (!sel || !sel.value) return;
+        const m = DL_META[sel.value] || { archivo: sel.value };
+        const a = document.createElement('a');
+        a.href = sel.value;
+        a.download = m.archivo || '';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.showToast(`Descargando ${m.nombre || 'archivo'}...`);
+      };
+      window.toggleTodosAcordeonesDatos = function () {
+        const accs = Array.from(document.querySelectorAll('#dlAccContainer details.dl-acc'));
+        const abrir = accs.some(d => !d.open);
+        accs.forEach(d => { d.open = abrir; });
+        const btn = document.getElementById('btnToggleAccDatos');
+        if (btn) btn.textContent = abrir ? 'Contraer todos' : 'Expandir todos';
+      };
+      window.filtrarDiccionarioDatos = function () {
+        const q = (document.getElementById('inpFiltroDiccDatos')?.value || '').trim().toLowerCase();
+        const filt = q ? rows.filter(r => Object.values(r).some(v => String(v || '').toLowerCase().includes(q))) : rows;
+        const tb = document.getElementById('tblDiccDatosBody');
+        if (tb) {
+          tb.innerHTML = filt.map(r => `<tr><td class="nowrap-cell"><code>${esc(r.codigo)}</code></td><td><strong>${esc(r.nombre)}</strong></td><td>${esc(r.unidad)}</td><td>${esc(r.escala)}</td><td>${esc(r.categoria || '')}</td><td>${esc(r.definicion)}</td><td>${esc(r.metodo_y_fuente || '')}</td></tr>`).join('');
+          const metaEl = tb.closest('.card')?.querySelector('.table-export-meta');
+          if (metaEl) metaEl.textContent = `${filt.length} filas visibles · 7 columnas · descarga tabular Excel (.xlsx)`;
+        }
+        const cnt = document.getElementById('cntDiccDatos');
+        if (cnt) cnt.textContent = `${filt.length} de ${rows.length} variables`;
+      };
+      window.copiarApaDatos = function () {
+        const cite = 'Treimun Ríos, J. (2026). Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición Censo 2024 y pronóstico espacial. Investigación Territorial Aplicada. https://ontologiaterritorial.github.io/Isla_de_Calor_RMS/';
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(cite).then(() => window.showToast('Cita APA 7 copiada al portapapeles.')).catch(() => window.showToast('No se pudo copiar automáticamente.'));
+        } else {
+          window.showToast('Cita disponible para copiar desde el pie del observatorio.');
+        }
+      };
+      document.addEventListener('DOMContentLoaded', () => {
+        window.actualizarPreviewDescarga();
+        window.filtrarDiccionarioDatos();
+        if (window.attachExcelExportBars) window.attachExcelExportBars();
+      });
+    })();
+  </script>
+</body>
+</html>

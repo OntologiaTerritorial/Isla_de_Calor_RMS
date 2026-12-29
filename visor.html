@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visor histórico H3 (1985–2026) · Isla de calor RMS · John Treimun Ríos</title>
+  <meta name="description" content="Visor cartográfico interactivo en malla hexagonal H3 (13.227 celdas, 1985–2026) con temperatura superficial normalizada a 520 m, derivadas cinemáticas a 30 m, núcleos térmicos internos y exposición Censo 2024 en la Región Metropolitana de Santiago." />
+  <meta name="author" content="John Treimun Ríos" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Visor histórico H3 (1985–2026) · Isla de calor urbana RMS" />
+  <meta property="og:description" content="Explore la evolución térmica 1985–2026, derivadas a 30 m y sensibilidad verde en 13.227 hexágonos H3 de las 52 comunas de la Región Metropolitana, por John Treimun Ríos." />
+  <meta property="og:image" content="assets/img/fig2_archipielago_domo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=0e17de45f2" />
+</head>
+<body>
+  <a href="#main-visor" class="skip-link">Ir al mapa y controles del visor</a>
+  <header class="ide-header" role="banner">
+    <div class="ide-header-inner">
+      <div class="ide-brand">
+        <span class="ide-wordmark">OBSERVATORIO ISLA DE CALOR · RMS</span>
+        <span class="ide-brand-divider" aria-hidden="true"></span>
+        <span class="ide-brand-title">Investigación Territorial Aplicada</span>
+      </div>
+      <nav class="app-tabs no-print" aria-label="Navegación principal del observatorio">
+        <a href="index.html" class="app-tab-btn">Inicio</a>
+        <a href="visor.html" class="app-tab-btn active" aria-current="page">Visor H3</a>
+        <a href="olas.html" class="app-tab-btn">Olas de calor</a>
+        <a href="monografia.html" class="app-tab-btn">Monografía</a>
+        <a href="datos.html" class="app-tab-btn">Datos abiertos</a>
+      </nav>
+    </div>
+  </header>
+  <section class="visor-hero">
+    <div class="editorial-hero-bg" style="background-image:url('assets/img/fig1_balance_canon.jpg');" aria-hidden="true"></div>
+    <div class="visor-hero-scrim" aria-hidden="true"></div>
+    <div class="visor-hero-inner">
+      <div>
+        <span class="visor-kicker">Diagnóstico histórico retrospectivo · 1985–2026</span>
+        <h1>Visor histórico hexagonal H3 (1985–2026)</h1>
+        <p><strong>Función y alcance:</strong> permite explorar qué ocurrió y cómo cambió el calor superficial en las 52 comunas durante cuatro décadas sobre 13.227 celdas de la malla global <a href="https://h3geo.org/" target="_blank" rel="noopener noreferrer" style="color:#fde68a;text-decoration:underline;text-underline-offset:2px;"><strong>H3</strong></a> (sistema espacial jerárquico en hexágonos equidistantes creado por Uber Engineering; resolución 8, ~64 ha/celda), con temperatura ajustada a 520 m, cubo Data Cube Chile de 42 años (verano e invierno), derivadas a 30 m y exposición del Censo 2024. <em>Úselo para trayectorias históricas, comparación entre dos barrios y fichas comunales.</em></p>
+      </div>
+      <div class="visor-hero-meta">
+        <span>H3 Resolución 8 (~64 ha · 6 vecinos equidistantes) · <a href="https://h3geo.org/" target="_blank" rel="noopener noreferrer" style="color:#fde68a;text-decoration:underline;text-underline-offset:2px;">h3geo.org ↗</a></span>
+        <a href="monografia.html?cap=sec2" class="visor-hero-switch">¿Qué es H3 y cómo se calibró? Ir al Cap. 2 →</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="visor-shell" id="main-visor">
+    <div id="visorGuideBanner" class="cit-guide-banner no-print" role="region" aria-label="Guía rápida de uso">
+      <div class="cit-guide-steps">
+        <span><strong>1.</strong> Elija indicador y año arriba</span>
+        <span><strong>2.</strong> Pulse cualquier hexágono H3 del mapa</span>
+        <span><strong>3.</strong> Use <em>Comparar desde aquí</em> para contrastar dos barrios o <em>Ficha [comuna]</em> para imprimir</span>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="descartarGuiaVisor('cit_guide_visor_h3_v1','visorGuideBanner')">Entendido</button>
+    </div>
+    <div class="card visor-toolbar-card">
+      <div class="visor-filter-clean">
+        <label><span class="lbl-row">Indicador cartográfico <button type="button" class="cit-info-btn no-print" data-tip-title="Indicadores H3 (1985–2026)" data-tip="Incluye serie multifecha (1994–2026), cubo Data Cube Chile de 42 años (quiebres Pettitt, verano DJF e invierno JJA) y derivadas cinemáticas a 30 m (2014–2025)." aria-label="Ayuda sobre indicador cartográfico" aria-expanded="false">i</button><span id="visorSerieTag" class="visor-serie-badge" style="display:none;">Serie fija</span></span>
+          <select id="selVarVisor" class="cit-select" onchange="actualizarEstilosVisor()"></select>
+        </label>
+
+        <div class="visor-field-group">
+          <span>Año estival / serie</span>
+          <div class="visor-inline-ctl">
+            <select id="selFechaVisor" class="cit-select" aria-label="Año satelital" onchange="actualizarEstilosVisor()"></select>
+            <button type="button" class="btn btn-sm btn-navy" onclick="animarFechas()" id="btnPlayFechas" title="Reproducir evolución 1994–2026">▶</button>
+          </div>
+        </div>
+
+        <div class="visor-field-group">
+          <span>Comuna o sitio de consulta</span>
+          <div class="visor-inline-ctl">
+            <select id="selComunaVisor" class="cit-select" aria-label="Comuna de consulta" onchange="aplicarFiltroComuna()">
+              <option value="ALL" selected>Todas las comunas (13.227 H3)</option>
+              <option value="13502">Alhué (8.441 hab.)</option>
+              <option value="13402">Buin (118.584 hab.)</option>
+              <option value="13403">Calera de Tango (26.460 hab.)</option>
+              <option value="13102">Cerrillos (84.637 hab.)</option>
+              <option value="13103">Cerro Navia (127.684 hab.)</option>
+              <option value="13301">Colina (182.635 hab.)</option>
+              <option value="13104">Conchalí (119.335 hab.)</option>
+              <option value="13503">Curacaví (35.509 hab.)</option>
+              <option value="13105">El Bosque (154.363 hab.)</option>
+              <option value="13602">El Monte (37.672 hab.)</option>
+              <option value="13106">Estación Central (171.897 hab.)</option>
+              <option value="13107">Huechuraba (105.685 hab.)</option>
+              <option value="13108">Independencia (118.958 hab.)</option>
+              <option value="13603">Isla de Maipo (39.798 hab.)</option>
+              <option value="13109">La Cisterna (105.370 hab.)</option>
+              <option value="13110">La Florida (379.520 hab.)</option>
+              <option value="13111">La Granja (113.100 hab.)</option>
+              <option value="13112">La Pintana (176.601 hab.)</option>
+              <option value="13113">La Reina (91.766 hab.)</option>
+              <option value="13302">Lampa (148.686 hab.)</option>
+              <option value="13114">Las Condes (298.400 hab.)</option>
+              <option value="13115">Lo Barnechea (108.606 hab.)</option>
+              <option value="13116">Lo Espejo (87.966 hab.)</option>
+              <option value="13117">Lo Prado (99.013 hab.)</option>
+              <option value="13118">Macul (123.425 hab.)</option>
+              <option value="13119">Maipú (507.632 hab.)</option>
+              <option value="13504">María Pinto (15.705 hab.)</option>
+              <option value="13501">Melipilla (135.095 hab.)</option>
+              <option value="13120">Ñuñoa (246.649 hab.)</option>
+              <option value="13604">Padre Hurtado (81.220 hab.)</option>
+              <option value="13404">Paine (77.773 hab.)</option>
+              <option value="13121">Pedro Aguirre Cerda (96.522 hab.)</option>
+              <option value="13605">Peñaflor (96.180 hab.)</option>
+              <option value="13122">Peñalolén (241.127 hab.)</option>
+              <option value="13202">Pirque (28.833 hab.)</option>
+              <option value="13123">Providencia (144.232 hab.)</option>
+              <option value="13124">Pudahuel (230.955 hab.)</option>
+              <option value="13201">Puente Alto (570.413 hab.)</option>
+              <option value="13125">Quilicura (216.057 hab.)</option>
+              <option value="13126">Quinta Normal (134.189 hab.)</option>
+              <option value="13127">Recoleta (152.501 hab.)</option>
+              <option value="13128">Renca (148.004 hab.)</option>
+              <option value="13401">San Bernardo (305.600 hab.)</option>
+              <option value="13129">San Joaquín (93.145 hab.)</option>
+              <option value="13203">San José de Maipo (16.434 hab.)</option>
+              <option value="13130">San Miguel (149.746 hab.)</option>
+              <option value="13505">San Pedro (11.429 hab.)</option>
+              <option value="13131">San Ramón (75.166 hab.)</option>
+              <option value="13101">Santiago (437.955 hab.)</option>
+              <option value="13601">Talagante (75.930 hab.)</option>
+              <option value="13303">Tiltil (20.346 hab.)</option>
+              <option value="13132">Vitacura (84.691 hab.)</option>
+            </select>
+            <button type="button" id="btnSitesPopover" class="btn btn-sm" onclick="toggleVisorSitesPopover(event)" aria-expanded="false" title="Buscar hexágono o saltar a lugares clave">Sitios ▾</button>
+          </div>
+          <div id="visorSitesPopover" class="visor-sites-popover no-print" onclick="event.stopPropagation()">
+            <div style="display:flex;gap:0.35rem;margin-bottom:0.55rem;">
+              <input id="inpSearchVisor" class="cit-input cit-input-compact" type="text" aria-label="Buscar comuna o identificador H3" placeholder="ID H3 o comuna…" onkeyup="if(event.key==='Enter')buscarElemento();" style="flex:1 1 auto;" />
+              <button type="button" class="btn btn-sm btn-navy" onclick="buscarElemento()">Ir</button>
+            </div>
+            <div id="presetsBar" class="presets-bar" style="margin-top:0;padding-top:0;border-top:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visor-subbar" style="margin-top:0.46rem;padding-top:0.4rem;display:flex;align-items:center;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;">
+        <div id="visorVarHint" style="font-size:0.74rem;color:var(--cit-subtle);flex:1 1 280px;"></div>
+        <div class="no-print" style="display:flex;gap:0.35rem;flex-shrink:0;">
+          <button type="button" class="btn btn-sm" onclick="copiarEnlaceVisor()">Copiar enlace</button>
+          <button type="button" class="btn-xls btn-sm" onclick="descargarConsultaExcel()">Excel (.xlsx)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="visor-grid">
+      <div class="cit-map-stage">
+        <div id="visorMap"></div>
+        <div id="visorLoadingOverlay" class="visor-loading" aria-live="polite">Cargando 13.227 hexágonos H3 (1985–2026)…</div>
+
+        <div class="visor-layers-dock no-print" onclick="event.stopPropagation()">
+          <button type="button" id="btnVisorLayers" class="cit-map-tool-btn" onclick="toggleVisorLayersPanel(event)" aria-expanded="false">☷ Capas y fondo ▾</button>
+          <div id="visorLayersPanel" class="visor-layers-panel">
+            <div class="visor-layers-sec">
+              <div class="visor-layers-title"><span>Superposiciones temáticas</span><button type="button" class="cit-ct-btn" onclick="setVisorLens('clean')">Limpiar</button></div>
+              <label class="visor-chk-row"><input type="checkbox" id="chkLensIslas" onchange="setVisorLens('islas', this.checked)" /><span>Islas térmicas Gi* (corte)</span><button type="button" class="cit-info-btn" data-tip-title="Islas térmicas Gi*" data-tip="Contornos de agrupamiento cálido estadísticamente significativo (Getis–Ord Gi*, p < 0,01) del verano seleccionado." aria-label="Ayuda islas Gi*" aria-expanded="false">i</button></label>
+              <label class="visor-chk-row"><input type="checkbox" id="chkLensMrct" onchange="setVisorLens('mrct', this.checked)" /><span>Núcleos internos (30 m)</span><button type="button" class="cit-info-btn" data-tip-title="Núcleos térmicos internos (30 m)" data-tip="Subarchipiélagos críticos (≥ +2 °C sobre la mediana urbana) y picos máximos detectados a 30 m en 2023–2025." aria-label="Ayuda núcleos internos" aria-expanded="false">i</button></label>
+              <label class="visor-chk-row"><input type="checkbox" id="chkLensEst" onchange="setVisorLens('est', this.checked)" /><span>Estaciones DMC (20)</span><button type="button" class="cit-info-btn" data-tip-title="Estaciones DMC" data-tip="Las 20 estaciones meteorológicas oficiales de la Dirección Meteorológica de Chile usadas para validar piel y aire." aria-label="Ayuda estaciones DMC" aria-expanded="false">i</button></label>
+              <label class="visor-chk-row"><input type="checkbox" id="chkLensNoche" onchange="setVisorLens('noche', this.checked)" /><span>Calor nocturno MODIS (1 km)</span><button type="button" class="cit-info-btn" data-tip-title="Calor nocturno MODIS" data-tip="Superpone la anomalía nocturna de verano 2020–2026 (~22:30 y 01:30 h). Los hexágonos siguen siendo consultables con clic." aria-label="Ayuda MODIS noche" aria-expanded="false">i</button></label>
+            </div>
+            <div class="visor-layers-sec">
+              <div class="visor-layers-title"><span>Cartografía base</span></div>
+              <select id="selBasemapVisor" class="cit-select" style="width:100%;height:32px;font-size:0.75rem;" onchange="cambiarBasemapVisor()">
+                <option value="esri_gray" selected>Gris cartográfico claro (Esri)</option>
+                <option value="esri_dark">Cartográfico nocturno (Esri Dark)</option>
+                <option value="esri_topo">Topográfico (Esri)</option>
+                <option value="esri_sat">Satelital (Esri)</option>
+                <option value="osm">OpenStreetMap</option>
+                <option value="none">Sin fondo</option>
+              </select>
+            </div>
+            <div class="visor-layers-sec">
+              <div class="visor-layers-title"><span>Opacidad malla H3</span><span id="lblVisorOpacity" class="mono">65 %</span></div>
+              <input id="rngVisorOpacity" type="range" min="0.10" max="0.90" step="0.05" value="0.65" style="width:100%;accent-color:var(--cit-navy);" oninput="actualizarOpacidadH3(this.value)" />
+            </div>
+          </div>
+        </div>
+
+        <div id="hoverStrip" class="hover-strip" aria-live="polite">Pulse o deslice sobre cualquier hexágono H3…</div>
+      </div>
+
+      <aside class="visor-panel">
+        <div class="mini-kpis" id="visorMiniKpis"></div>
+        <div class="info-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <h4 id="selTitle" style="margin:0;color:var(--cit-navy);font-size:0.93rem;">Ficha territorial del hexágono H3</h4>
+            <span id="selBadgePct" class="pill pill-blue">Panorama RMS</span>
+          </div>
+          <div id="selDetails" style="font-size:0.8rem;color:var(--cit-secondary);margin-top:0.45rem;">Cargando cobertura H3...</div>
+          <div class="sel-actions-row no-print">
+            <button type="button" id="btnPinRefA" class="btn btn-sm" onclick="fijarReferenciaA()">Comparar desde aquí</button><button type="button" class="cit-info-btn" data-tip-title="Comparar dos lugares (A vs. B)" data-tip="Fije este hexágono como referencia A y luego pulse cualquier otro barrio o lugar clave para superponer ambas curvas históricas 1994–2026." aria-label="Ayuda sobre Comparar desde aquí" aria-expanded="false">i</button>
+            <button type="button" id="btnFichaComVisor" class="btn btn-sm" onclick="abrirFichaComunaActual()">Ficha comunal (1 pág.)</button>
+          </div>
+          <div id="selInterpretacion" class="interp-box" aria-live="polite"></div>
+          <div id="compareStrip" class="compare-strip" aria-live="polite" style="display:none;"></div>
+        </div>
+        <div class="chart-card" style="padding:0.75rem;margin:0;">
+          <h4 style="margin:0 0 0.25rem 0;font-size:0.81rem;">Posición respecto del resto de la región</h4>
+          <div id="chartContextoRango" class="ctx-chart"></div>
+        </div>
+        <div class="chart-card" style="padding:0.75rem;margin:0;">
+          <h4 style="margin:0 0 0.25rem 0;font-size:0.81rem;">Trayectoria multifecha (clic en un año cambia el mapa)</h4>
+          <div id="chartSerieUnidad" class="ctx-chart"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="visor-detail-band" aria-label="Tablas históricas y diccionario H3">
+      <div class="home-band-label" style="max-width:none;margin-bottom:0.55rem;">Datos tabulares y metodología · Historial hexagonal H3 (1985–2026)</div>
+      <div class="card" style="padding:1.15rem 1.35rem;">
+      <div class="tabs-bar no-print" role="tablist" aria-label="Tablas de consulta del visor">
+        <button type="button" role="tab" aria-selected="true" aria-controls="tabHexHist" class="tab-btn active" onclick="activarTablaVisor('tabHexHist', this)">1. Historial 1994–2026 del hexágono</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tabExploradorHex" class="tab-btn" onclick="activarTablaVisor('tabExploradorHex', this)">2. Ranking histórico de hexágonos</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tabComunasHist" class="tab-btn" onclick="activarTablaVisor('tabComunasHist', this)">3. Consolidado histórico comunal</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tabDiccionarioVisor" class="tab-btn" onclick="activarTablaVisor('tabDiccionarioVisor', this)">4. Diccionario autocontenido</button>
+      </div>
+
+      <div id="tabHexHist" role="tabpanel" class="tab-panel active">
+        <div class="table-export-bar no-print" style="margin-top:0;">
+          <span id="lblTablaHexSel" class="table-export-meta">Trayectoria temporal completa del hexágono H3 seleccionado (1994–2026)</span>
+          <button type="button" class="btn-xls btn-sm" onclick="exportarTablaHexActual()">Excel (.xlsx)</button>
+        </div>
+        <div class="table-wrap">
+          <table data-title="Visor_H3_Historial_Hexagono_1994_2026" data-label="Historial 1994–2026 del hexágono H3 seleccionado">
+            <thead><tr><th>Año</th><th>TST obs (°C)</th><th>TST* 520 m (°C)<button type="button" class="cit-info-btn" data-tip="Temperatura superficial ajustada a una cota común (520 m s. n. m.) para no confundir relieve cordillerano con calor urbano." aria-label="Ayuda TST*" aria-expanded="false">i</button></th><th>SUHI irrig. (°C)<button type="button" class="cit-info-btn" data-tip="Diferencia frente al valle agrícola regado (°C). Positivo = más cálido que cultivos irrigados." aria-label="Ayuda SUHI irrigado" aria-expanded="false">i</button></th><th>SUHI secano (°C)<button type="button" class="cit-info-btn" data-tip="Diferencia frente a cerros áridos sin riego (°C). En verano diurno suele ser negativo en zonas con árboles." aria-label="Ayuda SUHI secano" aria-expanded="false">i</button></th><th>NDVI<button type="button" class="cit-info-btn" data-tip="Índice de vigor vegetal (−1 a +1; mayor = más vegetación activa)." aria-label="Ayuda NDVI" aria-expanded="false">i</button></th><th>NDBI<button type="button" class="cit-info-btn" data-tip="Índice de área edificada y suelo mineral desnudo." aria-label="Ayuda NDBI" aria-expanded="false">i</button></th><th>MNDWI<button type="button" class="cit-info-btn" data-tip="Índice de agua y humedad superficial (más alto = más humedad)." aria-label="Ayuda MNDWI" aria-expanded="false">i</button></th><th>Albedo<button type="button" class="cit-info-btn" data-tip="Fracción de radiación solar reflejada (0 = absorbe todo; 1 = refleja todo)." aria-label="Ayuda Albedo" aria-expanded="false">i</button></th><th>Imp. (%)<button type="button" class="cit-info-btn" data-tip="Proxy espectral Landsat de superficie sellada relativa; sensible a humedad y cambio de sensor (no equivale a catastro predial)." aria-label="Ayuda Impermeable" aria-expanded="false">i</button></th></tr></thead>
+            <tbody id="tblHexHistBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tabExploradorHex" role="tabpanel" class="tab-panel">
+        <div class="table-export-bar no-print" style="margin-top:0;flex-wrap:wrap;gap:0.5rem;">
+          <span id="lblTablaExp" class="table-export-meta">150 hexágonos principales (clic en una fila centra el mapa)</span>
+          <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+            <input id="inpFiltroTablaExp" class="cit-input cit-input-compact" type="text" aria-label="Filtrar ranking por comuna o ID H3" placeholder="Filtrar tabla por comuna o ID…" oninput="renderTablaExplorador()" style="width:190px;" />
+            <select id="selOrdenExp" class="cit-select cit-input-compact" onchange="renderTablaExplorador()" aria-label="Orden de ranking">
+              <option value="var_actual" selected>Orden: mayor valor indicador actual</option>
+              <option value="calentamiento">Orden: mayor calentamiento (Δ94→26)</option>
+              <option value="enfriamiento">Orden: mayor enfriamiento (Δ94→26)</option>
+              <option value="delta_pettitt_42y">Orden: mayor salto Pettitt 42 años (°C)</option>
+              <option value="vel_intra_42y">Orden: mayor velocidad intraurb. 42 años</option>
+              <option value="suhi_42y_jja">Orden: mayor SUHI invernal JJA (42 años)</option>
+              <option value="vel_intra">Orden: mayor velocidad intraurb. 14–25</option>
+              <option value="acel">Orden: mayor aceleración térmica (A)</option>
+              <option value="poblacion">Orden: mayor población Censo 2024</option>
+              <option value="ipmt">Orden: mayor prioridad IPMT</option>
+            </select>
+            <button type="button" class="btn-xls btn-sm" onclick="exportarHexFiltradosExcel()">Excel (.xlsx)</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table data-title="Visor_H3_Ranking_Hexagonos" data-label="Ranking histórico de hexágonos H3 (1985–2026)">
+            <thead><tr><th>ID H3<button type="button" class="cit-info-btn" data-tip="Identificador hexadecimal único de 64 bits del sistema espacial jerárquico H3 (Uber Engineering, h3geo.org) en resolución 8 (~64 ha y seis vecinos equidistantes)." aria-label="Ayuda ID H3" aria-expanded="false">i</button></th><th>Comuna</th><th>Cota (m)</th><th>Pob. 2024</th><th>TST* 1994 (°C)</th><th>TST* 2026 (°C)</th><th>ΔTST* 94→26 (°C)</th><th>SUHI 2026 (°C)</th><th>Quiebre 42a<button type="button" class="cit-info-btn" data-tip="Año mediano de salto brusco según la prueba de Pettitt (1985–2026); 'n.s.' = sin cambio significativo (p ≥ 0,05)." aria-label="Ayuda Quiebre 42a" aria-expanded="false">i</button></th><th>Salto Pettitt (°C)<button type="button" class="cit-info-btn" data-tip="Cambio térmico (°C) después frente a antes del año de quiebre detectado en 42 años." aria-label="Ayuda Salto Pettitt" aria-expanded="false">i</button></th><th>Vel. 42a (°C/déc)<button type="button" class="cit-info-btn" data-tip="Tendencia intraurbana de 42 años (°C/década) respecto de la mediana del Gran Santiago." aria-label="Ayuda Vel. 42a" aria-expanded="false">i</button></th><th>SUHI Inv. (°C)<button type="button" class="cit-info-btn" data-tip="Exceso superficial diurno promedio de invierno (JJA, 1985–2026) frente al valle regado." aria-label="Ayuda SUHI Inv." aria-expanded="false">i</button></th><th>IPMT<button type="button" class="cit-info-btn" data-tip="Índice de Prioridad de Mitigación Territorial (0–100): combina calor (40 %), exposición censal (35 %) y déficit biofísico (25 %)." aria-label="Ayuda IPMT" aria-expanded="false">i</button></th></tr></thead>
+            <tbody id="tblExploradorBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tabComunasHist" role="tabpanel" class="tab-panel">
+        <div class="table-export-bar no-print" style="margin-top:0;">
+          <span class="table-export-meta">Evolución histórica comunal (medias H3 Res 8 · 1994–2026 · clic en una fila filtra la comuna en el mapa)</span>
+          <button type="button" class="btn-xls btn-sm" onclick="exportarComunasVisorExcel()">Excel (.xlsx)</button>
+        </div>
+        <div class="table-wrap">
+          <table data-title="Visor_H3_Consolidado_Comunal" data-label="Consolidado histórico comunal H3 (1994–2026)">
+            <thead><tr><th>Comuna</th><th>N.º H3</th><th>Pob. 2024</th><th>TST* 1994 (°C)</th><th>TST* 2002 (°C)</th><th>TST* 2011 (°C)</th><th>TST* 2014 (°C)</th><th>TST* 2017 (°C)</th><th>TST* 2022 (°C)</th><th>TST* 2026 (°C)</th><th>Δ94→26 (°C)</th><th>SUHI 2026 (°C)</th><th>Vel. 30 m (°C/déc)</th><th>Acel. (°C/déc²)<button type="button" class="cit-info-btn" data-tip="Cambio de ritmo (°C/déc²): positivo = calentamiento se aceleró en 2020–2025 frente a 2014–2019." aria-label="Ayuda Aceleración" aria-expanded="false">i</button></th><th>∂T/∂NDVI (°C)<button type="button" class="cit-info-btn" data-tip="Enfriamiento local (°C) observado por cada +0,10 de verdor NDVI dentro del mismo vecindario H3 a 30 m." aria-label="Ayuda sensibilidad verde" aria-expanded="false">i</button></th><th>Imp. 2026 (%)</th><th>IPMT</th></tr></thead>
+            <tbody id="tblComunasVisorBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tabDiccionarioVisor" role="tabpanel" class="tab-panel">
+        <div class="table-export-bar no-print" style="margin-top:0;">
+          <span class="table-export-meta">Diccionario técnico autocontenido de variables, unidades y fuentes metodológicas</span>
+          <button type="button" class="btn-xls btn-sm" onclick="exportarDiccVisorExcel()">Excel (.xlsx)</button>
+        </div>
+        <div class="table-wrap">
+          <table data-title="Visor_H3_Diccionario_Variables" data-label="Diccionario técnico autocontenido de variables H3">
+            <thead><tr><th>Código</th><th>Nombre legible</th><th>Unidad</th><th>Escala</th><th>Definición</th><th>Método y fuente</th></tr></thead>
+            <tbody id="tblDiccVisorBody"></tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ide-footer">
+    <div class="ide-footer-inner">
+      <div><strong>Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026)</strong><br/><span style="color:#94a3b8;font-size:0.73rem;">Autoría: John Treimun Ríos (<a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID</a>) · Investigación Territorial Aplicada · Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Apoyo técnico auxiliar de inteligencia artificial bajo marcos nacional e internacional.</span></div>
+      <div>Fuentes: DMC · <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer">Data Cube Chile</a> · USGS Landsat · NASA MODIS · NOAA CPC/NCEI · INE Censo 2024 · <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a> · <a href="datos.html">Datos abiertos y nota ética</a></div>
+    </div>
+  </footer>
+  <div id="toastMsg" class="toast" aria-live="polite"></div>
+  <script>window.CIT_OVERLAY_V = '20261226v24';</script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script>
+  <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="data_visor/visor_h3_bundle.js?v=f0898d94c6"></script>
+  <script defer src="data_visor/comunas_y_dicc_mini.js?v=c0668edcb5"></script>
+  <script defer src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
+  <script defer src="assets/cit_ui_kit.js?v=6af54a580d"></script>
+  <script defer src="assets/cit_ficha_comunal.js?v=1b649902d5"></script>
+  <script defer src="assets/visor_app.js?v=fb9c7b80fe"></script>
+</body>
+</html>

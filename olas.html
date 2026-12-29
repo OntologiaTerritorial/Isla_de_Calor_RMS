@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olas de calor · DMC × Isla de Calor · Observatorio RMS · John Treimun Ríos</title>
+  <meta name="description" content="Laboratorio interactivo guiado que conecta las series oficiales de olas de calor de la DMC (1961–2025) con la amplificación nocturna de la isla de calor, los archipiélagos a 30 m (42 años), MODIS noche y el riesgo compuesto del Censo 2024 en Santiago." />
+  <meta name="author" content="John Treimun Ríos" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=0e17de45f2" />
+</head>
+<body>
+  <a href="#main-olas" class="skip-link">Ir al módulo de olas de calor</a>
+  <header class="ide-header" role="banner">
+    <div class="ide-header-inner">
+      <div class="ide-brand">
+        <span class="ide-wordmark">OBSERVATORIO ISLA DE CALOR · RMS</span>
+        <span class="ide-brand-divider" aria-hidden="true"></span>
+        <span class="ide-brand-title">Investigación Territorial Aplicada</span>
+      </div>
+      <nav class="app-tabs no-print" aria-label="Navegación principal del observatorio">
+        <a href="index.html" class="app-tab-btn">Inicio</a>
+        <a href="visor.html" class="app-tab-btn">Visor H3</a>
+        <a href="olas.html" class="app-tab-btn active" aria-current="page">Olas de calor</a>
+        <a href="monografia.html" class="app-tab-btn">Monografía</a>
+        <a href="datos.html" class="app-tab-btn">Datos abiertos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="visor-hero">
+    <div class="editorial-hero-bg" style="background-image:url('assets/img/hero_santiago_icu.jpg');" aria-hidden="true"></div>
+    <div class="visor-hero-scrim" aria-hidden="true"></div>
+    <div class="visor-hero-inner">
+      <div>
+        <span class="visor-kicker">Dirección Meteorológica de Chile × Isla de Calor Urbana · 1961–2026</span>
+        <h1>Olas de calor DMC, sinergia nocturna y respuesta de los archipiélagos</h1>
+        <p><strong>Función y alcance:</strong> analiza cómo interactúan las olas de calor oficiales de la DMC con la isla de calor de Santiago en aire y superficie. Permite contrastar cinco estaciones oficiales (1961–2025), evaluar el desplazamiento de la línea base (1961–1990 frente a 1991–2020), comprobar la amplificación nocturna del aire urbano, medir la expansión de polos extremos y contracción de oasis a 30 m, y consultar el riesgo compuesto por comuna (Censo 2024) junto a la ventana sinóptica vigente.</p>
+      </div>
+      <div class="visor-hero-meta">
+        <span>DMC 1961–2025 · P90 armónico · 13.227 H3</span>
+        <a href="monografia.html?cap=sec5" class="visor-hero-switch">Leer síntesis narrativa (Cap. 5) →</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-olas">
+    <section class="home-band-kpis" aria-label="Indicadores clave DMC y olas de calor">
+      <div class="home-band-label">Síntesis empírica · Olas de calor DMC × Isla de calor urbana</div>
+      <div class="home-kpi-strip">
+        <div class="home-kpi"><span class="v">4,32×</span><span class="l">Olas oficiales DMC en Quinta Normal (0,85 → 3,69/año)</span></div>
+        <div class="home-kpi"><span class="v">+1,11 °C</span><span class="l">Salto del umbral estival P90 (1961–1990 → 1991–2020)</span></div>
+        <div class="home-kpi"><span class="v">+0,58 °C</span><span class="l">Amplificación CLUHI madrugada en ola diurna (+1,98 °C noct.)</span></div>
+        <div class="home-kpi"><span class="v">r = +0,425</span><span class="l">Polos ≥ +4 °C con días en ola (−0,438 oasis con GD-P90)</span></div>
+        <div class="home-kpi"><span class="v">210.634</span><span class="l">Hab. en riesgo compuesto HH × olas (70.213 riesgo triple)</span></div>
+      </div>
+      <nav class="olas-nav-strip no-print" aria-label="Recorrido por preguntas de esta pestaña">
+        <span class="olas-nav-label">Recorrido guiado:</span>
+        <a href="#bloque-dmc" class="olas-nav-pill">1. Series DMC y línea base</a>
+        <a href="#bloque-sinergia" class="olas-nav-pill">2. Sinergia en aire (día vs. noche)</a>
+        <a href="#bloque-archipielagos" class="olas-nav-pill">3. Archipiélagos y oasis (42 años)</a>
+        <a href="#bloque-riesgo" class="olas-nav-pill">4. Riesgo compuesto y ventana 5d</a>
+      </nav>
+    </section>
+    <section id="bloque-dmc" class="obs-band-std olas-band-anchor" aria-label="Series oficiales DMC y desplazamiento de línea base">
+      <div class="obs-band-inner">
+        <div class="obs-band-head">
+          <div>
+            <span class="obs-band-kicker">Pregunta 1 · Registros oficiales DMC (1961–2025) y desplazamiento de la línea base</span>
+            <h2>¿Cuánto aumentaron las olas de calor oficiales y qué oculta el cambio de línea base?</h2>
+            <p class="obs-band-lead">Antes de cruzar olas de calor con la isla de calor urbana conviene mirar el registro oficial de la Dirección Meteorológica de Chile (<em>n</em> = 64 años válidos 1962–2025 para <em>OC</em> y <em>n</em> = 65 años 1961–2025 para los demás índices ETCCDI) y comprobar cómo cambia el diagnóstico cuando se actualiza el período de referencia climático de 30 años.</p>
+          </div>
+        </div>
+
+        <article class="olas-feature-card is-crimson">
+          <div class="olas-card-top">
+            <div class="olas-card-title-wrap">
+              <span class="olas-card-step">Bloque 1.1 · Evolución histórica en cinco estaciones</span>
+              <h3>Series oficiales DMC 1961–2025: cuenca interior frente a cordillera y litoral</h3>
+              <p class="olas-card-sub">Contraste entre las tres estaciones dentro de la cuenca de Santiago y dos estaciones externas de control.</p>
+            </div>
+            <label class="olas-control-inline" for="selOlasDmcIdx">Indicador oficial DMC (eje vertical)
+              <select id="selOlasDmcIdx" class="cit-select" onchange="renderOlasDmcSerie(this.value)">
+                <option value="oc" selected>OC · Olas de calor (casos/año)</option>
+                <option value="tx90p">TX90p · Días cálidos (% &gt; P90)</option>
+                <option value="tn90p">TN90p · Noches cálidas (% &gt; P90)</option>
+                <option value="wsdi">WSDI · Rachas cálidas ≥ 6 días</option>
+                <option value="su30">SU30 · Días de verano &gt; 30 °C</option>
+                <option value="dtr">DTR · Rango térmico diario (°C)</option>
+              </select>
+            </label>
+          </div>
+          <div class="olas-split">
+            <div class="olas-visual-col">
+              <div class="chart-card">
+                <h4>Series oficiales DMC 1961–2025 (cuenca interior vs. cordillera y litoral)</h4>
+                <div id="chartOlasDmcOficial" class="chart-box"></div>
+                <p class="fig-caption">Fuente: Portal oficial de Cambio Climático DMC (1961–2025). Consejo: haga clic sobre cualquier estación en la leyenda para aislar u ocultar su curva, o use <strong>Ampliar</strong> y <strong>PNG</strong> arriba a la derecha.</p>
+              </div>
+            </div>
+            <aside class="olas-guide" aria-label="Guía de lectura del gráfico de series oficiales DMC">
+              <div class="olas-guide-sec">
+                <h4>Cómo leer este gráfico</h4>
+                <p>El eje horizontal recorre 65 años continuos (1961–2025) y el eje vertical cambia según el índice oficial de la DMC elegido en el selector superior. Las tres líneas continuas siguen a la cuenca interior de Santiago: <strong>Quinta Normal</strong> (centro urbano, rojo), <strong>Tobalaba</strong> (precordillera oriente, ámbar) y <strong>Pudahuel</strong> (borde poniente, azul acero).</p>
+                <p>Las dos líneas discontinuas actúan como control externo: <strong>El Yeso</strong> en la alta cordillera andina (2.486 m, gris punteado) y <strong>Santo Domingo</strong> en la costa regulada por el océano Pacífico (petróleo discontinuo). La franja sombreada desde 2010 marca el inicio de la megasequía en Chile central.</p>
+              </div>
+              <div id="olasDmcInterp" class="olas-dyn-box" aria-live="polite">
+                <span class="olas-dyn-kicker">Lectura del indicador seleccionado · OC (casos/año)</span>
+                <p>En la cuenca interior, las olas de calor oficiales casi se cuadruplicaron desde 2010: Quinta Normal pasó de <strong>0,85 a 3,69 casos/año (4,32×)</strong>, Tobalaba subió 3,95× y Pudahuel 3,84×, con máximos en 2020 (10 y 11 eventos) y 2023 (8 y 9). En contraste, el control litoral de Santo Domingo apenas varió (0,77 a 0,94; 1,22×), confirmando que el salto extremo se concentra en el interior continental.</p>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="olas-feature-card is-cool">
+          <div class="olas-card-top">
+            <div class="olas-card-title-wrap">
+              <span class="olas-card-step">Bloque 1.2 · Sensibilidad al período de referencia</span>
+              <h3>Efecto de la línea base móvil (shifting baseline) en Quinta Normal</h3>
+              <p class="olas-card-sub">Mismo registro diario de temperaturas máximas (1961–2025) evaluado con tres normales climatológicas oficiales de 30 años.</p>
+            </div>
+          </div>
+          <div class="olas-split olas-split-even">
+            <div class="olas-visual-col">
+              <div class="chart-card">
+                <h4>Olas diurnas promedio al año según la línea base elegida (Quinta Normal)</h4>
+                <div id="chartOlasShiftingBase" class="chart-box-mid"></div>
+                <p class="fig-caption">Comparación con umbral P90 armónico diario (rachas ≥ 3 días consecutivos sobre el percentil 90 de cada día del año calendario).</p>
+              </div>
+            </div>
+            <aside class="olas-guide is-cool" aria-label="Guía de lectura del efecto línea base móvil">
+              <div class="olas-guide-sec">
+                <h4>Cómo leer este gráfico</h4>
+                <p>Cada par de barras compara el promedio anual de olas diurnas en Quinta Normal durante el período histórico previo (<strong>1961–2009</strong>, barra petróleo) frente al período reciente (<strong>2010–2025</strong>, barra roja). Lo único que cambia de izquierda a derecha es el período de 30 años usado para fijar el umbral extremo <strong>P90</strong> (el 10 % más cálido de cada fecha).</p>
+              </div>
+              <div class="olas-guide-sec">
+                <h4>Qué oculta mover la normal climatológica</h4>
+                <p>Al pasar de la normal <strong>1961–1990</strong> a <strong>1991–2020</strong>, el umbral estival sube <strong>+1,11 °C</strong> (de 31,06 °C a 32,17 °C). Con la referencia antigua, 2010–2025 promedia <strong>11,0 olas/año</strong> y <strong>111,6 °C·d</strong> de exceso térmico; con la referencia nueva, exactamente los mismos veranos pasan a contarse como <strong>5,94 olas/año</strong> y <strong>44,3 °C·d</strong>. El calor no disminuyó: parte del calentamiento quedó absorbida dentro de la nueva normalidad.</p>
+              </div>
+            </aside>
+          </div>
+          <div class="olas-table-block">
+            <div class="olas-table-head">
+              <h4>Resumen cuantitativo por línea base en Quinta Normal</h4>
+            </div>
+            <p class="olas-col-glossary"><strong>Cómo leer las columnas:</strong> <em>P90 DJF</em> es el umbral promedio de verano (diciembre a febrero) sobre el cual un día califica como extremo; <em>Días/año</em> suma los días en ola durante 2010–2025; <em>Grados-día (°C·d)</em> acumula cuántos grados por encima del umbral P90 se registraron durante esas olas.</p>
+            <div class="table-wrap" style="margin:0;">
+              <table data-title="Cuadro_Shifting_Baseline_DMC" data-label="Desplazamiento de umbral P90 y olas diurnas en Quinta Normal">
+                <thead><tr><th>Línea base</th><th class="num">P90 DJF (°C)</th><th class="num">Olas/año (1961–2009)</th><th class="num">Olas/año (2010–2025)</th><th class="num">Días en ola/año</th><th class="num">Grados-día (°C·d)</th></tr></thead>
+                <tbody id="tblShiftingBaseBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="bloque-sinergia" class="obs-band-alt olas-band-anchor" aria-label="Sinergia física en aire bajo olas de calor">
+      <div class="obs-band-inner">
+        <div class="obs-band-head">
+          <div>
+            <span class="obs-band-kicker">Pregunta 2 · Sinergia física en el aire urbano (CLUHI a 520 m)</span>
+            <h2>¿La isla de calor se amplifica durante una ola de calor o solo sube el piso regional?</h2>
+            <p class="obs-band-lead">Cuando llega una ola de calor toda la cuenca se calienta, pero la diferencia entre el aire urbano y el valle rural irrigado no reacciona igual a las tres de la tarde que a las tres de la madrugada.</p>
+          </div>
+        </div>
+
+        <article class="olas-feature-card is-crimson">
+          <div class="olas-card-top">
+            <div class="olas-card-title-wrap">
+              <span class="olas-card-step">Bloque 2.1 · Contraste horario urbano menos rural</span>
+              <h3>Isla de calor atmosférica (CLUHI a 520 m): días sin ola frente a ola diurna y nocturna</h3>
+              <p class="olas-card-sub">1.004 días estivales pareados (diciembre a febrero, 2015–2026) entre 4 estaciones urbanas y 3 rurales irrigadas normalizadas por altura.</p>
+            </div>
+          </div>
+          <div class="olas-split olas-split-even">
+            <div class="olas-visual-col">
+              <div class="chart-card">
+                <h4>CLUHI mediana en aire (520 m) según franja horaria y tipo de ola</h4>
+                <div id="chartOlasSinergiaCluhi" class="chart-box-mid"></div>
+                <p class="fig-caption">Diferencia mediana de temperatura del aire (urbano − rural irrigado, ajustada a 520 m). Barras: basal sin ola (<em>n</em> = 758), ola diurna (<em>n</em> = 95) y ola nocturna (<em>n</em> = 36).</p>
+              </div>
+            </div>
+            <aside class="olas-guide" aria-label="Guía de lectura del gráfico de sinergia CLUHI">
+              <div class="olas-guide-sec">
+                <h4>Cómo leer este gráfico</h4>
+                <p>Cada barra indica cuántos grados más cálido está el aire de Santiago respecto del valle rural irrigado a igual cota (520 m). Los cuatro grupos recorren el día desde la <strong>madrugada (00–05 h)</strong> y la <strong>mínima diaria</strong> a la izquierda hasta la <strong>máxima de tarde</strong> a la derecha. Dentro de cada grupo, la barra petróleo corresponde a días normales sin ola, la barra ámbar a <strong>olas diurnas</strong> y la barra roja a <strong>olas nocturnas</strong>.</p>
+              </div>
+              <div class="olas-guide-sec">
+                <h4>Qué muestra la comparación entre tarde y madrugada</h4>
+                <p><strong>De tarde no hay amplificación:</strong> en el grupo de la derecha (Tmáx), las barras casi no cambian (+1,39 °C sin ola frente a +1,44 °C en ola diurna, <em>p</em> = 0,297). La radiación solar calienta de manera similar a la ciudad y al valle, por lo que sube el piso regional pero la brecha urbana queda estable.</p>
+                <p><strong>De madrugada sí existe sinergia positiva:</strong> en el grupo de la izquierda (00–05 h), el calor acumulado en pavimentos y muros frena el enfriamiento urbano y ensancha la diferencia en <strong>+0,58 °C</strong> bajo olas diurnas (+2,03 a +2,61 °C, IC 95 % [+0,34; +0,83], <em>p</em> &lt; 0,00001) y en <strong>+1,98 °C</strong> bajo olas nocturnas (+2,03 a +4,01 °C, <em>p</em> = 0,037; muestra menor <em>n</em> = 36 con IC 95 % bootstrap [−0,54; +4,09] °C). En términos de salud, las tardes elevan la exposición a deshidratación y golpe de calor en toda la cuenca, mientras que las madrugadas con sinergia urbana impiden la recuperación fisiológica durante el descanso.</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="olas-table-block">
+            <div class="olas-table-head">
+              <h4>Pruebas estadísticas no paramétricas de amplificación CLUHI (520 m)</h4>
+            </div>
+            <p class="olas-col-glossary"><strong>Cómo leer las columnas:</strong> <em>Basal</em> es la mediana en días sin ola (<em>n</em> = 758); <em>En ola</em> es la mediana durante eventos DMC; <em>Δ</em> mide el salto adicional de la isla de calor; <em>Cliff δ</em> cuantifica el tamaño del efecto (entre −1 y +1; valores cercanos a +0,30 indican separación moderada); <em>Sig.</em> reporta el valor <em>p</em> de Mann–Whitney (en negrita si <em>p</em> &lt; 0,05). Se muestran las 10 combinaciones principales (incluidas las filas nocturnas de ola compuesta); las dos filas diurnas no significativas de ola compuesta (media y máxima) se conservan íntegras en el CSV descargable.</p>
+            <div class="table-wrap" style="margin:0;">
+              <table data-title="Cuadro_Sinergia_CLUHI_Olas" data-label="Prueba Mann–Whitney y Cliff's delta de amplificación CLUHI bajo olas DMC">
+                <thead><tr><th>Franja horaria</th><th>Tipo de ola DMC</th><th class="num">Días (n)</th><th class="num">Basal (°C)</th><th class="num">En ola (°C)</th><th class="num">Δ isla (°C)</th><th class="num">Cliff δ</th><th class="num">Sig.</th></tr></thead>
+                <tbody id="tblSinergiaCluhiBody"></tbody>
+              </table>
+            </div>
+            <details class="tech-note" style="margin:0.75rem 0 0 0;">
+              <summary>Control meteorológico por viento y humedad relativa (madrugada 00–05 h)</summary>
+              <div class="tech-note-body">
+                <p>Para comprobar que la amplificación nocturna no sea un simple efecto secundario de noches sin viento, se estratificaron los 1.004 días estivales según velocidad del viento y humedad relativa:</p>
+                <ul>
+                  <li><strong>Viento calmo (≤ 2,5 m/s):</strong> la CLUHI de madrugada pasa de +2,17 °C a +2,70 °C (<strong>Δ = +0,52 °C</strong>, <em>p</em> = 0,00016; <em>n</em> = 77 días en ola).</li>
+                  <li><strong>Viento moderado (&gt; 2,5 m/s):</strong> la amplificación se mantiene en <strong>+0,59 °C</strong> (+1,94 a +2,53 °C, <em>p</em> = 0,034; <em>n</em> = 18 días en ola).</li>
+                  <li><strong>Humedad relativa:</strong> 85 de los 95 días en ola diurna ocurren con aire seco (HR ≤ 50 %), donde el salto es significativo (+2,44 a +2,70 °C, <strong>Δ = +0,26 °C</strong>, <em>p</em> = 0,012); en aire más húmedo (HR &gt; 50 %, solo 10 días) la muestra no alcanza significancia (<em>p</em> = 0,603).</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="bloque-archipielagos" class="obs-band-std olas-band-anchor" aria-label="Respuesta de archipiélagos y oasis a 30 m durante 42 años">
+      <div class="obs-band-inner">
+        <div class="obs-band-head">
+          <div>
+            <span class="obs-band-kicker">Pregunta 3 · Respuesta territorial satelital (42 años a 30 m y 27 años MODIS noche)</span>
+            <h2>¿Cómo responden los archipiélagos cálidos y los oasis fríos en los veranos con más olas?</h2>
+            <p class="obs-band-lead">Además del aire medido en estaciones, el cubo satelital Landsat de 42 años (30 m) y MODIS nocturno (1 km) permiten observar si los veranos con más olas de calor expanden los focos extremos y reducen los refugios frescos.</p>
+          </div>
+        </div>
+
+        <article class="olas-feature-card is-cool">
+          <div class="olas-card-top">
+            <div class="olas-card-title-wrap">
+              <span class="olas-card-step">Bloque 3.1 · Acoplamiento histórico sin tendencia (1985–2026)</span>
+              <h3>Días en ola diurna DMC frente a la respuesta espacial de la superficie urbana</h3>
+              <p class="olas-card-sub">Serie anual de veranos limpios (<em>n</em> = 38 en Landsat 30 m; <em>n</em> = 24 en MODIS noche) separando tendencia urbana de respuesta directa a cada ola.</p>
+            </div>
+            <label class="olas-control-inline" for="selOlasArchY">Variable territorial (eje izquierdo)
+              <select id="selOlasArchY" class="cit-select" onchange="renderOlasArchipielagos(this.value)">
+                <option value="oasis_area_ha" selected>Oasis frescos / islas de frío (ha)</option>
+                <option value="max4c_area_ha">Polos extremos ≥ +4 °C (ha)</option>
+                <option value="int_area_ha">Núcleos internos críticos ≥ +2 °C (ha)</option>
+                <option value="tst520_noche_urb">MODIS noche urbano (°C, 2000–2026)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="olas-split">
+            <div class="olas-visual-col">
+              <div class="chart-card">
+                <h4>Días en ola diurna DMC (barras) frente a variable territorial seleccionada (línea)</h4>
+                <div id="chartOlasArch42a" class="chart-box"></div>
+                <p id="olasArchNote" class="fig-caption"></p>
+              </div>
+            </div>
+            <aside class="olas-guide is-cool" aria-label="Guía de lectura del gráfico de archipiélagos 42 años">
+              <div class="olas-guide-sec">
+                <h4>Cómo leer este gráfico de doble eje</h4>
+                <p>El gráfico superpone dos mediciones distintas en el mismo calendario (1985–2026). Las <strong>barras ámbar</strong> se leen en el <strong>eje derecho</strong> y muestran cuántos días de cada verano (diciembre a febrero) estuvo Quinta Normal en ola diurna bajo la base 1991–2020. La <strong>línea continua con puntos</strong> se lee en el <strong>eje izquierdo</strong> y sigue la superficie satelital (en hectáreas) o la temperatura nocturna urbana (°C) elegida arriba.</p>
+                <p><strong>Por qué descontamos la tendencia secular:</strong> como tanto la mancha urbana como el calor regional crecieron en cuatro décadas, una correlación directa podría mezclar ambos procesos. Al remover la tendencia lineal de 42 años (<em>r</em> sin tendencia), se comprueba si los picos y valles de un verano concreto responden directamente a las olas de ese año.</p>
+              </div>
+              <div id="olasArchInterp" class="olas-dyn-box" aria-live="polite">
+                <span class="olas-dyn-kicker">Lectura de la variable seleccionada · Oasis frescos / islas de frío (ha)</span>
+                <p>Cuando las barras ámbar repuntan en veranos secos y cálidos (como 2017, 2019, 2022 o 2026), la línea azul de oasis frescos cae hacia <strong>17.000–18.000 ha</strong>, frente a las 25.000–27.000 ha de fines de los ochenta. Incluso tras descontar la tendencia secular de 42 años, la contracción sigue siendo directa y significativa: <strong>r = −0,381 (p = 0,0181)</strong> frente a días en ola y <strong>r = −0,438 (p = 0,0059)</strong> frente a grados-día sobre P90.</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="olas-mini-cards" role="group" aria-label="Atajos de las cuatro variables satelitales">
+            <button type="button" class="olas-mini-card is-active" data-arch-key="oasis_area_ha" onclick="seleccionarArchCard('oasis_area_ha')">
+              <span class="mc-k">Oasis frescos / islas de frío</span>
+              <span class="mc-v">r = −0,438</span>
+              <span class="mc-d"><em>p</em> = 0,0059 vs. GD-P90 · Se contraen en veranos con mayor calor acumulado.</span>
+            </button>
+            <button type="button" class="olas-mini-card" data-arch-key="max4c_area_ha" onclick="seleccionarArchCard('max4c_area_ha')">
+              <span class="mc-k">Polos extremos ≥ +4 °C</span>
+              <span class="mc-v">r = +0,425</span>
+              <span class="mc-d"><em>p</em> = 0,0078 vs. días en ola · Se expanden en sectores industriales y áridos.</span>
+            </button>
+            <button type="button" class="olas-mini-card" data-arch-key="int_area_ha" onclick="seleccionarArchCard('int_area_ha')">
+              <span class="mc-k">Núcleos internos ≥ +2 °C</span>
+              <span class="mc-v">r = +0,418</span>
+              <span class="mc-d"><em>p</em> = 0,0089 vs. días en ola · Intensifican el contraste dentro del tejido urbano.</span>
+            </button>
+            <button type="button" class="olas-mini-card" data-arch-key="tst520_noche_urb" onclick="seleccionarArchCard('tst520_noche_urb')">
+              <span class="mc-k">MODIS noche urbano (1 km)</span>
+              <span class="mc-v">r = +0,472</span>
+              <span class="mc-d"><em>p</em> = 0,0198 vs. GD-P90 · Retención nocturna tras jornadas consecutivas de ola.</span>
+            </button>
+          </div>
+
+          <details class="tech-note" style="margin:0.85rem 0 0 0;">
+            <summary>Nota metodológica: separación entre tendencia secular (42 años) y respuesta anual</summary>
+            <div class="tech-note-body">
+              <p>Las correlaciones parciales sin tendencia se calcularon sobre <strong>38 veranos limpios</strong> del cubo Landsat (1985–2026, excluyendo años con cobertura nubosa o saltos de sensor) y <strong>24 veranos</strong> de MODIS nocturno (2000–2026). Frente a <strong>días en ola diurna</strong>, los resultados sin tendencia son: polos extremos ≥ +4 °C (<em>r</em> = +0,425, <em>p</em> = 0,0078), núcleos internos críticos (<em>r</em> = +0,418, <em>p</em> = 0,0089), MODIS noche urbano (<em>r</em> = +0,421, <em>p</em> = 0,0406) y oasis frescos (<em>r</em> = −0,381, <em>p</em> = 0,0181). Frente a <strong>grados-día acumulados sobre P90</strong>, la señal sube a <em>r</em> = +0,472 en MODIS noche (<em>p</em> = 0,0198) y <em>r</em> = −0,438 en oasis (<em>p</em> = 0,0059), indicando que no solo importa cuántos días dura una ola sino cuánto calor acumulado impone sobre el suelo y la vegetación.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+    <section id="bloque-riesgo" class="obs-band-alt olas-band-anchor" aria-label="Riesgo compuesto Censo 2024 y ventana sinóptica vigente">
+      <div class="obs-band-inner">
+        <div class="obs-band-head">
+          <div>
+            <span class="obs-band-kicker">Pregunta 4 · Población expuesta (Censo 2024) y monitoreo operativo a 5 días</span>
+            <h2>¿Qué comunas enfrentan riesgo compuesto y qué indica la ventana sinóptica actual?</h2>
+            <p class="obs-band-lead">Al cruzar los 13.227 hexágonos H3 R8 (~64 ha) con el Censo 2024 comparando tres cortes recientes de alta carga de olas (2017, 2022 y 2026) frente a tres cortes basales (1994, 2002 y 2011), las macroceldas con islas críticas HH saltan +3,23 °C frente a +2,60 °C en los oasis fríos LL (un contraste acumulado que integra urbanización, megasequía y olas, complementario a la señal anual sin tendencia del Bloque 3.1). Abajo se distingue el riesgo diurno del riesgo triple que suma retención nocturna, seguido del pulso operativo de los próximos cinco días.</p>
+          </div>
+        </div>
+
+        <article class="olas-feature-card is-crimson">
+          <div class="olas-card-top">
+            <div class="olas-card-title-wrap">
+              <span class="olas-card-step">Bloque 4.1 · Exposición demográfica por comuna (Censo 2024)</span>
+              <h3>Población en riesgo compuesto y riesgo triple en las 52 comunas de la RMS</h3>
+              <p class="olas-card-sub">210.634 personas (39.115 niños de 0–5 años y adultos mayores de 60+) viven en riesgo compuesto; 70.213 enfrentan además sobrecarga nocturna MODIS ≥ +2,0 °C.</p>
+            </div>
+          </div>
+
+          <div class="olas-split">
+            <div class="olas-visual-col">
+              <div class="chart-card">
+                <h4>Top 12 comunas con mayor población en riesgo compuesto y triple (Censo 2024)</h4>
+                <div id="chartOlasCompuestoComunas" class="chart-box-tall"></div>
+                <p class="fig-caption">Barras horizontales apiladas por comuna: la suma del segmento carmesí y el segmento ámbar equivale al total comunal en riesgo compuesto.</p>
+              </div>
+            </div>
+            <aside class="olas-guide" aria-label="Guía de lectura del riesgo compuesto comunal">
+              <div class="olas-guide-sec">
+                <h4>Cómo leer las barras apiladas</h4>
+                <p>Cada barra representa habitantes del Censo 2024 que residen dentro de un hexágono clasificado simultáneamente como <strong>isla crítica HH</strong> y con fuerte respuesta térmica superficial en veranos con olas altas (salto ≥ +3,69 °C, percentil 75 urbano).</p>
+                <p>El tramo <strong>carmesí oscuro (riesgo triple)</strong> identifica a quienes, además de esa sobrecarga diurna, viven bajo una anomalía nocturna MODIS ≥ +2,0 °C respecto del valle irrigado. El tramo <strong>ámbar (riesgo compuesto diurno)</strong> corresponde a sectores críticos de día que logran enfriar más durante la madrugada.</p>
+              </div>
+              <div class="olas-guide-sec">
+                <h4>Qué comunas concentran cada perfil</h4>
+                <p><strong>Quilicura (57.042 hab.)</strong> y <strong>Cerrillos (10.126)</strong>, seguidas por Huechuraba (2.429) y Las Condes (616), agrupan las <strong>70.213 personas en riesgo triple</strong>: combinan amplias cubiertas industriales o urbanas densas con retención nocturna persistente. En cambio, comunas periurbanas del norte como <strong>Lampa (42.584)</strong> y <strong>Colina (26.672)</strong> registran fuerte alza diurna, pero disipan mejor el calor tras el ocaso.</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="olas-health-grid" aria-label="Implicancias diferenciadas para la salud pública día y noche">
+            <div class="olas-health-card">
+              <strong>Riesgo diurno (islas críticas y polos industriales)</strong>
+              <p>Durante las tardes de ola de calor, las superficies impermeables intensifican la carga radiante y elevan la probabilidad de deshidratación, calambres, agotamiento térmico y golpe de calor, con mayor vulnerabilidad en niños pequeños, personas mayores y trabajadores al aire libre.</p>
+            </div>
+            <div class="olas-health-card is-night">
+              <strong>Riesgo nocturno (sectores en riesgo triple con MODIS ≥ +2,0 °C)</strong>
+              <p>Cuando el aire y las fachadas no refrescan de madrugada, se interrumpe el descanso y se frena la recuperación termorreguladora, manteniendo una sobrecarga sostenida sobre los sistemas cardiovascular y renal que puede descompensar enfermedades crónicas (indicador territorial de exposición, no registro clínico DEIS).</p>
+            </div>
+          </div>
+
+          <div class="olas-table-block">
+            <div class="olas-table-head">
+              <h4>Tabla comunal completa de riesgo compuesto (52 comunas)</h4>
+              <div class="olas-filter-tools no-print">
+                <div class="mode-switch" role="group" aria-label="Filtro rápido de comunas">
+                  <button type="button" class="mode-btn active" data-com-mode="top15" onclick="setModoTablaComunas('top15', this)">Top 15</button>
+                  <button type="button" class="mode-btn" data-com-mode="triple" onclick="setModoTablaComunas('triple', this)">Con riesgo triple (4)</button>
+                  <button type="button" class="mode-btn" data-com-mode="all" onclick="setModoTablaComunas('all', this)">Todas (52)</button>
+                </div>
+                <input id="inpFiltroOlasCom" type="search" class="cit-input cit-input-compact" placeholder="Buscar comuna..." oninput="filtrarTablaCompuesto()" style="width:185px;" aria-label="Buscar comuna en la tabla" />
+              </div>
+            </div>
+            <p class="olas-col-glossary"><strong>Guía de columnas y conciliación de escalas H3:</strong> <em>ΔTST olas</em> = salto mediano entre los cortes de olas altas (2017, 2022, 2026) y basales (1994, 2002, 2011); <em>MODIS n.</em> = exceso nocturno frente al valle irrigado; <em>Isla HH (R8)</em> = habitantes en macroceldas H3 R8 (~64 ha) con presencia de isla crítica (631.458 hab. sobre 7.452.559 cubiertos en 13.227 H3 R8; el conteo estricto en malla fina H3 R9 de ~9 ha del Cap. 6 registra 400.684 hab. en 52 comunas y 251.239 en Gran Santiago sobre 7.457.644 hab. del Censo 2024); <em>Compuesto</em> = R8 HH con salto ≥ +3,69 °C; <em>Vuln.</em> = niños (0–5) y mayores (60+); <em>Triple</em> = subconjunto con MODIS noche ≥ +2,0 °C.</p>
+            <div class="table-wrap" style="max-height:390px;margin:0;">
+              <table data-title="Cuadro_Riesgo_Compuesto_52_Comunas" data-label="Riesgo compuesto por comuna: islas HH (R8), respuesta a olas DMC y MODIS noche">
+                <thead><tr><th>Comuna</th><th class="num">Pob. 2024 (R8, hab.)</th><th class="num">ΔTST olas (°C)</th><th class="num">MODIS noche (°C)</th><th class="num">Isla HH (R8, hab.)</th><th class="num">Compuesto (hab.)</th><th class="num">Vulnerables (hab.)</th><th class="num">Riesgo triple (hab.)</th></tr></thead>
+                <tbody id="tblOlasCompuestoBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="olas-feature-card is-amber">
+          <div class="olas-card-top">
+            <div class="olas-card-title-wrap">
+              <span class="olas-card-step">Bloque 4.2 · Pulso operativo vigente (5 días)</span>
+              <h3>Ventana sinóptica de corto plazo frente a umbrales P90 DMC</h3>
+              <p class="olas-card-sub">Seguimiento de 20 estaciones de la cuenca (Open-Meteo + Red EMA DMC) para detectar rachas consecutivas diurnas y nocturnas.</p>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <a href="visor.html?var=suhi_irr" class="btn btn-sm btn-navy">Explorar barrios en Visor H3 →</a>
+              <a href="monografia.html?cap=sec7#sec8MapPronAnchor" class="btn btn-sm">Ver mapa sinóptico 5d (Cap. 7) →</a>
+            </div>
+          </div>
+          <p class="olas-col-glossary" style="margin-bottom:0.85rem;font-size:0.83rem;color:var(--cit-body);"><strong>Cómo leer esta franja operativa:</strong> cada tarjeta resume los cinco días vigentes en la cuenca. Separar las <em>estaciones en ola diurna</em> (≥ 3 tardes sobre P90) de las <em>estaciones en racha nocturna</em> (≥ 3 madrugadas sobre P90) permite identificar episodios donde el calor persiste durante la noche aunque las tardes no batan récords, exactamente el régimen de sobrecarga nocturna documentado en la Pregunta 2.</p>
+          <div id="olasSinopticaStrip" class="home-kpi-strip" style="margin-bottom:0;"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ide-footer">
+    <div class="ide-footer-inner">
+      <div><strong>Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026)</strong><br/><span style="color:#94a3b8;font-size:0.73rem;">Autoría: John Treimun Ríos (<a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID</a>) · Investigación Territorial Aplicada · Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Apoyo técnico auxiliar de inteligencia artificial bajo marcos nacional e internacional.</span></div>
+      <div>Fuentes: DMC · <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer">Data Cube Chile</a> · USGS Landsat · NASA MODIS · NOAA CPC/NCEI · INE Censo 2024 · <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a> · <a href="datos.html">Datos abiertos y nota ética</a></div>
+    </div>
+  </footer>
+  <div id="citToast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="assets/cit_ui_kit.js?v=6af54a580d"></script>
+  <script src="assets/observatorio_data.js?v=6dccb3a5f5"></script>
+  <script src="assets/observatorio_olas_data.js?v=f0f7430f19"></script>
+  <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
+  <script src="assets/olas_app.js?v=4a7552da56"></script>
+</body>
+</html>

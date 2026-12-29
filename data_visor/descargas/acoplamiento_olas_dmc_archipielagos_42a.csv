@@ -1,0 +1,65 @@
+﻿indicador_dmc,col_x,variable_icu,col_y,n,r_bruto,rho_bruto,p_bruto,r_parcial,p_parcial
+OC oficial DMC (casos/año),oc_ofic,TST urbana mediana 30 m (°C),tst_urbano_p50_c,37,0.558,0.582,0.00016,0.188,0.26514
+OC oficial DMC (casos/año),oc_ofic,SUHI urbano vs. irrigado (°C),suhi_urb_vs_irrig_c,37,0.103,0.183,0.27953,-0.115,0.49976
+OC oficial DMC (casos/año),oc_ofic,Envolvente cálida ≥ +2 °C (ha),env_area_ha,37,0.377,0.469,0.0034,0.003,0.98751
+OC oficial DMC (casos/año),oc_ofic,Núcleos internos críticos (ha),int_area_ha,37,-0.223,-0.252,0.13195,0.366,0.02582
+OC oficial DMC (casos/año),oc_ofic,Polos máximos ≥ +4 °C (ha),max4c_area_ha,37,0.112,0.121,0.47708,0.385,0.01862
+OC oficial DMC (casos/año),oc_ofic,Oasis frescos / islas de frío (ha),oasis_area_ha,37,-0.57,-0.506,0.00141,-0.225,0.17983
+OC oficial DMC (casos/año),oc_ofic,"MODIS noche urbano (°C, 2000–2026)",tst520_noche_urb,23,0.473,0.496,0.01613,0.437,0.037
+OC oficial DMC (casos/año),oc_ofic,MODIS SUHI noche vs. irrigado (°C),suhi_noche_vs_irr,23,0.237,0.283,0.19068,0.33,0.12362
+TX90p oficial DMC (%),tx90p_ofic,TST urbana mediana 30 m (°C),tst_urbano_p50_c,37,0.645,0.633,3e-05,-0.09,0.59525
+TX90p oficial DMC (%),tx90p_ofic,SUHI urbano vs. irrigado (°C),suhi_urb_vs_irrig_c,37,0.081,0.049,0.77551,-0.324,0.05077
+TX90p oficial DMC (%),tx90p_ofic,Envolvente cálida ≥ +2 °C (ha),env_area_ha,37,0.42,0.48,0.00262,-0.234,0.16342
+TX90p oficial DMC (%),tx90p_ofic,Núcleos internos críticos (ha),int_area_ha,37,-0.516,-0.558,0.00034,0.188,0.26592
+TX90p oficial DMC (%),tx90p_ofic,Polos máximos ≥ +4 °C (ha),max4c_area_ha,37,-0.147,-0.189,0.26141,0.203,0.22845
+TX90p oficial DMC (%),tx90p_ofic,Oasis frescos / islas de frío (ha),oasis_area_ha,37,-0.774,-0.734,0.0,-0.338,0.04046
+TX90p oficial DMC (%),tx90p_ofic,"MODIS noche urbano (°C, 2000–2026)",tst520_noche_urb,23,0.212,0.317,0.13996,0.071,0.74794
+TX90p oficial DMC (%),tx90p_ofic,MODIS SUHI noche vs. irrigado (°C),suhi_noche_vs_irr,23,0.011,0.041,0.85423,0.175,0.42318
+TN90p oficial DMC (%),tn90p_ofic,TST urbana mediana 30 m (°C),tst_urbano_p50_c,37,0.105,0.12,0.47824,0.307,0.06479
+TN90p oficial DMC (%),tn90p_ofic,SUHI urbano vs. irrigado (°C),suhi_urb_vs_irrig_c,37,0.155,0.189,0.26175,0.187,0.26848
+TN90p oficial DMC (%),tn90p_ofic,Envolvente cálida ≥ +2 °C (ha),env_area_ha,37,0.084,0.095,0.57685,0.167,0.32295
+TN90p oficial DMC (%),tn90p_ofic,Núcleos internos críticos (ha),int_area_ha,37,0.207,0.206,0.22059,0.252,0.13317
+TN90p oficial DMC (%),tn90p_ofic,Polos máximos ≥ +4 °C (ha),max4c_area_ha,37,0.166,0.175,0.29897,0.155,0.35854
+TN90p oficial DMC (%),tn90p_ofic,Oasis frescos / islas de frío (ha),oasis_area_ha,37,0.117,0.061,0.71946,0.128,0.44925
+TN90p oficial DMC (%),tn90p_ofic,"MODIS noche urbano (°C, 2000–2026)",tst520_noche_urb,23,0.283,0.286,0.18529,0.378,0.07541
+TN90p oficial DMC (%),tn90p_ofic,MODIS SUHI noche vs. irrigado (°C),suhi_noche_vs_irr,23,0.141,0.116,0.5997,0.118,0.59139
+WSDI oficial DMC (días),wsdi_ofic,TST urbana mediana 30 m (°C),tst_urbano_p50_c,37,0.464,0.445,0.00579,0.075,0.65846
+WSDI oficial DMC (días),wsdi_ofic,SUHI urbano vs. irrigado (°C),suhi_urb_vs_irrig_c,37,0.042,-0.071,0.67659,-0.162,0.33832
+WSDI oficial DMC (días),wsdi_ofic,Envolvente cálida ≥ +2 °C (ha),env_area_ha,37,0.262,0.244,0.14639,-0.118,0.48597
+WSDI oficial DMC (días),wsdi_ofic,Núcleos internos críticos (ha),int_area_ha,37,-0.291,-0.261,0.11929,0.156,0.35553
+WSDI oficial DMC (días),wsdi_ofic,Polos máximos ≥ +4 °C (ha),max4c_area_ha,37,0.058,0.1,0.55688,0.28,0.09384
+WSDI oficial DMC (días),wsdi_ofic,Oasis frescos / islas de frío (ha),oasis_area_ha,37,-0.589,-0.53,0.00073,-0.36,0.02881
+WSDI oficial DMC (días),wsdi_ofic,"MODIS noche urbano (°C, 2000–2026)",tst520_noche_urb,23,-0.049,0.045,0.83877,-0.214,0.32658
+WSDI oficial DMC (días),wsdi_ofic,MODIS SUHI noche vs. irrigado (°C),suhi_noche_vs_irr,23,-0.255,-0.197,0.36641,-0.251,0.24874
+Días ola diurna DJF (base 1991–2020),dias_hw_tx_b91,TST urbana mediana 30 m (°C),tst_urbano_p50_c,38,0.489,0.613,4e-05,-0.206,0.2147
+Días ola diurna DJF (base 1991–2020),dias_hw_tx_b91,SUHI urbano vs. irrigado (°C),suhi_urb_vs_irrig_c,38,-0.183,-0.106,0.52476,-0.496,0.00155
+Días ola diurna DJF (base 1991–2020),dias_hw_tx_b91,Envolvente cálida ≥ +2 °C (ha),env_area_ha,38,0.241,0.362,0.02551,-0.313,0.05608
+Días ola diurna DJF (base 1991–2020),dias_hw_tx_b91,Núcleos internos críticos (ha),int_area_ha,38,-0.275,-0.346,0.03328,0.418,0.00894
+Días ola diurna DJF (base 1991–2020),dias_hw_tx_b91,Polos máximos ≥ +4 °C (ha),max4c_area_ha,38,0.113,0.135,0.41749,0.425,0.00779
+Días ola diurna DJF (base 1991–2020),dias_hw_tx_b91,Oasis frescos / islas de frío (ha),oasis_area_ha,38,-0.714,-0.72,0.0,-0.381,0.01812
+Días ola diurna DJF (base 1991–2020),dias_hw_tx_b91,"MODIS noche urbano (°C, 2000–2026)",tst520_noche_urb,24,0.429,0.454,0.02579,0.421,0.04055
+Días ola diurna DJF (base 1991–2020),dias_hw_tx_b91,MODIS SUHI noche vs. irrigado (°C),suhi_noche_vs_irr,24,-0.222,-0.048,0.82477,-0.061,0.77746
+Días ola nocturna DJF (base 1991–2020),dias_hw_tn_b91,TST urbana mediana 30 m (°C),tst_urbano_p50_c,38,0.132,0.163,0.32795,-0.259,0.11628
+Días ola nocturna DJF (base 1991–2020),dias_hw_tn_b91,SUHI urbano vs. irrigado (°C),suhi_urb_vs_irrig_c,38,-0.21,-0.199,0.23146,-0.315,0.05393
+Días ola nocturna DJF (base 1991–2020),dias_hw_tn_b91,Envolvente cálida ≥ +2 °C (ha),env_area_ha,38,0.06,0.069,0.68238,-0.179,0.28247
+Días ola nocturna DJF (base 1991–2020),dias_hw_tn_b91,Núcleos internos críticos (ha),int_area_ha,38,-0.165,-0.146,0.38168,0.087,0.60159
+Días ola nocturna DJF (base 1991–2020),dias_hw_tn_b91,Polos máximos ≥ +4 °C (ha),max4c_area_ha,38,-0.039,0.011,0.94634,0.052,0.75517
+Días ola nocturna DJF (base 1991–2020),dias_hw_tn_b91,Oasis frescos / islas de frío (ha),oasis_area_ha,38,-0.388,-0.377,0.01975,-0.266,0.10608
+Días ola nocturna DJF (base 1991–2020),dias_hw_tn_b91,"MODIS noche urbano (°C, 2000–2026)",tst520_noche_urb,24,0.353,0.379,0.06804,0.326,0.1204
+Días ola nocturna DJF (base 1991–2020),dias_hw_tn_b91,MODIS SUHI noche vs. irrigado (°C),suhi_noche_vs_irr,24,-0.237,-0.235,0.2688,-0.184,0.38826
+Días ola compuesta TXdTNd DJF (1991–2020),dias_hw_comp_b91,TST urbana mediana 30 m (°C),tst_urbano_p50_c,38,0.246,0.243,0.1417,-0.139,0.40613
+Días ola compuesta TXdTNd DJF (1991–2020),dias_hw_comp_b91,SUHI urbano vs. irrigado (°C),suhi_urb_vs_irrig_c,38,-0.081,-0.083,0.62097,-0.197,0.23557
+Días ola compuesta TXdTNd DJF (1991–2020),dias_hw_comp_b91,Envolvente cálida ≥ +2 °C (ha),env_area_ha,38,0.188,0.205,0.21696,-0.061,0.71691
+Días ola compuesta TXdTNd DJF (1991–2020),dias_hw_comp_b91,Núcleos internos críticos (ha),int_area_ha,38,-0.218,-0.232,0.16033,0.078,0.63963
+Días ola compuesta TXdTNd DJF (1991–2020),dias_hw_comp_b91,Polos máximos ≥ +4 °C (ha),max4c_area_ha,38,-0.039,-0.024,0.88688,0.074,0.65926
+Días ola compuesta TXdTNd DJF (1991–2020),dias_hw_comp_b91,Oasis frescos / islas de frío (ha),oasis_area_ha,38,-0.416,-0.38,0.01867,-0.22,0.18408
+Días ola compuesta TXdTNd DJF (1991–2020),dias_hw_comp_b91,"MODIS noche urbano (°C, 2000–2026)",tst520_noche_urb,24,0.365,0.388,0.06129,0.329,0.11652
+Días ola compuesta TXdTNd DJF (1991–2020),dias_hw_comp_b91,MODIS SUHI noche vs. irrigado (°C),suhi_noche_vs_irr,24,-0.181,-0.197,0.35651,-0.093,0.66727
+Grados-día sobre P90 DJF (1991–2020),gd_tx_b91,TST urbana mediana 30 m (°C),tst_urbano_p50_c,38,0.46,0.611,5e-05,-0.219,0.18695
+Grados-día sobre P90 DJF (1991–2020),gd_tx_b91,SUHI urbano vs. irrigado (°C),suhi_urb_vs_irrig_c,38,-0.167,-0.092,0.58394,-0.45,0.00456
+Grados-día sobre P90 DJF (1991–2020),gd_tx_b91,Envolvente cálida ≥ +2 °C (ha),env_area_ha,38,0.258,0.377,0.01952,-0.247,0.13463
+Grados-día sobre P90 DJF (1991–2020),gd_tx_b91,Núcleos internos críticos (ha),int_area_ha,38,-0.282,-0.35,0.03141,0.357,0.028
+Grados-día sobre P90 DJF (1991–2020),gd_tx_b91,Polos máximos ≥ +4 °C (ha),max4c_area_ha,38,0.093,0.135,0.4193,0.375,0.02018
+Grados-día sobre P90 DJF (1991–2020),gd_tx_b91,Oasis frescos / islas de frío (ha),oasis_area_ha,38,-0.719,-0.728,0.0,-0.438,0.00594
+Grados-día sobre P90 DJF (1991–2020),gd_tx_b91,"MODIS noche urbano (°C, 2000–2026)",tst520_noche_urb,24,0.473,0.474,0.01922,0.472,0.01979
+Grados-día sobre P90 DJF (1991–2020),gd_tx_b91,MODIS SUHI noche vs. irrigado (°C),suhi_noche_vs_irr,24,-0.215,-0.042,0.84687,-0.061,0.77855
