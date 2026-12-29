@@ -11,6 +11,14 @@ authors:
     affiliation: "Investigación Territorial Aplicada"
 repository-code: "https://github.com/OntologiaTerritorial/Isla_de_Calor_RMS"
 url: "https://ontologiaterritorial.github.io/Isla_de_Calor_RMS/"
+doi: "10.5281/zenodo.25769693"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25769693"
+    description: "Concept DOI (todas las versiones en Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.25769694"
+    description: "Version DOI (v1.0.0 en Zenodo)"
 date-released: "2026-12-29"
 version: "1.0.0"
 keywords:

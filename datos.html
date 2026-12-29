@@ -66,7 +66,8 @@
             </div>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
               <button type="button" class="btn btn-navy" onclick="descargarLibroExcelMultihoja()">Descargar Excel completo (.xlsx)</button>
-              <button type="button" class="btn" onclick="copiarApaDatos()">Copiar cita (APA 7)</button>
+              <button type="button" class="btn" onclick="copiarApaDatos()">Copiar cita (APA 7 + DOI)</button>
+              <a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer" class="btn">DOI Zenodo ↗</a>
             </div>
           </div>
 
@@ -651,14 +652,14 @@
 
   <footer class="ide-footer">
     <div class="ide-footer-inner">
-      <div><strong>Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026)</strong><br/><span style="color:#94a3b8;font-size:0.73rem;">Autoría: John Treimun Ríos (<a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID</a>) · Investigación Territorial Aplicada · Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Apoyo técnico auxiliar de inteligencia artificial bajo marcos nacional e internacional.</span></div>
+      <div><strong>Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026)</strong><br/><span style="color:#94a3b8;font-size:0.73rem;">Autoría: John Treimun Ríos (<a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID</a>) · DOI <a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25769693</a> · Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Apoyo técnico auxiliar de inteligencia artificial bajo marcos nacional e internacional.</span></div>
       <div>Fuentes: DMC · <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer">Data Cube Chile</a> · USGS Landsat · NASA MODIS · NOAA CPC/NCEI · INE Censo 2024 · <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a> · <a href="datos.html">Datos abiertos y nota ética</a></div>
     </div>
   </footer>
   <div id="citToast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="assets/cit_ui_kit.js?v=6af54a580d"></script>
-  <script src="assets/observatorio_data.js?v=6dccb3a5f5"></script>
+  <script src="assets/observatorio_data.js?v=d18efe5c5e"></script>
   <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
   <script>
     (function () {
@@ -715,7 +716,7 @@
         if (cnt) cnt.textContent = `${filt.length} de ${rows.length} variables`;
       };
       window.copiarApaDatos = function () {
-        const cite = 'Treimun Ríos, J. (2026). Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición Censo 2024 y pronóstico espacial. Investigación Territorial Aplicada. https://ontologiaterritorial.github.io/Isla_de_Calor_RMS/';
+        const cite = 'Treimun Ríos, J. (2026). Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición Censo 2024 y pronóstico espacial (Versión 1.0.0) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25769693';
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(cite).then(() => window.showToast('Cita APA 7 copiada al portapapeles.')).catch(() => window.showToast('No se pudo copiar automáticamente.'));
         } else {
