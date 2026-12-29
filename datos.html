@@ -659,7 +659,7 @@
   <div id="citToast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="assets/cit_ui_kit.js?v=6af54a580d"></script>
-  <script src="assets/observatorio_data.js?v=f4406a9fdd"></script>
+  <script src="assets/observatorio_data.js?v=9f4a24b228"></script>
   <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
   <script>
     (function () {
@@ -716,7 +716,7 @@
         if (cnt) cnt.textContent = `${filt.length} de ${rows.length} variables`;
       };
       window.copiarApaDatos = function () {
-        const cite = 'Treimun Ríos, J. (2026). Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición Censo 2024 y pronóstico espacial (Versión 1.0.0) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25769693';
+        const cite = 'Treimun Ríos, J. (2026). Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición y pronóstico espacial (Versión 1.0.1) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25769693';
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(cite).then(() => window.showToast('Cita APA 7 copiada al portapapeles.')).catch(() => window.showToast('No se pudo copiar automáticamente.'));
         } else {

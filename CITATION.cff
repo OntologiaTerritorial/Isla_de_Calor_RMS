@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026)"
+title: "Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición y pronóstico espacial"
 message: "Si utiliza esta monografía digital, sus visores interactivos o los conjuntos CSV/GeoJSON abiertos, cite esta obra según las referencias siguientes."
 type: software
 license: CC-BY-4.0
@@ -16,6 +16,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25769693"
     description: "Concept DOI (todas las versiones en Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.25770268"
+    description: "Version DOI (v1.0.1 en Zenodo)"
   - type: doi
     value: "10.5281/zenodo.25769694"
     description: "Version DOI (v1.0.0 en Zenodo)"

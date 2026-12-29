@@ -1415,7 +1415,7 @@
   };
 
   window.copiarApa = function () {
-    const cite = 'Treimun Ríos, J. (2026). Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición Censo 2024 y pronóstico espacial (Versión 1.0.0) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25769693';
+    const cite = 'Treimun Ríos, J. (2026). Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición y pronóstico espacial (Versión 1.0.1) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25769693';
     const fallback = () => {
       try {
         const ta = document.createElement('textarea');

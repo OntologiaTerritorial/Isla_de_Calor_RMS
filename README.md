@@ -7,7 +7,7 @@ Plataforma científica abierta en **5 pestañas** (`Inicio`, `Visor H3`, `Olas d
 Desarrollado por **John Treimun Ríos**, Geógrafo e Investigador Territorial Aplicado ([john.treimun.r@uai.cl](mailto:john.treimun.r@uai.cl) · [ORCID 0009-0000-5982-8863](https://orcid.org/0009-0000-5982-8863) · [OntologiaTerritorial](https://github.com/OntologiaTerritorial)).
 
 > **Sitio web (GitHub Pages):** **[https://ontologiaterritorial.github.io/Isla_de_Calor_RMS/](https://ontologiaterritorial.github.io/Isla_de_Calor_RMS/)**  
-> **DOI citable (Zenodo):** **[https://doi.org/10.5281/zenodo.25769693](https://doi.org/10.5281/zenodo.25769693)** (Concept DOI · incluye video resumen en la ficha de Zenodo)  
+> **DOI citable (Zenodo):** **[https://doi.org/10.5281/zenodo.25769693](https://doi.org/10.5281/zenodo.25769693)** (Concept DOI · versión `v1.0.1` con video resumen: [`10.5281/zenodo.25770268`](https://zenodo.org/records/25770268))  
 > **Infraestructura de procesamiento satelital:** **[Data Cube Chile](https://datacubechile.cl/)** (iniciativa científica de la Universidad Adolfo Ibáñez, Data Observatory y CSIRO Chile)  
 > **Marco teórico vinculado:** [Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad (Tomo I)](https://zenodo.org/records/17444604) (`doi:10.5281/zenodo.17444604`)
 
@@ -55,7 +55,7 @@ El flujo [`.github/workflows/actualizar_datos.yml`](.github/workflows/actualizar
 
 - **Licencia:** Esta obra (monografía, visualizaciones, conjuntos de datos abiertos y scripts de publicación) se distribuye bajo licencia **[Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE)** (`CC-BY-4.0`). Puede compartirse y adaptarse libremente citando la autoría original.
 - **Metadatos de citación:** Disponibles en formato estándar [`CITATION.cff`](CITATION.cff) (botón *Cite this repository* en GitHub) y [`.zenodo.json`](.zenodo.json) para archivado persistente con DOI en Zenodo.
-- **Cita sugerida (APA 7):** Treimun Ríos, J. (2026). *Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición Censo 2024 y pronóstico espacial* (Versión 1.0.1) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25769693
+- **Cita sugerida (APA 7):** Treimun Ríos, J. (2026). *Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición y pronóstico espacial* (Versión 1.0.1) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25769693
 
 ---
 
