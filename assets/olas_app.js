@@ -430,6 +430,17 @@
     window.filtrarTablaCompuesto();
   }
 
+  function fmtFechaCorta(iso) {
+    const meses = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'];
+    const p = String(iso || '').split('-');
+    if (p.length !== 3) return iso || '';
+    return `${Number(p[2])} ${meses[Number(p[1]) - 1] || ''}`;
+  }
+
+  function nomEstCorto(nom) {
+    return String(nom || '').split(',')[0].replace(' (Reg.)', '').replace(' Ad.', '').trim();
+  }
+
   function renderVentanaSinopticaViva() {
     const P5 = D.pronostico_espacial;
     const box = document.getElementById('olasSinopticaStrip');
@@ -437,13 +448,56 @@
     const v = P5.ventana_5d || [];
     const al = P5.alertas_estaciones || {};
     const ema = P5.ema_status || {};
+    const ests = P5.estaciones_5d || [];
     const rango = v.length >= 2 ? fmtRangoCorto(v[0], v[v.length - 1]) : '';
+    const picoTx = ests.length ? ests.reduce((a, b) => (b.tmax_pico_c > a.tmax_pico_c ? b : a), ests[0]) : null;
+    const picoTn = ests.length ? ests.reduce((a, b) => (b.tmin_pico_c > a.tmin_pico_c ? b : a), ests[0]) : null;
+    const qn = ests.find(s => String(s.cod_nac) === '330020') || ests[0] || null;
+    const n5Noches = ests.filter(s => (s.racha_tn || 0) >= 5).length;
+    const diaPicoLbl = qn && qn.dia_pico ? fmtFechaCorta(qn.dia_pico) : (picoTx && picoTx.dia_pico ? fmtFechaCorta(picoTx.dia_pico) : '');
+    const consLbl = P5.fecha_consulta_meteo ? `Consulta ${P5.fecha_consulta_meteo}` : 'Open-Meteo + DMC';
     box.innerHTML = `
-      <div class="home-kpi"><span class="v" style="font-size:1.08rem;">${esc(rango)}</span><span class="l">Ventana sinóptica vigente de 5 días (Open-Meteo + DMC)</span></div>
-      <div class="home-kpi"><span class="v">${al.ola_diurna_3d_p90 ?? 0} / 20</span><span class="l">Estaciones en ola diurna (≥ 3 tardes sobre P90)</span></div>
-      <div class="home-kpi"><span class="v">${al.noches_calidas_3d_p90 ?? 0} / 20</span><span class="l">Estaciones en racha nocturna (≥ 3 madrugadas sobre P90)</span></div>
-      <div class="home-kpi"><span class="v">${fmtN(al.tmax_pico_cuenca_c, 1)} °C</span><span class="l">Temperatura máxima pico proyectada en cuenca</span></div>
-      <div class="home-kpi"><span class="v">${fmtN(al.tmin_pico_cuenca_c, 1)} °C</span><span class="l">Mínima pico nocturna · ${ema.rms_20_en_red_ema || 18}/20 EMA activas</span></div>`;
+      <div class="home-kpi"><span class="v" style="font-size:1.05rem;">${esc(rango)}</span><span class="l">Ventana fechada 5d · ${esc(consLbl)}</span></div>
+      <div class="home-kpi"><span class="v">${al.ola_diurna_3d_p90 ?? 0} / 20</span><span class="l">Olas diurnas (≥ 3 tardes P90${diaPicoLbl ? ` · pico ${esc(diaPicoLbl)}` : ''})</span></div>
+      <div class="home-kpi"><span class="v">${al.noches_calidas_3d_p90 ?? 0} / 20</span><span class="l">Rachas nocturnas (≥ 3 noches P90 · ${n5Noches} con 5/5)</span></div>
+      <div class="home-kpi"><span class="v">${fmtN(al.tmax_pico_cuenca_c, 1)} °C</span><span class="l">Tmáx pico cuenca${picoTx ? ` (${esc(nomEstCorto(picoTx.nombre))})` : ''}</span></div>
+      <div class="home-kpi"><span class="v">${fmtN(al.tmin_pico_cuenca_c, 1)} °C</span><span class="l">Tmín pico${picoTn ? ` (${esc(nomEstCorto(picoTn.nombre))})` : ''} · ${ema.rms_20_en_red_ema || 18}/20 EMA</span></div>`;
+
+    const det = document.getElementById('olasSinopticaDetalle');
+    if (!det || !qn) return;
+    const txArr = qn.tmax_5d || [];
+    const tnArr = qn.tmin_5d || [];
+    const dayChips = v.map((f, i) => {
+      const tx = txArr[i];
+      const tn = tnArr[i];
+      const overTx = tx != null && qn.p90_tx_c != null && tx >= qn.p90_tx_c;
+      const overTn = tn != null && qn.p90_tn_c != null && tn >= qn.p90_tn_c;
+      const isPeak = f === qn.dia_pico;
+      return `<div class="olas-day-chip${isPeak ? ' is-peak' : ''}">
+        <span class="od-date">${esc(fmtFechaCorta(f))}${isPeak ? ' ★' : ''}</span>
+        <span class="od-tx${overTx ? ' is-over' : ''}" title="Máxima proyectada (P90 = ${fmtN(qn.p90_tx_c, 1)} °C)">${fmtN(tx, 1)}°</span>
+        <span class="od-tn${overTn ? ' is-over' : ''}" title="Mínima proyectada (P90 = ${fmtN(qn.p90_tn_c, 1)} °C)">${fmtN(tn, 1)}°</span>
+      </div>`;
+    }).join('');
+    const tdTxt = qn.td_madrugada_00_05_c != null ? ` · <strong>Td 00–05 h:</strong> ${fmtN(qn.td_madrugada_00_05_c, 1)} °C` : '';
+    const vTxt = qn.viento_med_5d_kmh != null ? ` · <strong>Viento:</strong> ${fmtN(qn.viento_med_5d_kmh, 1)} km/h` : '';
+    const olasAct = ests.filter(s => (s.racha_tx || 0) >= 3).sort((a, b) => b.tmax_pico_c - a.tmax_pico_c);
+    const estPills = olasAct.length
+      ? olasAct.map(s => `<span class="olas-est-pill"><strong>${esc(nomEstCorto(s.nombre))}</strong> ${fmtN(s.tmax_pico_c, 1)} °C (${s.racha_tx} d)</span>`).join('')
+      : '<span class="olas-est-pill is-calm">Sin rachas diurnas ≥ 3 días en esta ventana</span>';
+    det.innerHTML = `
+      <div class="olas-sinop-grid">
+        <div class="olas-sinop-panel">
+          <div class="olas-sinop-head"><strong>Quinta Normal · pulso día a día (Tmáx / Tmín)</strong><span>P90 día ${fmtN(qn.p90_tx_c, 1)} °C · P90 noche ${fmtN(qn.p90_tn_c, 1)} °C</span></div>
+          <div class="olas-day-strip">${dayChips}</div>
+          <div class="olas-sinop-meta"><strong>Madrugada 00–05 h:</strong> ${fmtN(qn.t_madrugada_00_05_c, 1)} °C${tdTxt} · <strong>HR mín. tarde:</strong> ${fmtN(qn.hr_min_5d_pct, 0)} %${vTxt}</div>
+        </div>
+        <div class="olas-sinop-panel">
+          <div class="olas-sinop-head"><strong>Estaciones en ola diurna activa (≥ 3 d ≥ P90)</strong><span>${al.algun_dia_tx_ge_p90 ?? 0}/20 con ≥ 1 día P90 · ${al.alguna_noche_ge_p90 ?? 0}/20 con ≥ 1 noche P90</span></div>
+          <div class="olas-est-pills">${estPills}</div>
+          <div class="olas-sinop-meta">El asterisco (★) indica el día pico en Quinta Normal; los valores en rojo y ámbar superan el umbral P90 homogéneo de cada franja.</div>
+        </div>
+      </div>`;
   }
 
   document.addEventListener('DOMContentLoaded', () => {

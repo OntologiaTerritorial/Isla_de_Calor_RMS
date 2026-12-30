@@ -650,8 +650,11 @@
   function mostrarFichaEstCap8(s) {
     if (!s) return;
     const tit = document.getElementById('pronCap8EstTitle'), bod = document.getElementById('pronCap8EstBody');
+    const tdTxt = s.td_madrugada_00_05_c != null ? ` · Punto de rocío 00–05 h: <strong>${nfmt(s.td_madrugada_00_05_c, 1)} °C</strong>` : '';
+    const vTxt = s.viento_med_5d_kmh != null ? ` · Viento: ${nfmt(s.viento_med_5d_kmh, 1)} km/h` : '';
+    const dpTxt = s.dia_pico ? ` · Día pico: <strong>${esc(s.dia_pico)}</strong>` : '';
     if (tit) tit.textContent = `[${s.cod_nac}] ${s.nombre} (${nfmt(s.altitud_m, 0)} m)`;
-    if (bod) bod.innerHTML = `<strong>Base climatológica P90:</strong> ${esc(s.base_p90 || '—')} (nocturna: ${esc(s.base_p90_tn || s.base_p90 || '—')})<br/><strong>Tmáx 5 días:</strong> ${(s.tmax_5d || []).map(x => nfmt(x, 1)).join(' · ')} °C (P90 = <strong>${nfmt(s.p90_tx_c, 1)} °C</strong> → ${esc(s.estado_tx)})<br/><strong>Tmín 5 días:</strong> ${(s.tmin_5d || []).map(x => nfmt(x, 1)).join(' · ')} °C (P90 = <strong>${nfmt(s.p90_tn_c, 1)} °C</strong> → <strong>${esc(s.estado_tn)}</strong>)<br/>Carga nocturna media 00–05 h: <strong>${nfmt(s.t_madrugada_00_05_c, 1)} °C</strong> · HR mín.: ${nfmt(s.hr_min_5d_pct, 0)} %.`;
+    if (bod) bod.innerHTML = `<strong>Base climatológica P90:</strong> ${esc(s.base_p90 || '—')} (nocturna: ${esc(s.base_p90_tn || s.base_p90 || '—')})${dpTxt}<br/><strong>Tmáx 5 días:</strong> ${(s.tmax_5d || []).map(x => nfmt(x, 1)).join(' · ')} °C (P90 = <strong>${nfmt(s.p90_tx_c, 1)} °C</strong> → ${esc(s.estado_tx)})<br/><strong>Tmín 5 días:</strong> ${(s.tmin_5d || []).map(x => nfmt(x, 1)).join(' · ')} °C (P90 = <strong>${nfmt(s.p90_tn_c, 1)} °C</strong> → <strong>${esc(s.estado_tn)}</strong>)<br/>Carga nocturna media 00–05 h: <strong>${nfmt(s.t_madrugada_00_05_c, 1)} °C</strong>${tdTxt} · HR mín.: ${nfmt(s.hr_min_5d_pct, 0)} %${vTxt}.`;
   }
 
   window.renderMapaPronCap8 = function () {
