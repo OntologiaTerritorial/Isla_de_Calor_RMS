@@ -53,7 +53,7 @@
       <div class="home-kpi-strip">
         <div class="home-kpi"><span class="v">4,32×</span><span class="l">Olas oficiales DMC en Quinta Normal (0,85 → 3,69/año)</span></div>
         <div class="home-kpi"><span class="v">+1,11 °C</span><span class="l">Salto del umbral estival P90 (1961–1990 → 1991–2020)</span></div>
-        <div class="home-kpi"><span class="v">+0,58 °C</span><span class="l">Amplificación CLUHI madrugada en ola diurna (+1,98 °C noct.)</span></div>
+        <div class="home-kpi"><span class="v">+0,58 °C</span><span class="l">Amplificación CLUHI madrugada en ola diurna (p &lt; 0,00001; +1,98 °C noct., p = 0,037)</span></div>
         <div class="home-kpi"><span class="v">r = +0,425</span><span class="l">Polos ≥ +4 °C con días en ola (−0,438 oasis con GD-P90)</span></div>
         <div class="home-kpi"><span class="v">210.634</span><span class="l">Hab. en riesgo compuesto HH × olas (70.213 riesgo triple)</span></div>
       </div>
@@ -287,16 +287,16 @@
               <span class="mc-d"><em>p</em> = 0,0089 vs. días en ola · Intensifican el contraste dentro del tejido urbano.</span>
             </button>
             <button type="button" class="olas-mini-card" data-arch-key="tst520_noche_urb" onclick="seleccionarArchCard('tst520_noche_urb')">
-              <span class="mc-k">MODIS noche urbano (1 km)</span>
+              <span class="mc-k">MODIS noche urbano (LST 1 km)</span>
               <span class="mc-v">r = +0,472</span>
-              <span class="mc-d"><em>p</em> = 0,0198 vs. GD-P90 · Retención nocturna tras jornadas consecutivas de ola.</span>
+              <span class="mc-d"><em>p</em> = 0,0198 vs. GD-P90 · Temperatura absoluta nocturna (la brecha SUHI noche es nula: <em>r</em> = −0,061).</span>
             </button>
           </div>
 
           <details class="tech-note" style="margin:0.85rem 0 0 0;">
             <summary>Nota metodológica: separación entre tendencia secular (42 años) y respuesta anual</summary>
             <div class="tech-note-body">
-              <p>Las correlaciones parciales sin tendencia se calcularon sobre <strong>38 veranos limpios</strong> del cubo Landsat (1985–2026, excluyendo años con cobertura nubosa o saltos de sensor) y <strong>24 veranos</strong> de MODIS nocturno (2000–2026). Frente a <strong>días en ola diurna</strong>, los resultados sin tendencia son: polos extremos ≥ +4 °C (<em>r</em> = +0,425, <em>p</em> = 0,0078), núcleos internos críticos (<em>r</em> = +0,418, <em>p</em> = 0,0089), MODIS noche urbano (<em>r</em> = +0,421, <em>p</em> = 0,0406) y oasis frescos (<em>r</em> = −0,381, <em>p</em> = 0,0181). Frente a <strong>grados-día acumulados sobre P90</strong>, la señal sube a <em>r</em> = +0,472 en MODIS noche (<em>p</em> = 0,0198) y <em>r</em> = −0,438 en oasis (<em>p</em> = 0,0059), indicando que no solo importa cuántos días dura una ola sino cuánto calor acumulado impone sobre el suelo y la vegetación.</p>
+              <p>Las correlaciones parciales sin tendencia se calcularon sobre <strong>38 veranos limpios</strong> del cubo Landsat (1985–2026, excluyendo años con cobertura nubosa o saltos de sensor) y <strong>24 veranos</strong> de MODIS nocturno (2000–2026). Frente a <strong>días en ola diurna</strong>, los resultados sin tendencia son: polos extremos ≥ +4 °C (<em>r</em> = +0,425, <em>p</em> = 0,0078), núcleos internos críticos (<em>r</em> = +0,418, <em>p</em> = 0,0089), temperatura absoluta MODIS noche urbana (<em>r</em> = +0,421, <em>p</em> = 0,0406) y oasis frescos (<em>r</em> = −0,381, <em>p</em> = 0,0181). Frente a <strong>grados-día acumulados sobre P90</strong>, la señal sube a <em>r</em> = +0,472 en MODIS noche absoluto (<em>p</em> = 0,0198) y <em>r</em> = −0,438 en oasis (<em>p</em> = 0,0059). <strong>Cautela sobre brechas relativas (SUHI):</strong> en esta misma matriz de 64 pruebas (sin ajuste FDR), la brecha urbano–rural nocturna <em>MODIS SUHI noche</em> resulta nula (<em>r</em> = −0,061, <em>p</em> = 0,778) y la <em>SUHI diurna</em> sin tendencia resulta negativa (<em>r</em> = −0,496, <em>p</em> = 0,0016) porque el entorno rural se reseca y calienta más rápido durante veranos con olas.</p>
             </div>
           </details>
         </article>
@@ -378,16 +378,16 @@
         <article class="olas-feature-card is-amber">
           <div class="olas-card-top">
             <div class="olas-card-title-wrap">
-              <span class="olas-card-step">Bloque 4.2 · Pulso operativo vigente (5 días)</span>
-              <h3>Ventana sinóptica de corto plazo frente a umbrales P90 DMC</h3>
-              <p class="olas-card-sub">Seguimiento de 20 estaciones de la cuenca (Open-Meteo + Red EMA DMC) para detectar rachas consecutivas diurnas y nocturnas.</p>
+              <span class="olas-card-step">Bloque 4.2 · Corte sinóptico diagnóstico fechado (5 días)</span>
+              <h3>Ventana sinóptica diagnóstica frente a umbrales P90 DMC</h3>
+              <p class="olas-card-sub">Fotografía archivada de 20 estaciones de la cuenca (Open-Meteo + Red EMA DMC) en esta edición estática; no opera como alerta horaria en tiempo real.</p>
             </div>
             <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
               <a href="visor.html?var=suhi_irr" class="btn btn-sm btn-navy">Explorar barrios en Visor H3 →</a>
               <a href="monografia.html?cap=sec7#sec8MapPronAnchor" class="btn btn-sm">Ver mapa sinóptico 5d (Cap. 7) →</a>
             </div>
           </div>
-          <p class="olas-col-glossary" style="margin-bottom:0.85rem;font-size:0.83rem;color:var(--cit-body);"><strong>Cómo leer esta franja operativa:</strong> cada tarjeta resume los cinco días vigentes en la cuenca. Separar las <em>estaciones en ola diurna</em> (≥ 3 tardes sobre P90) de las <em>estaciones en racha nocturna</em> (≥ 3 madrugadas sobre P90) permite identificar episodios donde el calor persiste durante la noche aunque las tardes no batan récords, exactamente el régimen de sobrecarga nocturna documentado en la Pregunta 2.</p>
+          <p class="olas-col-glossary" style="margin-bottom:0.85rem;font-size:0.83rem;color:var(--cit-body);"><strong>Cómo leer este corte diagnóstico:</strong> cada tarjeta resume la ventana fechada de cinco días capturada al compilar esta edición del observatorio (actualizable periódicamente desde el orquestador local). Separar las <em>estaciones en ola diurna</em> (≥ 3 tardes sobre P90) de las <em>estaciones en racha nocturna</em> (≥ 3 madrugadas sobre P90) permite identificar episodios donde el calor persiste durante la noche aunque las tardes no batan récords, ilustrando el régimen nocturno documentado en la Pregunta 2.</p>
           <div id="olasSinopticaStrip" class="home-kpi-strip" style="margin-bottom:0;"></div>
         </article>
       </div>
@@ -404,7 +404,7 @@
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="assets/cit_ui_kit.js?v=6af54a580d"></script>
-  <script src="assets/observatorio_data.js?v=9f4a24b228"></script>
+  <script src="assets/observatorio_data.js?v=7dd2748b75"></script>
   <script src="assets/observatorio_olas_data.js?v=f0f7430f19"></script>
   <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
   <script src="assets/olas_app.js?v=4a7552da56"></script>
