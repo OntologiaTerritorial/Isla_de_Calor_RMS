@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=c7e97a3afd" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=7c977397ba" />
 </head>
 <body>
   <a href="#main-visor" class="skip-link">Ir al mapa y controles del visor</a>
@@ -209,8 +209,8 @@
           </div>
           <div id="selDetails" style="font-size:0.8rem;color:var(--cit-secondary);margin-top:0.45rem;">Cargando cobertura H3...</div>
           <div class="sel-actions-row no-print">
-            <button type="button" id="btnPinRefA" class="btn btn-sm" onclick="fijarReferenciaA()">Comparar desde aquí</button><button type="button" class="cit-info-btn" data-tip-title="Comparar dos lugares (A vs. B)" data-tip="Fije este hexágono como referencia A y luego pulse cualquier otro barrio o lugar clave para superponer ambas curvas históricas 1994–2026." aria-label="Ayuda sobre Comparar desde aquí" aria-expanded="false">i</button>
-            <button type="button" id="btnFichaComVisor" class="btn btn-sm" onclick="abrirFichaComunaActual()">Ficha comunal (1 pág.)</button>
+            <span class="sel-btn-group"><button type="button" id="btnPinRefA" class="btn btn-sm" onclick="fijarReferenciaA()">Comparar desde aquí</button><button type="button" class="cit-info-btn" data-tip-title="Comparar dos lugares (A vs. B)" data-tip="Fije este hexágono como referencia A y luego pulse cualquier otro barrio o lugar clave para superponer ambas curvas históricas 1994–2026." aria-label="Ayuda sobre Comparar desde aquí" aria-expanded="false">i</button></span>
+            <button type="button" id="btnFichaComVisor" class="btn btn-sm btn-navy" onclick="abrirFichaComunaActual()">Ficha comunal (1 pág.)</button>
           </div>
           <div id="selInterpretacion" class="interp-box" aria-live="polite"></div>
           <div id="compareStrip" class="compare-strip" aria-live="polite" style="display:none;"></div>
@@ -323,6 +323,6 @@
   <script defer src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
   <script defer src="assets/cit_ui_kit.js?v=6af54a580d"></script>
   <script defer src="assets/cit_ficha_comunal.js?v=1b649902d5"></script>
-  <script defer src="assets/visor_app.js?v=3c3cfc7139"></script>
+  <script defer src="assets/visor_app.js?v=e1b33d3f74"></script>
 </body>
 </html>

@@ -632,8 +632,8 @@
       : dt > 0.3
         ? `se calentó <strong>+${fmt(dt, 2)} °C</strong>`
         : dt < -0.3
-          ? `se enfrió <strong>${fmt(dt, 2)} °C</strong>`
-          : `casi no cambió (<strong>${fmt(dt, 2)} °C</strong>)`;
+          ? `bajó <strong>${fmt(Math.abs(dt), 2)} °C</strong>`
+          : `casi no varió (<strong>${fmt(dt, 2)} °C</strong>)`;
     const suhiTxt = suhi26 === null
       ? ''
       : suhi26 > 3
@@ -652,7 +652,7 @@
     const cmpComTxt = (comSuhi26 !== null && suhi26 !== null)
       ? ` y <strong>${(suhi26 - comSuhi26) >= 0 ? '+' : '−'}${fmt(Math.abs(suhi26 - comSuhi26), 1)} °C</strong> frente al promedio comunal`
       : '';
-    return `<strong>En simple:</strong> entre 1994 y 2026 este sector ${cambioTxt}, aunque el suelo sellado pasó de <strong>${Math.round(imp94)} % a ${Math.round(imp26)} %</strong>. Hoy ${suhiTxt}${cmpComTxt}. ${pobTxt}`;
+    return `<strong>En simple:</strong> entre 1994 y 2026 la superficie de este sector ${cambioTxt}, mientras el suelo sellado pasó de <strong>${Math.round(imp94)} % a ${Math.round(imp26)} %</strong>. Hoy ${suhiTxt}${cmpComTxt}. ${pobTxt}`;
   }
 
   function actualizarFichaYGraficos(idx) {
@@ -745,8 +745,8 @@
       if (val !== null) tr.push({ x: [val], y: ['Región'], type: 'scatter', mode: 'markers', marker: { color: P.heatDeep, size: 13 }, name: refItem ? `Actual B (${titleEs(c[1])})` : 'Este sector' });
       const plotFn = rangeChartReady ? Plotly.react : Plotly.newPlot;
       plotFn('chartContextoRango', tr, pLayout({
-        margin: { t: 38, r: 12, b: 32, l: 58 }, xaxis: { title: `${meta.isDeriv ? `${meta.nom.split(' (')[0]} (${meta.isDcc42 ? '85–26' : '14–25'})` : (varNom === 'tst_520' ? `Temperatura (${fecha})` : meta.nom)}` },
-        legend: { orientation: 'h', y: 1.04, yanchor: 'bottom', x: 0, font: { size: 9 } },
+        margin: { t: 28, r: 10, b: 42, l: 50 }, xaxis: { title: { text: `${meta.isDeriv ? `${meta.nom.split(' (')[0]} (${meta.isDcc42 ? '85–26' : '14–25'})` : (varNom === 'tst_520' ? `Temperatura (${fecha})` : meta.nom)}`, font: { size: 10 }, standoff: 8 } },
+        legend: { orientation: 'h', y: 1.06, yanchor: 'bottom', x: 0, font: { size: 9 } },
       }), { responsive: true, displayModeBar: false });
       rangeChartReady = true;
     }
@@ -768,8 +768,8 @@
     }
     const seriePlotFn = serieChartReady ? Plotly.react : Plotly.newPlot;
     seriePlotFn('chartSerieUnidad', serieTraces, pLayout({
-      margin: { t: 44, r: 12, b: 30, l: 44 }, yaxis: { title: meta.isDeriv ? 'TST* 520 m (°C)' : chartMeta.unit },
-      legend: { orientation: 'h', y: 1.04, yanchor: 'bottom', x: 0, font: { size: 8.8 } },
+      margin: { t: 34, r: 10, b: 26, l: 42 }, yaxis: { title: meta.isDeriv ? 'TST* 520 m (°C)' : chartMeta.unit },
+      legend: { orientation: 'h', y: 1.05, yanchor: 'bottom', x: 0, font: { size: 8.8 } },
     }), { responsive: true, displayModeBar: false });
     if (!serieChartReady) {
       serieChartReady = true;
@@ -1260,6 +1260,7 @@
 
     seleccionarCelda(defIdx, false);
     window.actualizarEstilosVisor();
+    requestAnimationFrame(() => { if (map) { map.invalidateSize(); if (!urlCom && !urlH3) fitCuenca(); } });
     renderTablaComunasVisor();
     renderTablaDiccionarioVisor();
     const ld = document.getElementById('visorLoadingOverlay');
