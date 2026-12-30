@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=7c977397ba" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=c4cb2e54a4" />
 </head>
 <body>
   <a href="#main-olas" class="skip-link">Ir al módulo de olas de calor</a>
@@ -31,56 +31,95 @@
     </div>
   </header>
 
-  <section class="visor-hero">
+  <section class="home-hero home-hero-compact">
     <div class="editorial-hero-bg" style="background-image:url('assets/img/hero_santiago_icu.jpg');" aria-hidden="true"></div>
-    <div class="visor-hero-scrim" aria-hidden="true"></div>
-    <div class="visor-hero-inner">
-      <div>
-        <span class="visor-kicker">Dirección Meteorológica de Chile × Isla de Calor Urbana · 1961–2026</span>
-        <h1>Olas de calor DMC, sinergia nocturna y respuesta de los archipiélagos</h1>
-        <p><strong>Función y alcance:</strong> analiza cómo interactúan las olas de calor oficiales de la DMC con la isla de calor de Santiago en aire y superficie. Permite contrastar cinco estaciones oficiales (1961–2025), evaluar el desplazamiento de la línea base (1961–1990 frente a 1991–2020), comprobar la amplificación nocturna del aire urbano, medir la expansión de polos extremos y contracción de oasis a 30 m, y consultar el riesgo compuesto por comuna (Censo 2024) junto a la ventana sinóptica vigente.</p>
+    <div class="home-scrim" aria-hidden="true"></div>
+    <div class="home-hero-inner">
+      <div class="home-hero-copy">
+        <span class="home-kicker">Dirección Meteorológica de Chile × Isla de Calor · 1961–2026</span>
+        <h1>Olas de calor en Santiago: qué son y cómo las amplifica la ciudad</h1>
+        <p class="home-lead">Una ola de calor ocurre cuando la temperatura supera durante tres o más días seguidos el umbral extremo de cada fecha (percentil 90 histórico). Aquí se comparan 65 años de registros oficiales con la respuesta diurna y nocturna de la ciudad.</p>
+        <div class="home-cta-row no-print">
+          <a href="#bloque-dmc" class="home-cta-primary">Ver series DMC (65 años) ↓</a>
+          <a href="monografia.html?cap=sec5" class="home-cta-secondary">Síntesis narrativa (Cap. 5) →</a>
+        </div>
       </div>
-      <div class="visor-hero-meta">
-        <span>DMC 1961–2025 · P90 armónico · 13.227 H3</span>
-        <a href="monografia.html?cap=sec5" class="visor-hero-switch">Leer síntesis narrativa (Cap. 5) →</a>
+      <div class="hero-mini-stage" aria-label="Esquema interactivo: qué es una ola de calor y diferencia día y madrugada">
+        <div class="hero-mini-head">
+          <span class="hero-mini-title">¿Qué es una ola de calor?</span>
+          <div class="inicio-mode-bar" role="group" aria-label="Turno de la ola de calor">
+            <button type="button" class="inicio-mode-btn active" data-olas-hero="dia" aria-pressed="true" onclick="setOlasHeroModo('dia', this)">De tarde (diurna)</button>
+            <button type="button" class="inicio-mode-btn" data-olas-hero="noche" aria-pressed="false" onclick="setOlasHeroModo('noche', this)">De madrugada (nocturna)</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 640 250" role="img" aria-label="Esquema de siete días mostrando cómo tres días seguidos sobre el umbral P90 definen una ola de calor">
+          <defs>
+            <linearGradient id="olasSkyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="olasSky1" offset="0%" stop-color="#152236"/>
+              <stop id="olasSky2" offset="100%" stop-color="#233852"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="640" height="250" rx="10" fill="url(#olasSkyGrad)"/>
+          <!-- Zona sombreada de los 3 días en ola (Días 3, 4 y 5) -->
+          <rect x="195" y="42" width="230" height="174" rx="6" fill="rgba(239,68,68,0.13)" stroke="rgba(248,113,113,0.32)" stroke-dasharray="4 3"/>
+          <text id="olasBadgeTxt" x="310" y="32" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700" font-family="Roboto,sans-serif">≥ 3 tardes seguidas sobre P90 = Ola de calor DMC</text>
+          <!-- Línea horizontal umbral P90 -->
+          <line x1="36" y1="130" x2="606" y2="130" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <text id="olasUmbralTxt" x="44" y="122" fill="#fde68a" font-size="10.2" font-weight="600" font-family="Roboto,sans-serif">Umbral P90 · 32,2 °C</text>
+          <!-- Eje inferior de 7 días -->
+          <line x1="36" y1="216" x2="606" y2="216" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
+          <g font-family="JetBrains Mono,monospace" font-size="10" fill="#cbd5e1" text-anchor="middle">
+            <text x="72" y="234">Día 1</text><text x="152" y="234">Día 2</text>
+            <text x="232" y="234" fill="#fca5a5" font-weight="700">Día 3</text>
+            <text x="310" y="234" fill="#fca5a5" font-weight="700">Día 4</text>
+            <text x="388" y="234" fill="#fca5a5" font-weight="700">Día 5</text>
+            <text x="472" y="234">Día 6</text><text x="562" y="234">Día 7</text>
+          </g>
+          <!-- Curva valle rural (referencia punteada) y ciudad urbana (sólida) -->
+          <path id="olasCurveRur" d="M 55 190 C 105 186, 130 166, 175 142 C 215 120, 250 100, 300 88 C 345 80, 385 92, 435 108 C 485 124, 520 160, 585 182" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round"/>
+          <path id="olasCurveUrb" d="M 55 186 C 105 182, 130 162, 175 138 C 215 116, 250 96, 300 84 C 345 76, 385 88, 435 104 C 485 120, 520 156, 585 178" fill="none" stroke="#f87171" stroke-width="3" stroke-linecap="round"/>
+          <!-- Flecha de brecha nocturna (visible solo en modo noche) -->
+          <g id="olasGapGroup" opacity="0" style="transition:opacity 0.25s ease;">
+            <line x1="310" y1="89" x2="310" y2="149" stroke="#fde68a" stroke-width="1.8"/>
+            <polygon points="310,85 306,93 314,93" fill="#fde68a"/>
+            <polygon points="310,153 306,145 314,145" fill="#fde68a"/>
+            <rect x="318" y="106" width="166" height="22" rx="4" fill="rgba(7,17,30,0.86)" stroke="rgba(253,230,138,0.45)"/>
+            <text x="401" y="121" text-anchor="middle" fill="#fde68a" font-size="10.2" font-weight="700" font-family="Roboto,sans-serif">+0,58 a +1,98 °C extra urbano</text>
+          </g>
+          <!-- Leyenda mínima abajo a la izquierda dentro del área -->
+          <g font-family="Roboto,sans-serif" font-size="10" fill="#e2e8f0">
+            <line x1="44" y1="62" x2="66" y2="62" stroke="#f87171" stroke-width="3"/><text x="72" y="65">Santiago urbano</text>
+            <line x1="44" y1="78" x2="66" y2="78" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/><text x="72" y="81">Valle rural irrigado</text>
+          </g>
+          <text id="olasDayTag" x="320" y="206" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="Roboto,sans-serif">Tarde: ciudad y valle suben juntos (+0,05 °C · sin amplificación urbana)</text>
+        </svg>
+        <p id="olasHeroSummary" class="inicio-mode-summary">Durante la tarde, la radiación solar calienta de manera similar a la ciudad y al valle agrícola: sube todo el piso regional, pero la brecha urbana casi no cambia.</p>
       </div>
     </div>
   </section>
 
   <main id="main-olas">
-    <section class="home-band-kpis" aria-label="Indicadores clave DMC y olas de calor">
-      <div class="home-band-label">Síntesis empírica · Olas de calor DMC × Isla de calor urbana</div>
-      <div class="home-kpi-strip">
-        <div class="home-kpi"><span class="v">4,32×</span><span class="l">Olas oficiales DMC en Quinta Normal (0,85 → 3,69/año)</span></div>
-        <div class="home-kpi"><span class="v">+1,11 °C</span><span class="l">Salto del umbral estival P90 (1961–1990 → 1991–2020)</span></div>
-        <div class="home-kpi"><span class="v">+0,58 °C</span><span class="l">Amplificación CLUHI madrugada en ola diurna (p &lt; 0,00001; +1,98 °C noct., p = 0,037)</span></div>
-        <div class="home-kpi"><span class="v">r = +0,425</span><span class="l">Polos ≥ +4 °C con días en ola (−0,438 oasis con GD-P90)</span></div>
-        <div class="home-kpi"><span class="v">210.634</span><span class="l">Hab. en riesgo compuesto HH × olas (70.213 riesgo triple)</span></div>
+    <nav class="obs-subnav-bar no-print" aria-label="Secciones del análisis de olas de calor">
+      <div class="obs-subnav-inner">
+        <a href="#bloque-dmc" class="obs-subnav-link">1. 65 años y línea base</a>
+        <a href="#bloque-sinergia" class="obs-subnav-link">2. Día vs. madrugada</a>
+        <a href="#bloque-archipielagos" class="obs-subnav-link">3. Archipiélagos y oasis</a>
+        <a href="#bloque-riesgo" class="obs-subnav-link">4. Riesgo y semana actual</a>
       </div>
-      <nav class="olas-nav-strip no-print" aria-label="Recorrido por preguntas de esta pestaña">
-        <span class="olas-nav-label">Recorrido guiado:</span>
-        <a href="#bloque-dmc" class="olas-nav-pill">1. Series DMC y línea base</a>
-        <a href="#bloque-sinergia" class="olas-nav-pill">2. Sinergia en aire (día vs. noche)</a>
-        <a href="#bloque-archipielagos" class="olas-nav-pill">3. Archipiélagos y oasis (42 años)</a>
-        <a href="#bloque-riesgo" class="olas-nav-pill">4. Riesgo compuesto y ventana 5d</a>
-      </nav>
-    </section>
+    </nav>
     <section id="bloque-dmc" class="obs-band-std olas-band-anchor" aria-label="Series oficiales DMC y desplazamiento de línea base">
       <div class="obs-band-inner">
         <div class="obs-band-head">
           <div>
-            <span class="obs-band-kicker">Pregunta 1 · Registros oficiales DMC (1961–2025) y desplazamiento de la línea base</span>
-            <h2>¿Cuánto aumentaron las olas de calor oficiales y qué oculta el cambio de línea base?</h2>
-            <p class="obs-band-lead">Antes de cruzar olas de calor con la isla de calor urbana conviene mirar el registro oficial de la Dirección Meteorológica de Chile (<em>n</em> = 64 años válidos 1962–2025 para <em>OC</em> y <em>n</em> = 65 años 1961–2025 para los demás índices ETCCDI) y comprobar cómo cambia el diagnóstico cuando se actualiza el período de referencia climático de 30 años.</p>
+            <h2>1. ¿Cuánto aumentaron las olas de calor en 65 años y qué oculta mover la línea base?</h2>
+            <p class="obs-band-lead">Registro oficial DMC en cinco estaciones (1961–2025) y comparación de las tres normales climatológicas de 30 años en Quinta Normal.</p>
           </div>
         </div>
 
         <article class="olas-feature-card is-crimson">
           <div class="olas-card-top">
             <div class="olas-card-title-wrap">
-              <span class="olas-card-step">Bloque 1.1 · Evolución histórica en cinco estaciones</span>
-              <h3>Series oficiales DMC 1961–2025: cuenca interior frente a cordillera y litoral</h3>
-              <p class="olas-card-sub">Contraste entre las tres estaciones dentro de la cuenca de Santiago y dos estaciones externas de control.</p>
+              <h3>Cuenca interior frente a cordillera y litoral (1961–2025)</h3>
             </div>
             <label class="olas-control-inline" for="selOlasDmcIdx">Indicador oficial DMC (eje vertical)
               <select id="selOlasDmcIdx" class="cit-select" onchange="renderOlasDmcSerie(this.value)">
@@ -118,9 +157,8 @@
         <article class="olas-feature-card is-cool">
           <div class="olas-card-top">
             <div class="olas-card-title-wrap">
-              <span class="olas-card-step">Bloque 1.2 · Sensibilidad al período de referencia</span>
               <h3>Efecto de la línea base móvil (shifting baseline) en Quinta Normal</h3>
-              <p class="olas-card-sub">Mismo registro diario de temperaturas máximas (1961–2025) evaluado con tres normales climatológicas oficiales de 30 años.</p>
+              <p class="olas-card-sub">Mismo registro diario (1961–2025) evaluado con tres normales climatológicas oficiales de 30 años.</p>
             </div>
           </div>
           <div class="olas-split olas-split-even">
@@ -161,18 +199,15 @@
       <div class="obs-band-inner">
         <div class="obs-band-head">
           <div>
-            <span class="obs-band-kicker">Pregunta 2 · Sinergia física en el aire urbano (CLUHI a 520 m)</span>
-            <h2>¿La isla de calor se amplifica durante una ola de calor o solo sube el piso regional?</h2>
-            <p class="obs-band-lead">Cuando llega una ola de calor toda la cuenca se calienta, pero la diferencia entre el aire urbano y el valle rural irrigado no reacciona igual a las tres de la tarde que a las tres de la madrugada.</p>
+            <h2>2. ¿La isla de calor se amplifica durante una ola o solo sube el piso regional?</h2>
+            <p class="obs-band-lead">Contraste horario entre cuatro estaciones urbanas y tres rurales irrigadas ajustadas a 520 m (1.004 días de verano, 2015–2026).</p>
           </div>
         </div>
 
         <article class="olas-feature-card is-crimson">
           <div class="olas-card-top">
             <div class="olas-card-title-wrap">
-              <span class="olas-card-step">Bloque 2.1 · Contraste horario urbano menos rural</span>
-              <h3>Isla de calor atmosférica (CLUHI a 520 m): días sin ola frente a ola diurna y nocturna</h3>
-              <p class="olas-card-sub">1.004 días estivales pareados (diciembre a febrero, 2015–2026) entre 4 estaciones urbanas y 3 rurales irrigadas normalizadas por altura.</p>
+              <h3>Aire urbano menos rural (CLUHI a 520 m): días sin ola frente a ola diurna y nocturna</h3>
             </div>
           </div>
           <div class="olas-split olas-split-even">
@@ -226,18 +261,15 @@
       <div class="obs-band-inner">
         <div class="obs-band-head">
           <div>
-            <span class="obs-band-kicker">Pregunta 3 · Respuesta territorial satelital (42 años a 30 m y 27 años MODIS noche)</span>
-            <h2>¿Cómo responden los archipiélagos cálidos y los oasis fríos en los veranos con más olas?</h2>
-            <p class="obs-band-lead">Además del aire medido en estaciones, el cubo satelital Landsat de 42 años (30 m) y MODIS nocturno (1 km) permiten observar si los veranos con más olas de calor expanden los focos extremos y reducen los refugios frescos.</p>
+            <h2>3. ¿Cómo responden los archipiélagos cálidos y los oasis fríos en veranos con más olas?</h2>
+            <p class="obs-band-lead">Cubo Landsat de 42 años a 30 m (<em>n</em> = 38 veranos limpios) y MODIS nocturno (<em>n</em> = 24), separando tendencia urbana de respuesta anual.</p>
           </div>
         </div>
 
         <article class="olas-feature-card is-cool">
           <div class="olas-card-top">
             <div class="olas-card-title-wrap">
-              <span class="olas-card-step">Bloque 3.1 · Acoplamiento histórico sin tendencia (1985–2026)</span>
-              <h3>Días en ola diurna DMC frente a la respuesta espacial de la superficie urbana</h3>
-              <p class="olas-card-sub">Serie anual de veranos limpios (<em>n</em> = 38 en Landsat 30 m; <em>n</em> = 24 en MODIS noche) separando tendencia urbana de respuesta directa a cada ola.</p>
+              <h3>Días en ola diurna DMC frente a respuesta satelital (1985–2026)</h3>
             </div>
             <label class="olas-control-inline" for="selOlasArchY">Variable territorial (eje izquierdo)
               <select id="selOlasArchY" class="cit-select" onchange="renderOlasArchipielagos(this.value)">
@@ -270,27 +302,11 @@
             </aside>
           </div>
 
-          <div class="olas-mini-cards" role="group" aria-label="Atajos de las cuatro variables satelitales">
-            <button type="button" class="olas-mini-card is-active" data-arch-key="oasis_area_ha" onclick="seleccionarArchCard('oasis_area_ha')">
-              <span class="mc-k">Oasis frescos / islas de frío</span>
-              <span class="mc-v">r = −0,438</span>
-              <span class="mc-d"><em>p</em> = 0,0059 vs. GD-P90 · Se contraen en veranos con mayor calor acumulado.</span>
-            </button>
-            <button type="button" class="olas-mini-card" data-arch-key="max4c_area_ha" onclick="seleccionarArchCard('max4c_area_ha')">
-              <span class="mc-k">Polos extremos ≥ +4 °C</span>
-              <span class="mc-v">r = +0,425</span>
-              <span class="mc-d"><em>p</em> = 0,0078 vs. días en ola · Se expanden en sectores industriales y áridos.</span>
-            </button>
-            <button type="button" class="olas-mini-card" data-arch-key="int_area_ha" onclick="seleccionarArchCard('int_area_ha')">
-              <span class="mc-k">Núcleos internos ≥ +2 °C</span>
-              <span class="mc-v">r = +0,418</span>
-              <span class="mc-d"><em>p</em> = 0,0089 vs. días en ola · Intensifican el contraste dentro del tejido urbano.</span>
-            </button>
-            <button type="button" class="olas-mini-card" data-arch-key="tst520_noche_urb" onclick="seleccionarArchCard('tst520_noche_urb')">
-              <span class="mc-k">MODIS noche urbano (LST 1 km)</span>
-              <span class="mc-v">r = +0,472</span>
-              <span class="mc-d"><em>p</em> = 0,0198 vs. GD-P90 · Temperatura absoluta nocturna (la brecha SUHI noche es nula: <em>r</em> = −0,061).</span>
-            </button>
+          <div class="olas-mini-tabs no-print" role="group" aria-label="Cambiar variable satelital del gráfico">
+            <button type="button" class="olas-mini-tab is-active" data-arch-key="oasis_area_ha" onclick="seleccionarArchCard('oasis_area_ha')">Oasis frescos (r = −0,438)</button>
+            <button type="button" class="olas-mini-tab" data-arch-key="max4c_area_ha" onclick="seleccionarArchCard('max4c_area_ha')">Polos ≥ +4 °C (r = +0,425)</button>
+            <button type="button" class="olas-mini-tab" data-arch-key="int_area_ha" onclick="seleccionarArchCard('int_area_ha')">Núcleos ≥ +2 °C (r = +0,418)</button>
+            <button type="button" class="olas-mini-tab" data-arch-key="tst520_noche_urb" onclick="seleccionarArchCard('tst520_noche_urb')">MODIS noche (r = +0,472)</button>
           </div>
 
           <details class="tech-note" style="margin:0.85rem 0 0 0;">
@@ -306,18 +322,15 @@
       <div class="obs-band-inner">
         <div class="obs-band-head">
           <div>
-            <span class="obs-band-kicker">Pregunta 4 · Población expuesta (Censo 2024) y monitoreo operativo a 5 días</span>
-            <h2>¿Qué comunas enfrentan riesgo compuesto y qué indica la ventana sinóptica actual?</h2>
-            <p class="obs-band-lead">Al cruzar los 13.227 hexágonos H3 R8 (~64 ha) con el Censo 2024 comparando tres cortes recientes de alta carga de olas (2017, 2022 y 2026) frente a tres cortes basales (1994, 2002 y 2011), las macroceldas con islas críticas HH saltan +3,23 °C frente a +2,60 °C en los oasis fríos LL (un contraste acumulado que integra urbanización, megasequía y olas, complementario a la señal anual sin tendencia del Bloque 3.1). Abajo se distingue el riesgo diurno del riesgo triple que suma retención nocturna, seguido del pulso operativo de los próximos cinco días.</p>
+            <h2>4. ¿Qué comunas concentran riesgo compuesto y qué muestra la semana vigente?</h2>
+            <p class="obs-band-lead">Cruce de 13.227 hexágonos H3 R8 con el Censo 2024 (210.634 residentes en riesgo compuesto y 70.213 en riesgo triple con MODIS noche ≥ +2,0 °C) y monitoreo diagnóstico de cinco días.</p>
           </div>
         </div>
 
         <article class="olas-feature-card is-crimson">
           <div class="olas-card-top">
             <div class="olas-card-title-wrap">
-              <span class="olas-card-step">Bloque 4.1 · Exposición demográfica por comuna (Censo 2024)</span>
-              <h3>Población en riesgo compuesto y riesgo triple en las 52 comunas de la RMS</h3>
-              <p class="olas-card-sub">210.634 personas (39.115 niños de 0–5 años y adultos mayores de 60+) viven en riesgo compuesto; 70.213 enfrentan además sobrecarga nocturna MODIS ≥ +2,0 °C.</p>
+              <h3>Población en riesgo compuesto y riesgo triple por comuna (Censo 2024)</h3>
             </div>
           </div>
 
@@ -378,16 +391,14 @@
         <article class="olas-feature-card is-amber">
           <div class="olas-card-top">
             <div class="olas-card-title-wrap">
-              <span class="olas-card-step">Bloque 4.2 · Corte sinóptico diagnóstico fechado (5 días)</span>
-              <h3>Ventana sinóptica diagnóstica frente a umbrales P90 DMC</h3>
-              <p class="olas-card-sub">Fotografía archivada de 20 estaciones de la cuenca (Open-Meteo + Red EMA DMC) en esta edición estática; no opera como alerta horaria en tiempo real.</p>
+              <h3>Ventana sinóptica diagnóstica de 5 días frente a umbrales P90 DMC</h3>
+              <p class="olas-card-sub">Registro fechado de 20 estaciones (Open-Meteo + Red EMA DMC); actualizado mediante el orquestador local.</p>
             </div>
             <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-              <a href="visor.html?var=suhi_irr" class="btn btn-sm btn-navy">Explorar barrios en Visor H3 →</a>
-              <a href="monografia.html?cap=sec7#sec8MapPronAnchor" class="btn btn-sm">Ver mapa sinóptico 5d (Cap. 7) →</a>
+              <a href="visor.html?var=suhi_irr" class="btn btn-sm btn-navy">Ver en Visor H3 →</a>
+              <a href="monografia.html?cap=sec7#sec8MapPronAnchor" class="btn btn-sm">Mapa sinóptico (Cap. 7) →</a>
             </div>
           </div>
-          <p class="olas-col-glossary" style="margin-bottom:0.85rem;font-size:0.83rem;color:var(--cit-body);"><strong>Cómo leer este corte diagnóstico:</strong> cada tarjeta resume la ventana fechada de cinco días capturada al compilar esta edición del observatorio (actualizable periódicamente desde el orquestador local). Separar las <em>estaciones en ola diurna</em> (≥ 3 tardes sobre P90) de las <em>estaciones en racha nocturna</em> (≥ 3 madrugadas sobre P90) permite identificar episodios donde el calor persiste durante la noche aunque las tardes no batan récords, ilustrando el régimen nocturno documentado en la Pregunta 2.</p>
           <div id="olasSinopticaStrip" class="home-kpi-strip" style="margin-bottom:0;"></div>
           <div id="olasSinopticaDetalle" class="olas-sinop-detail" aria-live="polite"></div>
         </article>
@@ -405,9 +416,10 @@
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="assets/cit_ui_kit.js?v=6af54a580d"></script>
-  <script src="assets/observatorio_data.js?v=0a176846e4"></script>
+  <script src="assets/observatorio_data.js?v=c55beffe7b"></script>
   <script src="assets/observatorio_olas_data.js?v=f0f7430f19"></script>
   <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
-  <script src="assets/olas_app.js?v=a4f77e6199"></script>
+  <script src="assets/esquemas_hero.js?v=79de8d4db3"></script>
+  <script src="assets/olas_app.js?v=850abca6f7"></script>
 </body>
 </html>

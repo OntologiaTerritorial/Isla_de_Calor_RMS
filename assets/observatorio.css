@@ -3100,18 +3100,18 @@ table tbody tr:hover { background: #e6eff7; }
 .vp-btn {
   font-family: var(--cit-font-sans);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--cit-secondary);
-  background: var(--cit-surface-alt);
-  border: 1px solid var(--cit-border-strong);
-  border-radius: 999px;
-  padding: 0.2rem 0.58rem;
+  background: transparent;
+  border: 1px solid var(--cit-border);
+  border-radius: 6px;
+  padding: 0.18rem 0.54rem;
   cursor: pointer;
   transition: background var(--cit-ease), color var(--cit-ease), border-color var(--cit-ease);
 }
-.vp-btn:hover { background: var(--cit-navy-tint); border-color: var(--cit-navy); color: var(--cit-navy); }
-.vp-btn.is-active { background: var(--term-crimson); border-color: var(--term-crimson); color: #ffffff; }
-.vp-btn.vp-night { margin-left: auto; border-color: #93c5fd; color: var(--cit-navy); background: #eff6ff; }
+.vp-btn:hover { background: var(--cit-surface-tint); border-color: var(--cit-navy); color: var(--cit-navy); }
+.vp-btn.is-active { background: var(--cit-navy); border-color: var(--cit-navy); color: #ffffff; }
+.vp-btn.vp-night { margin-left: auto; border-color: var(--cit-border-strong); color: var(--cit-navy); background: var(--cit-surface-alt); font-weight: 600; }
 .vp-btn.vp-night.is-active { background: var(--cit-abyss); border-color: var(--cit-abyss); color: #fde68a; }
 
 @media (max-width: 1100px) {
@@ -3129,4 +3129,98 @@ table tbody tr:hover { background: #e6eff7; }
   .tour-stage { padding: 0.92rem; }
   .home-comuna-select { min-width: 0; width: 100%; }
   .vp-btn.vp-night { margin-left: 0; }
+}
+
+/* Encabezado sobrio con esquema interactivo simple (Olas de calor y Visor H3) */
+.home-hero.home-hero-compact {
+  min-height: 0;
+  padding: 1.55rem 1.5rem;
+}
+.hero-mini-stage {
+  background: rgba(8, 16, 28, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: var(--cit-radius);
+  padding: 0.85rem 0.95rem 0.8rem 0.95rem;
+  backdrop-filter: blur(8px);
+}
+.hero-mini-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+.hero-mini-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.58rem;
+}
+.hero-mini-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--term-gold-light);
+}
+
+/* Subnavegación editorial sobria (sin tarjetas ni píldoras recargadas) */
+.obs-subnav-bar {
+  background: var(--cit-surface);
+  border-bottom: 1px solid var(--cit-border);
+  padding: 0 1.5rem;
+}
+.obs-subnav-inner {
+  max-width: var(--obs-max-w);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.6rem;
+  align-items: center;
+}
+.obs-subnav-link {
+  display: inline-block;
+  padding: 0.72rem 0;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--cit-secondary);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--cit-ease), border-color var(--cit-ease);
+}
+.obs-subnav-link:hover {
+  color: var(--cit-navy);
+  border-bottom-color: var(--term-crimson);
+}
+
+/* Selector limpio en línea para variables de archipiélagos (reemplaza tarjetas pesadas) */
+.olas-mini-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cit-border);
+}
+.olas-mini-tab {
+  font-family: var(--cit-font-sans);
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--cit-secondary);
+  background: var(--cit-surface-alt);
+  border: 1px solid var(--cit-border);
+  border-radius: 6px;
+  padding: 0.34rem 0.72rem;
+  cursor: pointer;
+  transition: background var(--cit-ease), color var(--cit-ease), border-color var(--cit-ease);
+}
+.olas-mini-tab:hover { border-color: var(--cit-navy); color: var(--cit-navy); }
+.olas-mini-tab.is-active { background: var(--cit-navy); border-color: var(--cit-navy); color: #ffffff; }
+
+@media (max-width: 768px) {
+  .home-hero.home-hero-compact { padding: 1.1rem 0.9rem; }
+  .obs-subnav-bar { padding: 0 0.9rem; }
+  .obs-subnav-inner { gap: 0.1rem 1rem; }
+  .obs-subnav-link { padding: 0.52rem 0; font-size: 0.78rem; }
 }

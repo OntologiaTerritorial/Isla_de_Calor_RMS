@@ -341,7 +341,7 @@
     const interpEl = document.getElementById('olasArchInterp');
     if (interpEl) interpEl.innerHTML = `<span class="olas-dyn-kicker">${m.kicker}</span><p>${m.interp}</p>`;
 
-    document.querySelectorAll('.olas-mini-card').forEach(btn => {
+    document.querySelectorAll('.olas-mini-card, .olas-mini-tab').forEach(btn => {
       btn.classList.toggle('is-active', btn.dataset.archKey === mk);
     });
   };
