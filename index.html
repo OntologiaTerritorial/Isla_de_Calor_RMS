@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=8fab957aac" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=c7e97a3afd" />
 </head>
 <body>
   <a href="#main-inicio" class="skip-link">Ir al contenido principal</a>
@@ -49,9 +49,9 @@
             Integra <strong>meteorología DMC (77 años)</strong>, imágenes a <strong>30 m en <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer" style="color:var(--term-amber-light);text-decoration:underline;text-underline-offset:2px;">Data Cube Chile</a></strong>, <strong>MODIS día–noche</strong>, oscilaciones <strong>NOAA</strong> y el <strong>Censo 2024</strong> sobre <strong>13.227 hexágonos <a href="https://h3geo.org/" target="_blank" rel="noopener noreferrer" style="color:var(--term-amber-light);text-decoration:underline;text-underline-offset:2px;">H3</a></strong>. A partir de una tesis de pregrado (2013), amplía ese enfoque con métodos espacio-temporales compuestos para estudiar fenómenos urbanos en Santiago y en futuras ciudades.
           </p>
           <div class="home-cta-row no-print">
-            <a href="visor.html" class="home-cta-primary">Explorar visor H3 →</a>
-            <a href="olas.html" class="home-cta-secondary">Olas de calor DMC</a>
-            <a href="monografia.html" class="home-cta-secondary">Leer monografía (9 cap.)</a>
+            <a href="#tu-comuna" class="home-cta-primary">Tu comuna en 60 s ↓</a>
+            <a href="#recorrido-guiado" class="home-cta-secondary">Recorrido (5 hallazgos) ↓</a>
+            <a href="visor.html" class="home-cta-secondary">Visor H3 →</a>
           </div>
           <div class="author-line" style="margin-top:1.05rem;"><strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID 0009-0000-5982-8863</a> · <a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.25769693</a> · <a href="https://github.com/OntologiaTerritorial/Isla_de_Calor_RMS" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a></div>
         </div>
@@ -209,6 +209,99 @@
       </div>
     </section>
 
+    <section class="home-pulse-band" aria-label="Pulso térmico de esta semana en la cuenca de Santiago">
+      <div class="home-pulse-shell is-alert">
+        <div class="home-pulse-head">
+          <div class="home-pulse-title-wrap">
+            <div class="home-pulse-title-row">
+              <span class="home-pulse-badge is-alert">Olas activas en cuenca</span>
+              <h2>Pulso térmico de esta semana · 30 dic. 2026 – 3 ene. 2027</h2>
+            </div>
+            <span class="home-pulse-src">Aire a 2 m (red DMC 18/20 EMA + Open-Meteo) · Actualizado 30 dic. 2026 · 19:56 h</span>
+          </div>
+          <a href="olas.html#bloque-riesgo" class="btn btn-sm btn-navy no-print" style="flex-shrink:0;">Ver detalle por estación y madrugada →</a>
+        </div>
+        <div class="home-pulse-grid">
+          <div class="home-pulse-item is-day">
+            <span class="hp-k">Olas diurnas (≥ 3 d ≥ P90)</span>
+            <strong class="hp-v">6/20 estaciones</strong>
+            <span class="hp-s">Pico regional: 38,6 °C en Polpaico (31 dic.)</span>
+          </div>
+          <div class="home-pulse-item is-night">
+            <span class="hp-k">Rachas nocturnas (≥ 3 n ≥ P90)</span>
+            <strong class="hp-v">18/20 estaciones</strong>
+            <span class="hp-s">Mínima más alta: 21,8 °C en Colina</span>
+          </div>
+          <div class="home-pulse-item">
+            <span class="hp-k">Quinta Normal (referencia centro)</span>
+            <strong class="hp-v">Máx. 37,6 °C · Mín. 20,2 °C</strong>
+            <span class="hp-s">+6,0 °C día / +4,8 °C noche sobre P90 · HR mín. 10 % · rocío 00–05 h 11,8 °C</span>
+          </div>
+          <div class="home-pulse-item is-ocean">
+            <span class="hp-k">Pacífico tropical (NOAA CPC)</span>
+            <strong class="hp-v">El Niño +2,73 °C</strong>
+            <span class="hp-s">Boletín SON 2026 · El Niño Advisory · <a href="monografia.html?cap=sec4">Ver acople ENOS</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tu-comuna" class="home-comuna-band" aria-label="Consulta rápida por comuna de la Región Metropolitana">
+      <div class="home-band-inner-wide">
+        <div class="home-sec-head">
+          <div>
+            <span class="obs-band-kicker">Entrada directa por territorio · 52 comunas de la RMS</span>
+            <h2>Tu comuna en 60 segundos: calor de día, calor de noche y pronóstico vigente</h2>
+            <p class="home-sec-lead">Elija cualquier comuna para contrastar su piel superficial diurna (Landsat 30 m), su calor nocturno (MODIS 1 km), su evolución 1994–2026, las personas expuestas (Censo 2024 × olas DMC) y el aire pronosticado para esta semana.</p>
+          </div>
+          <div class="home-comuna-picker no-print">
+            <label for="selHomeComuna" class="sr-only">Elegir comuna de la Región Metropolitana</label>
+            <select id="selHomeComuna" class="cit-select home-comuna-select"></select>
+            <div class="home-comuna-quick" role="group" aria-label="Comunas de contraste rápido">
+              <button type="button" class="hc-chip" data-cod="13125">Quilicura</button>
+              <button type="button" class="hc-chip" data-cod="13123">Providencia</button>
+              <button type="button" class="hc-chip" data-cod="13101">Santiago</button>
+              <button type="button" class="hc-chip" data-cod="13119">Maipú</button>
+              <button type="button" class="hc-chip" data-cod="13201">Puente Alto</button>
+              <button type="button" class="hc-chip" data-cod="13302">Lampa</button>
+            </div>
+          </div>
+        </div>
+        <div id="homeComunaCard" class="home-comuna-card" aria-live="polite">
+          <p style="margin:0;color:var(--cit-muted);font-size:0.86rem;">Cargando ficha rápida de las 52 comunas…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="recorrido-guiado" class="home-tour-band" aria-label="Recorrido guiado en cinco hallazgos verificados">
+      <div class="home-band-inner-wide">
+        <div class="home-sec-head">
+          <div>
+            <span class="obs-band-kicker">Recorrido guiado · 5 hallazgos en 3 minutos</span>
+            <h2>La historia científica de Santiago antes de abrir las 25 variables del visor</h2>
+            <p class="home-sec-lead">Cinco paradas secuenciales con gráficos interactivos alimentados desde los mismos archivos del observatorio. Cada parada enlaza directo a su capítulo, al mapa y a las tablas descargables.</p>
+          </div>
+          <div class="tour-step-counter no-print" id="tourCounter">Parada 1 de 5</div>
+        </div>
+
+        <nav class="tour-stepper no-print" role="tablist" aria-label="Paradas del recorrido guiado">
+          <button type="button" role="tab" class="tour-step-btn active" data-step="0" aria-selected="true"><span class="ts-n">1</span><span class="ts-t">Día vs. noche</span></button>
+          <button type="button" role="tab" class="tour-step-btn" data-step="1" aria-selected="false"><span class="ts-n">2</span><span class="ts-t">65 años y línea base</span></button>
+          <button type="button" role="tab" class="tour-step-btn" data-step="2" aria-selected="false"><span class="ts-n">3</span><span class="ts-t">Olas de madrugada</span></button>
+          <button type="button" role="tab" class="tour-step-btn" data-step="3" aria-selected="false"><span class="ts-n">4</span><span class="ts-t">Archipiélagos y oasis</span></button>
+          <button type="button" role="tab" class="tour-step-btn" data-step="4" aria-selected="false"><span class="ts-n">5</span><span class="ts-t">Mitigación y apertura</span></button>
+        </nav>
+
+        <div id="tourStage" class="tour-stage" aria-live="polite"></div>
+
+        <div class="tour-footer-nav no-print">
+          <button type="button" id="btnTourPrev" class="btn btn-sm">← Parada anterior</button>
+          <div id="tourTraceBar" class="tour-trace-bar"></div>
+          <button type="button" id="btnTourNext" class="btn btn-sm btn-navy">Siguiente parada →</button>
+        </div>
+      </div>
+    </section>
+
     <section class="home-band-kpis" aria-label="Indicadores clave del observatorio">
       <div class="home-band-label">Alcance empírico del observatorio</div>
       <div class="home-kpi-strip">
@@ -276,6 +369,14 @@
       <div>Fuentes: DMC · <a href="https://datacubechile.cl/" target="_blank" rel="noopener noreferrer">Data Cube Chile</a> · USGS Landsat · NASA MODIS · NOAA CPC/NCEI · INE Censo 2024 · <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a> · <a href="datos.html">Datos abiertos y nota ética</a></div>
     </div>
   </footer>
+  <div id="toastMsg" class="toast" aria-live="polite"></div>
+  <script>window.CIT_INICIO_LIVE = {"ventana":"30 dic. 2026 – 3 ene. 2027","actualizado":"30 dic. 2026 · 19:56 h","dia_pico":"31 dic. 2026","noaa_fase":"El Niño","noaa_oni":2.73,"noaa_temp":"SON 2026","comunas":{"13101":{"tx5":37.5,"tn5":20.1,"t05":20.5,"dtx":5.95,"dtn":4.77,"ha_frente":191.3,"rc":0,"rc_v":0,"rt":0,"dt_olas":-0.94},"13102":{"tx5":37.3,"tn5":19.2,"t05":20.2,"dtx":5.16,"dtn":3.72,"ha_frente":191.3,"rc":10126,"rc_v":1914,"rt":10126,"dt_olas":1.42},"13103":{"tx5":37.2,"tn5":19.1,"t05":19.7,"dtx":4.73,"dtn":3.65,"ha_frente":383.3,"rc":713,"rc_v":157,"rt":0,"dt_olas":0.08},"13104":{"tx5":37.3,"tn5":19.8,"t05":20.0,"dtx":5.08,"dtn":4.23,"ha_frente":127.8,"rc":0,"rc_v":0,"rt":0,"dt_olas":0.24},"13105":{"tx5":36.9,"tn5":19.9,"t05":19.8,"dtx":4.76,"dtn":4.4,"ha_frente":127.3,"rc":8960,"rc_v":1796,"rt":0,"dt_olas":0.93},"13106":{"tx5":37.4,"tn5":19.9,"t05":20.3,"dtx":5.82,"dtn":4.52,"ha_frente":255.1,"rc":0,"rc_v":0,"rt":0,"dt_olas":0.52},"13107":{"tx5":37.2,"tn5":19.9,"t05":19.7,"dtx":4.91,"dtn":4.03,"ha_frente":383.3,"rc":2429,"rc_v":559,"rt":2429,"dt_olas":3.63},"13108":{"tx5":37.4,"tn5":20.0,"t05":20.5,"dtx":5.54,"dtn":4.51,"ha_frente":255.4,"rc":0,"rc_v":0,"rt":0,"dt_olas":-0.08},"13109":{"tx5":37.0,"tn5":20.0,"t05":20.1,"dtx":4.95,"dtn":4.29,"ha_frente":63.7,"rc":0,"rc_v":0,"rt":0,"dt_olas":1.15},"13110":{"tx5":37.0,"tn5":20.5,"t05":19.8,"dtx":4.89,"dtn":4.59,"ha_frente":63.6,"rc":4120,"rc_v":846,"rt":0,"dt_olas":3.0},"13111":{"tx5":37.0,"tn5":20.9,"t05":20.7,"dtx":5.0,"dtn":5.13,"ha_frente":190.9,"rc":0,"rc_v":0,"rt":0,"dt_olas":0.7},"13112":{"tx5":36.7,"tn5":20.7,"t05":20.2,"dtx":4.71,"dtn":5.18,"ha_frente":254.3,"rc":1475,"rc_v":314,"rt":0,"dt_olas":2.62},"13113":{"tx5":36.8,"tn5":20.6,"t05":20.2,"dtx":5.17,"dtn":3.65,"ha_frente":0.0,"rc":0,"rc_v":0,"rt":0,"dt_olas":3.14},"13114":{"tx5":36.6,"tn5":20.1,"t05":19.7,"dtx":5.0,"dtn":3.86,"ha_frente":0.0,"rc":616,"rc_v":146,"rt":616,"dt_olas":2.66},"13115":{"tx5":34.9,"tn5":19.9,"t05":19.1,"dtx":4.24,"dtn":3.99,"ha_frente":0.0,"rc":0,"rc_v":0,"rt":0,"dt_olas":2.9},"13116":{"tx5":37.1,"tn5":19.3,"t05":20.1,"dtx":4.95,"dtn":3.79,"ha_frente":254.8,"rc":0,"rc_v":0,"rt":0,"dt_olas":-0.06},"13117":{"tx5":37.3,"tn5":19.3,"t05":19.9,"dtx":5.21,"dtn":3.73,"ha_frente":382.9,"rc":0,"rc_v":0,"rt":0,"dt_olas":-0.35},"13118":{"tx5":37.2,"tn5":21.1,"t05":20.9,"dtx":5.15,"dtn":4.93,"ha_frente":127.4,"rc":0,"rc_v":0,"rt":0,"dt_olas":1.78},"13119":{"tx5":37.3,"tn5":19.2,"t05":19.3,"dtx":4.77,"dtn":3.75,"ha_frente":3188.4,"rc":8352,"rc_v":1750,"rt":0,"dt_olas":3.24},"13120":{"tx5":37.2,"tn5":21.0,"t05":20.7,"dtx":5.25,"dtn":4.64,"ha_frente":63.7,"rc":0,"rc_v":0,"rt":0,"dt_olas":1.85},"13121":{"tx5":37.3,"tn5":19.8,"t05":20.3,"dtx":5.33,"dtn":4.17,"ha_frente":318.7,"rc":0,"rc_v":0,"rt":0,"dt_olas":-0.1},"13122":{"tx5":37.0,"tn5":20.6,"t05":19.8,"dtx":4.98,"dtn":4.44,"ha_frente":0.0,"rc":0,"rc_v":0,"rt":0,"dt_olas":3.07},"13123":{"tx5":37.0,"tn5":20.3,"t05":20.3,"dtx":5.33,"dtn":4.14,"ha_frente":0.0,"rc":0,"rc_v":0,"rt":0,"dt_olas":2.73},"13124":{"tx5":37.2,"tn5":19.1,"t05":18.7,"dtx":4.75,"dtn":3.92,"ha_frente":702.6,"rc":2276,"rc_v":440,"rt":0,"dt_olas":2.79},"13125":{"tx5":37.0,"tn5":19.2,"t05":19.3,"dtx":4.74,"dtn":3.95,"ha_frente":127.9,"rc":57042,"rc_v":9987,"rt":57042,"dt_olas":3.43},"13126":{"tx5":37.5,"tn5":20.1,"t05":20.3,"dtx":5.79,"dtn":4.66,"ha_frente":957.7,"rc":0,"rc_v":0,"rt":0,"dt_olas":0.12},"13127":{"tx5":37.4,"tn5":20.1,"t05":20.3,"dtx":5.48,"dtn":4.45,"ha_frente":127.7,"rc":0,"rc_v":0,"rt":0,"dt_olas":0.82},"13128":{"tx5":37.3,"tn5":19.8,"t05":19.8,"dtx":5.4,"dtn":4.3,"ha_frente":447.2,"rc":5373,"rc_v":702,"rt":0,"dt_olas":1.39},"13129":{"tx5":37.3,"tn5":21.2,"t05":20.8,"dtx":5.26,"dtn":5.34,"ha_frente":382.2,"rc":0,"rc_v":0,"rt":0,"dt_olas":0.67},"13130":{"tx5":37.4,"tn5":20.2,"t05":20.5,"dtx":5.39,"dtn":4.49,"ha_frente":127.4,"rc":0,"rc_v":0,"rt":0,"dt_olas":0.42},"13131":{"tx5":37.1,"tn5":21.0,"t05":20.7,"dtx":5.09,"dtn":5.27,"ha_frente":0.0,"rc":0,"rc_v":0,"rt":0,"dt_olas":0.63},"13132":{"tx5":36.4,"tn5":20.8,"t05":20.1,"dtx":4.83,"dtn":4.78,"ha_frente":0.0,"rc":0,"rc_v":0,"rt":0,"dt_olas":2.54},"13201":{"tx5":36.4,"tn5":20.2,"t05":19.8,"dtx":4.41,"dtn":4.62,"ha_frente":190.6,"rc":11828,"rc_v":2493,"rt":0,"dt_olas":3.19},"13202":{"tx5":36.0,"tn5":19.8,"t05":18.9,"dtx":3.85,"dtn":4.68,"ha_frente":0.0,"rc":639,"rc_v":158,"rt":0,"dt_olas":3.9},"13203":{"tx5":35.0,"tn5":19.6,"t05":18.5,"dtx":3.9,"dtn":5.36,"ha_frente":0.0,"rc":0,"rc_v":0,"rt":0,"dt_olas":3.45},"13301":{"tx5":37.5,"tn5":21.8,"t05":19.6,"dtx":4.37,"dtn":5.08,"ha_frente":128.1,"rc":26672,"rc_v":5020,"rt":0,"dt_olas":3.65},"13302":{"tx5":37.4,"tn5":20.3,"t05":19.5,"dtx":4.53,"dtn":4.89,"ha_frente":64.0,"rc":42584,"rc_v":7059,"rt":0,"dt_olas":3.66},"13303":{"tx5":38.6,"tn5":20.9,"t05":19.8,"dtx":5.44,"dtn":4.99,"ha_frente":0.0,"rc":7436,"rc_v":1997,"rt":0,"dt_olas":3.79},"13401":{"tx5":37.0,"tn5":19.7,"t05":18.7,"dtx":4.76,"dtn":4.45,"ha_frente":1335.6,"rc":16246,"rc_v":2953,"rt":0,"dt_olas":3.32},"13402":{"tx5":37.6,"tn5":19.2,"t05":18.1,"dtx":4.98,"dtn":4.68,"ha_frente":0.0,"rc":1841,"rc_v":330,"rt":0,"dt_olas":3.28},"13403":{"tx5":36.7,"tn5":18.6,"t05":17.8,"dtx":4.38,"dtn":3.58,"ha_frente":191.1,"rc":0,"rc_v":0,"rt":0,"dt_olas":3.02},"13404":{"tx5":38.6,"tn5":19.6,"t05":18.7,"dtx":5.7,"dtn":5.54,"ha_frente":0.0,"rc":220,"rc_v":64,"rt":0,"dt_olas":3.28},"13501":{"tx5":37.8,"tn5":19.1,"t05":18.4,"dtx":5.3,"dtn":4.48,"ha_frente":0.0,"rc":135,"rc_v":38,"rt":0,"dt_olas":2.6},"13502":{"tx5":37.7,"tn5":22.1,"t05":19.6,"dtx":4.18,"dtn":7.36,"ha_frente":0.0,"rc":4,"rc_v":3,"rt":0,"dt_olas":2.49},"13503":{"tx5":37.8,"tn5":20.0,"t05":18.7,"dtx":4.27,"dtn":4.43,"ha_frente":0.0,"rc":524,"rc_v":150,"rt":0,"dt_olas":3.31},"13504":{"tx5":37.7,"tn5":18.9,"t05":18.7,"dtx":5.3,"dtn":4.35,"ha_frente":0.0,"rc":74,"rc_v":21,"rt":0,"dt_olas":2.76},"13505":{"tx5":38.1,"tn5":18.9,"t05":18.2,"dtx":3.76,"dtn":4.15,"ha_frente":0.0,"rc":33,"rc_v":9,"rt":0,"dt_olas":1.75},"13601":{"tx5":37.4,"tn5":18.1,"t05":17.8,"dtx":5.57,"dtn":3.87,"ha_frente":0.0,"rc":40,"rc_v":8,"rt":0,"dt_olas":3.14},"13602":{"tx5":37.1,"tn5":18.0,"t05":18.1,"dtx":5.44,"dtn":3.48,"ha_frente":0.0,"rc":0,"rc_v":0,"rt":0,"dt_olas":3.14},"13603":{"tx5":37.7,"tn5":19.4,"t05":18.3,"dtx":5.73,"dtn":5.09,"ha_frente":0.0,"rc":129,"rc_v":33,"rt":0,"dt_olas":2.62},"13604":{"tx5":36.8,"tn5":18.9,"t05":18.8,"dtx":4.1,"dtn":3.62,"ha_frente":1274.4,"rc":540,"rc_v":112,"rt":0,"dt_olas":3.74},"13605":{"tx5":37.0,"tn5":18.4,"t05":18.2,"dtx":4.65,"dtn":3.61,"ha_frente":63.7,"rc":207,"rc_v":56,"rt":0,"dt_olas":3.28}}};</script>
   <script src="assets/inicio_esquema_vivo.js?v=51ef527e1d"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="data_visor/comunas_y_dicc_mini.js?v=c0668edcb5"></script>
+  <script defer src="assets/observatorio_olas_data.js?v=f0f7430f19"></script>
+  <script defer src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
+  <script defer src="assets/cit_ficha_comunal.js?v=1b649902d5"></script>
+  <script defer src="assets/inicio_recorrido_vivo.js?v=ec77dffceb"></script>
 </body>
 </html>

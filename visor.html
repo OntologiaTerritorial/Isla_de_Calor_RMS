@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=8fab957aac" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=c7e97a3afd" />
 </head>
 <body>
   <a href="#main-visor" class="skip-link">Ir al mapa y controles del visor</a>
@@ -64,7 +64,7 @@
     </div>
     <div class="card visor-toolbar-card">
       <div class="visor-filter-clean">
-        <label><span class="lbl-row">Indicador cartográfico <button type="button" class="cit-info-btn no-print" data-tip-title="Indicadores H3 (1985–2026)" data-tip="Incluye serie multifecha (1994–2026), cubo Data Cube Chile de 42 años (quiebres Pettitt, verano DJF e invierno JJA) y derivadas cinemáticas a 30 m (2014–2025)." aria-label="Ayuda sobre indicador cartográfico" aria-expanded="false">i</button><span id="visorSerieTag" class="visor-serie-badge" style="display:none;">Serie fija</span></span>
+        <label><span class="lbl-row"><span>Indicador cartográfico <button type="button" class="cit-info-btn no-print" data-tip-title="Indicadores H3 (1985–2026)" data-tip="Vista Principales muestra 5 variables directas; Todos despliega las 25 capas incluyendo el cubo Data Cube Chile de 42 años y las derivadas cinemáticas a 30 m." aria-label="Ayuda sobre indicador cartográfico" aria-expanded="false">i</button><span id="visorSerieTag" class="visor-serie-badge" style="display:none;">Serie fija</span></span><span class="visor-var-mode no-print" role="group" aria-label="Nivel de detalle de indicadores"><button type="button" id="btnVarPrincipales" class="vvm-btn active" aria-pressed="true" onclick="setVisorVarMode('principales')">Principales (5)</button><button type="button" id="btnVarTodos" class="vvm-btn" aria-pressed="false" onclick="setVisorVarMode('todos')">Todos (25)</button></span></span>
           <select id="selVarVisor" class="cit-select" onchange="actualizarEstilosVisor()"></select>
         </label>
 
@@ -152,6 +152,15 @@
           <button type="button" class="btn btn-sm" onclick="copiarEnlaceVisor()">Copiar enlace</button>
           <button type="button" class="btn-xls btn-sm" onclick="descargarConsultaExcel()">Excel (.xlsx)</button>
         </div>
+      </div>
+
+      <div class="visor-pairs-bar no-print" aria-label="Comparaciones guiadas entre dos barrios">
+        <span class="vp-lbl">Comparar en 1 clic (A vs. B):</span>
+        <button type="button" class="vp-btn" data-pair="qui-pro" onclick="compararParCanonico('88b2c55299fffff','88b2c556bbfffff','suhi_irr','Quilicura industrial vs. Providencia',this)">Quilicura vs. Providencia</button>
+        <button type="button" class="vp-btn" data-pair="par-cen" onclick="compararParCanonico('88b2c554e7fffff','88b2c554c5fffff','tst_520','Parque O'Higgins vs. Santiago Centro',this)">Parque O'Higgins vs. Centro</button>
+        <button type="button" class="vp-btn" data-pair="lam-pai" onclick="compararParCanonico('88b2c552c9fffff','88b2c56ad1fffff','suhi_irr','Borde Lampa vs. Valle Paine',this)">Borde Lampa vs. Valle Paine</button>
+        <button type="button" class="vp-btn" data-pair="pud-cen" onclick="compararParCanonico('88b2c550cdfffff','88b2c554c5fffff','tst_520','Pudahuel expansión vs. Centro',this)">Pudahuel vs. Centro</button>
+        <button type="button" id="btnQuickNocheVisor" class="vp-btn vp-night" aria-pressed="false" onclick="toggleQuickNocheVisor()">☾ Calor nocturno MODIS</button>
       </div>
     </div>
 
@@ -314,6 +323,6 @@
   <script defer src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
   <script defer src="assets/cit_ui_kit.js?v=6af54a580d"></script>
   <script defer src="assets/cit_ficha_comunal.js?v=1b649902d5"></script>
-  <script defer src="assets/visor_app.js?v=fb9c7b80fe"></script>
+  <script defer src="assets/visor_app.js?v=3c3cfc7139"></script>
 </body>
 </html>

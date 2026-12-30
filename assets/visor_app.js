@@ -64,6 +64,15 @@
     vel_42y_jja: 'Cubo DCC 42 años invierno JJA (1985–2026): tendencia decenal invernal frente al valle irrigado (sin inversión significativa de signo en SUHI relativa post-2010; p = 0,466).',
   };
   const N_VARS = 9;
+  const PRINCIPALES_VARS = [
+    ['tst_520', 'Temperatura superficial (520 m, °C)'],
+    ['suhi_irr', 'Calor urbano frente al valle agrícola (SUHI, °C)'],
+    ['ndvi', 'Vegetación y arbolado (NDVI)'],
+    ['imp_pct', 'Suelo sellado / impermeable (%)'],
+    ['pend_t_ndvi_01', 'Enfriamiento local por verdor (∂T/∂NDVI)'],
+  ];
+  const PRINCIPALES_SET = new Set(PRINCIPALES_VARS.map(x => x[0]));
+  let varMode = 'principales';
 
   let map, canvasRenderer, basemapGroup, h3LayerGroup, islasLayer, mrctLayer, estLayer, selHighlight, refAHighlight, nocheLayer, nocheLegend, nocheAnnot;
   let polyList = [];
@@ -99,6 +108,8 @@
       if (com && com !== 'ALL') u.searchParams.set('comuna', com);
       else u.searchParams.delete('comuna');
       if (c) u.searchParams.set('h3', c[0]);
+      if (refAIdx !== null && polyList[refAIdx]) u.searchParams.set('refA', polyList[refAIdx].cell[0]);
+      else u.searchParams.delete('refA');
       if (anio) u.searchParams.set('anio', anio);
       if (v) u.searchParams.set('var', v);
       window.history.replaceState(null, '', u.pathname + u.search);
@@ -182,7 +193,21 @@
       btn.textContent = activeCount > 0 ? `☷ Capas (${activeCount}) ▾` : '☷ Capas y fondo ▾';
       btn.classList.toggle('is-active', activeCount > 0);
     }
+    const qnBtn = document.getElementById('btnQuickNocheVisor');
+    if (qnBtn) {
+      const on = Boolean(lensState.noche);
+      qnBtn.classList.toggle('is-active', on);
+      qnBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      qnBtn.textContent = on ? '☾ Noche MODIS activa' : '☾ Calor nocturno MODIS';
+    }
   }
+
+  window.toggleQuickNocheVisor = function () {
+    window.setVisorLens('noche', !lensState.noche);
+    window.showToast(lensState.noche
+      ? 'Superficie nocturna MODIS (1 km, 2000–2026) activada. Los hexágonos siguen consultables.'
+      : 'Vista diurna hexagonal H3 restaurada.');
+  };
 
   window.setVisorLens = function (mode, val) {
     if (mode === 'clean') {
@@ -233,21 +258,45 @@
     if (bs) bs.setAttribute('aria-expanded', 'false');
   });
 
+  function poblarSelectorVariables(keepVal) {
+    const selV = document.getElementById('selVarVisor');
+    if (!selV) return;
+    const prev = keepVal || selV.value || 'tst_520';
+    const derivKeys = (B.vars_deriv || []).filter(v => VAR_META[v]);
+    if (varMode === 'principales') {
+      const avail = PRINCIPALES_VARS.filter(([k]) => B.vars.includes(k) || derivKeys.includes(k));
+      selV.innerHTML = `<optgroup label="Indicadores principales (5)">${avail.map(([k, lbl]) => `<option value="${k}">${lbl}</option>`).join('')}</optgroup>`;
+      selV.value = avail.some(([k]) => k === prev) ? prev : 'tst_520';
+    } else {
+      const optMulti = B.vars.map(v => `<option value="${v}">${(VAR_META[v] || { nom: v }).nom}</option>`).join('');
+      const keys42 = ['anio_pettitt_42y_djf', 'delta_pettitt_42y_djf', 'vel_intra_42y_djf', 'acel_42y_djf', 'suhi_42y_djf', 'suhi_42y_jja', 'vel_42y_jja']
+        .filter(k => derivKeys.includes(k));
+      const opt42 = keys42.map(v => `<option value="${v}">${VAR_META[v].nom}</option>`).join('');
+      const optDeriv = ['vel_intra_30m', 'acel_30m', 'jerk_30m', 'anio_quiebre_30m', 'pend_t_ndvi_01', 'contraste_300m_30m', 'dist_4d_30m', 'vel_suhi_30m', 'pct_frente_shock_30m']
+        .filter(k => derivKeys.includes(k))
+        .map(v => `<option value="${v}">${VAR_META[v].nom}</option>`).join('');
+      selV.innerHTML = `<optgroup label="Serie multifecha H3 (1994–2026)">${optMulti}</optgroup>` +
+        (opt42 ? `<optgroup label="Cubo Data Cube Chile 42 años (1985–2026, DJF/JJA)">${opt42}</optgroup>` : '') +
+        (optDeriv ? `<optgroup label="Derivadas y quiebres 30 m (2014–2025)">${optDeriv}</optgroup>` : '');
+      selV.value = (prev && VAR_META[prev]) ? prev : 'tst_520';
+    }
+    const bP = document.getElementById('btnVarPrincipales');
+    const bT = document.getElementById('btnVarTodos');
+    if (bP) { bP.classList.toggle('active', varMode === 'principales'); bP.setAttribute('aria-pressed', varMode === 'principales' ? 'true' : 'false'); }
+    if (bT) { bT.classList.toggle('active', varMode === 'todos'); bT.setAttribute('aria-pressed', varMode === 'todos' ? 'true' : 'false'); }
+  }
+
+  window.setVisorVarMode = function (mode) {
+    if (mode !== 'principales' && mode !== 'todos') return;
+    varMode = mode;
+    poblarSelectorVariables(document.getElementById('selVarVisor')?.value);
+    window.actualizarEstilosVisor();
+  };
+
   function poblarSelectores() {
     const selF = document.getElementById('selFechaVisor');
     selF.innerHTML = B.fechas.map((f, i) => `<option value="${f}"${i === B.fechas.length - 1 ? ' selected' : ''}>Verano ${f}</option>`).join('');
-    const selV = document.getElementById('selVarVisor');
-    const optMulti = B.vars.map((v, i) => `<option value="${v}"${i === 1 ? ' selected' : ''}>${(VAR_META[v] || { nom: v }).nom}</option>`).join('');
-    const derivKeys = (B.vars_deriv || []).filter(v => VAR_META[v]);
-    const keys42 = ['anio_pettitt_42y_djf', 'delta_pettitt_42y_djf', 'vel_intra_42y_djf', 'acel_42y_djf', 'suhi_42y_djf', 'suhi_42y_jja', 'vel_42y_jja']
-      .filter(k => derivKeys.includes(k));
-    const opt42 = keys42.map(v => `<option value="${v}">${VAR_META[v].nom}</option>`).join('');
-    const optDeriv = ['vel_intra_30m', 'acel_30m', 'jerk_30m', 'anio_quiebre_30m', 'pend_t_ndvi_01', 'contraste_300m_30m', 'dist_4d_30m', 'vel_suhi_30m', 'pct_frente_shock_30m']
-      .filter(k => derivKeys.includes(k))
-      .map(v => `<option value="${v}">${VAR_META[v].nom}</option>`).join('');
-    selV.innerHTML = `<optgroup label="Serie multifecha H3 (1994–2026)">${optMulti}</optgroup>` +
-      (opt42 ? `<optgroup label="Cubo Data Cube Chile 42 años (1985–2026, DJF/JJA)">${opt42}</optgroup>` : '') +
-      (optDeriv ? `<optgroup label="Derivadas y quiebres 30 m (2014–2025)">${optDeriv}</optgroup>` : '');
+    poblarSelectorVariables('tst_520');
 
     const bar = document.getElementById('presetsBar');
     if (bar && Array.isArray(B.presets) && B.presets.length) {
@@ -882,7 +931,32 @@
   window.limpiarReferenciaA = function () {
     refAIdx = null;
     if (refAHighlight && map) { map.removeLayer(refAHighlight); refAHighlight = null; }
+    document.querySelectorAll('.vp-btn[data-pair]').forEach(b => b.classList.remove('is-active'));
     actualizarFichaYGraficos(selectedIdx);
+    syncUrlState();
+  };
+
+  window.compararParCanonico = function (h3A, h3B, varOpc, titulo, btnEl) {
+    const idxA = cellIndexMap[h3A];
+    const idxB = cellIndexMap[h3B];
+    if (idxA === undefined || idxB === undefined || !map) return;
+    if (lensState.noche) window.setVisorLens('noche', false);
+    const selCom = document.getElementById('selComunaVisor');
+    if (selCom) selCom.value = 'ALL';
+    if (varOpc && VAR_META[varOpc]) {
+      if (varMode === 'principales' && !PRINCIPALES_SET.has(varOpc)) varMode = 'todos';
+      poblarSelectorVariables(varOpc);
+    }
+    refAIdx = idxA;
+    if (refAHighlight) map.removeLayer(refAHighlight);
+    refAHighlight = L.polygon(polyList[idxA].coords, {
+      color: P.cool, weight: 3, dashArray: '6 4', fillOpacity: 0.08, fillColor: P.cool, interactive: false,
+    }).addTo(map);
+    document.querySelectorAll('.vp-btn[data-pair]').forEach(b => b.classList.toggle('is-active', b === btnEl));
+    seleccionarCelda(idxB, false);
+    window.actualizarEstilosVisor();
+    map.fitBounds(L.latLngBounds([polyList[idxA].cent, polyList[idxB].cent]).pad(0.45), { maxZoom: 12 });
+    window.showToast(`Comparación A vs. B activa: ${titulo}`);
   };
 
   window.abrirFichaComunaActual = function () {
@@ -1135,11 +1209,12 @@
     });
     syncLensButtons();
 
-    let urlCom = null, urlH3 = null, urlAnio = null, urlVar = null, urlCap = null;
+    let urlCom = null, urlH3 = null, urlRefA = null, urlAnio = null, urlVar = null, urlCap = null;
     try {
       const sp = new URLSearchParams(window.location.search);
       urlCom = sp.get('comuna');
       urlH3 = sp.get('h3');
+      urlRefA = sp.get('refA');
       urlAnio = sp.get('anio');
       urlVar = sp.get('var');
       urlCap = sp.get('cap');
@@ -1151,7 +1226,20 @@
     }
 
     if (urlAnio && B.fechas.includes(urlAnio)) document.getElementById('selFechaVisor').value = urlAnio;
-    if (urlVar && VAR_META[urlVar]) document.getElementById('selVarVisor').value = urlVar;
+    if (urlVar && VAR_META[urlVar]) {
+      if (!PRINCIPALES_SET.has(urlVar)) {
+        varMode = 'todos';
+        poblarSelectorVariables(urlVar);
+      } else {
+        document.getElementById('selVarVisor').value = urlVar;
+      }
+    }
+    if (urlRefA && cellIndexMap[urlRefA] !== undefined) {
+      refAIdx = cellIndexMap[urlRefA];
+      refAHighlight = L.polygon(polyList[refAIdx].coords, {
+        color: P.cool, weight: 3, dashArray: '6 4', fillOpacity: 0.08, fillColor: P.cool, interactive: false,
+      }).addTo(map);
+    }
 
     let defIdx = (urlH3 && cellIndexMap[urlH3] !== undefined) ? cellIndexMap[urlH3] : undefined;
     if (urlCom && document.querySelector(`#selComunaVisor option[value="${urlCom}"]`)) {
