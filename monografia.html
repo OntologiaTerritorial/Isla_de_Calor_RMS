@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=05d814fdb0" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=cdad0bb9de" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Ir al contenido principal</a>
@@ -106,10 +106,6 @@
           <button type="button" class="mode-btn" data-mode="full" aria-pressed="false" onclick="setViewMode('full')">Todo el texto</button>
         </div>
         <strong>Cobertura empírica:</strong><br/>DMC 1949–2026 + pronóstico 5d · Cubo Data Cube Chile 30 m 1985–2026 (DJF/JJA · 13.227 H3) · MODIS 2000–2026 · NOAA ENOS/SAM/PDO (1950–2026) · Censo 2024 (70.096 mz)
-        <div class="toc-doi-strip"><strong>DOI oficial (Zenodo):</strong><br/><a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25769693</code></a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>
-      </div>
-            <div class="toc-meta" style="margin-top:0.7rem;">
-        <strong>Colaboración humano–IA:</strong> Autoría responsable en dirección científica y validación empírica; apoyo auxiliar de IA en programación y láminas. <a href="datos.html#etica" style="color:var(--cit-navy);font-weight:700;text-decoration:underline;">Nota ético-legal (Datos abiertos) →</a>
       </div>
     </aside>
     <main id="bookMain">
@@ -182,51 +178,15 @@
             <li><strong>5. Anticipación verificable y cierre del recorrido 2013–2026 (<a href="#sec7" onclick="irACapitulo('sec7');return false;">Caps. 7 y 8</a>):</strong> la susceptibilidad de coalescencia en el borde del Gran Santiago (<strong>13.259,6 ha</strong>; ROC-AUC = 0,950) se acopla a la <strong>ventana sinóptica vigente 30 dic. 2026 – 3 ene. 2027</strong> (6/20 olas diurnas y <strong>18/20 rachas nocturnas ≥ P90</strong>) y al boletín estacional NOAA. El Capítulo 8 sintetiza las decisiones por actor con confianza calibrada IPCC y cierra el balance desde la tesis de 2013.</li>
           </ul>
 
-          <div class="cite-doi-box" aria-label="Citación oficial y DOI persistente en Zenodo">
-            <div style="flex:1 1 420px;min-width:0;">
-              <strong style="font-size:0.78rem;color:var(--cit-navy);text-transform:uppercase;letter-spacing:0.04em;">Citación oficial y archivado persistente (Zenodo · Licencia CC BY 4.0)</strong>
-              <p>Treimun Ríos, J. (2026). <em>Observatorio de la isla de calor urbana en la Región Metropolitana de Santiago (1950–2026): análisis espectral, morfometría de archipiélagos, exposición y pronóstico espacial</em> [Software y conjunto de datos]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer"><strong>https://doi.org/10.5281/zenodo.25769693</strong></a></p>
-            </div>
-            <div class="no-print" style="display:flex;gap:0.4rem;flex-wrap:wrap;flex-shrink:0;">
-              <button type="button" class="btn btn-sm btn-navy" onclick="copiarApa()">Copiar cita APA 7</button>
-              <a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Ver en Zenodo ↗</a>
-            </div>
-          </div>
-
           <div class="flow-spine-box" aria-label="Hilo conductor principal del observatorio a través de sus escalas">
-            <div class="flow-spine-head">Hilo conductor del observatorio: cómo se encadenan las escalas espaciales y temporales</div>
-            <div class="flow-spine-grid">
-              <a href="#sec1" class="flow-spine-card" onclick="irACapitulo('sec1');return false;">
-                <span class="flow-spine-num">1 · Base metodológica</span>
-                <strong>Tesis 2013 → Red 520 m</strong>
-                <span class="flow-spine-scale">Caps. 1–2 · Cuenca y 20 est.</span>
-                <p>Corrige el relieve andino y separa valle irrigado frente a secano.</p>
-              </a>
-              <a href="#sec3" class="flow-spine-card" onclick="irACapitulo('sec3');return false;">
-                <span class="flow-spine-num">2 · Anatomía espacial</span>
-                <strong>Día, noche e islas de frío</strong>
-                <span class="flow-spine-scale">Cap. 3 · 30 m y 1 km · 42a</span>
-                <p>Muestra el giro diurno→nocturno y la escasez de oasis frescos.</p>
-              </a>
-              <a href="#sec4" class="flow-spine-card" onclick="irACapitulo('sec4');return false;">
-                <span class="flow-spine-num">3 · Reloj atmosférico</span>
-                <strong>24 h → Fourier → Pacífico</strong>
-                <span class="flow-spine-scale">Cap. 4 · 24 h a 77 años</span>
-                <p>Conecta la inversión andina y ENOS (ONI/RONI) con las noches cálidas.</p>
-              </a>
-              <a href="#sec5" class="flow-spine-card" onclick="irACapitulo('sec5');return false;">
-                <span class="flow-spine-num">4 · Impacto territorial</span>
-                <strong>Olas DMC, islas y Censo 2024</strong>
-                <span class="flow-spine-scale">Caps. 5–6 · 70.096 mz · E3</span>
-                <p>Mide amplificación en olas, salud día/noche y mitigación hídrica.</p>
-              </a>
-              <a href="#sec7" class="flow-spine-card" onclick="irACapitulo('sec7');return false;">
-                <span class="flow-spine-num">5 · Anticipación y cierre</span>
-                <strong>Pronóstico 5d y balance</strong>
-                <span class="flow-spine-scale">Caps. 7–8 · 5 d / 3–9 m</span>
-                <p>Separa alertas de 5 días del piso NOAA y cierra con decisiones IPCC.</p>
-              </a>
-            </div>
+            <div class="flow-spine-head">Hilo conductor del observatorio: cómo se encadenan las escalas</div>
+            <ol class="flow-spine-list">
+              <li><a href="#sec1" onclick="irACapitulo('sec1');return false;">Base metodológica (Caps. 1–2 · Cuenca y 20 est.):</a> retoma la tesis de 2013, ajusta el relieve andino a 520 m y separa valle irrigado frente a secano.</li>
+              <li><a href="#sec3" onclick="irACapitulo('sec3');return false;">Anatomía espacial (Cap. 3 · 30 m y 1 km · 42a):</a> contrasta el giro diurno→nocturno (Landsat vs. MODIS) y cuantifica la escasez de islas de frío.</li>
+              <li><a href="#sec4" onclick="irACapitulo('sec4');return false;">Reloj atmosférico (Cap. 4 · 24 h a 77 años):</a> enlaza la inversión andina y el análisis de Fourier con las fases del Pacífico (ONI/RONI, SAM y PDO).</li>
+              <li><a href="#sec5" onclick="irACapitulo('sec5');return false;">Impacto territorial (Caps. 5–6 · 70.096 mz · E3):</a> mide la amplificación nocturna bajo olas DMC, la salud día/noche y el margen de mitigación hídrica.</li>
+              <li><a href="#sec7" onclick="irACapitulo('sec7');return false;">Anticipación y cierre (Caps. 7–8 · 5 d / 3–9 m):</a> separa la vigilancia sinóptica a 5 días del contexto estacional NOAA y cierra con decisiones IPCC.</li>
+            </ol>
           </div>
           <div class="chap-footer no-print"><span></span><button type="button" class="btn btn-navy" onclick="irACapitulo('sec1')">Comenzar · Cap. 1: Fenómeno físico y tesis 2013 →</button></div>
         </div>
@@ -1882,10 +1842,10 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>window.CIT_OVERLAY_V = '20261226v24';</script>
-  <script src="assets/observatorio_data.js?v=7f2285a7fb"></script>
+  <script src="assets/observatorio_data.js?v=26eeb5b8f7"></script>
   <script src="assets/observatorio_enos_ipcc_data.js?v=a642b8d885"></script>
   <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
-  <script src="assets/cit_ui_kit.js?v=a1ff518713"></script>
+  <script src="assets/cit_ui_kit.js?v=80983970fd"></script>
   <script src="assets/cit_zoom_imagenes.js?v=53967eded0"></script>
   <script src="assets/cit_figuras_interactivas.js?v=84775a29b5"></script>
   <script src="assets/cit_ficha_comunal.js?v=1b649902d5"></script>

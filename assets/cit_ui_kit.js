@@ -197,11 +197,12 @@
   }
   function attachPlotToolbars() {
     document.querySelectorAll('.chart-card').forEach(card => {
+      if (card.closest('.visor-panel')) return;
       if (card.querySelector('.cit-chart-tools')) return;
       const plotEl = card.querySelector('.js-plotly-plot, [id^="chart"]');
       if (!plotEl) return;
       const h4 = card.querySelector('h4');
-      const title = (h4 ? h4.textContent : plotEl.id || 'Gráfico').trim();
+      const title = (card.dataset.chartTitle || (h4 ? h4.textContent : plotEl.id || 'Gráfico')).trim();
       const bar = document.createElement('div');
       bar.className = 'cit-chart-tools no-print';
       const bZoom = document.createElement('button');
@@ -440,8 +441,16 @@
       window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     });
     document.body.appendChild(btn);
-    const sync = () => btn.classList.toggle('is-visible', window.scrollY > 360);
+    const sync = () => {
+      btn.classList.toggle('is-visible', window.scrollY > 360);
+      const foot = document.querySelector('footer.ide-footer');
+      if (foot) {
+        const overlap = window.innerHeight - foot.getBoundingClientRect().top;
+        btn.style.bottom = overlap > 0 ? `${Math.round(overlap + 14)}px` : '';
+      }
+    };
     window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
     sync();
     attachPlotToolbars();
     setTimeout(attachPlotToolbars, 1200);

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=05d814fdb0" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=cdad0bb9de" />
 </head>
 <body>
   <a href="#main-visor" class="skip-link">Ir al mapa y controles del visor</a>
@@ -320,11 +320,14 @@
       <div id="tabHexHist" role="tabpanel" class="tab-panel active">
         <div class="table-export-bar no-print" style="margin-top:0;">
           <span id="lblTablaHexSel" class="table-export-meta">Trayectoria temporal completa del hexágono H3 seleccionado (1994–2026)</span>
-          <button type="button" class="btn-xls btn-sm" onclick="exportarTablaHexActual()">Excel (.xlsx)</button>
+          <div style="display:flex;gap:0.55rem;align-items:center;">
+            <a href="#tabDiccionarioVisor" onclick="activarTablaVisor('tabDiccionarioVisor');return false;" style="font-size:0.75rem;color:var(--cit-navy);font-weight:600;">Ver siglas en Diccionario →</a>
+            <button type="button" class="btn-xls btn-sm" onclick="exportarTablaHexActual()">Excel (.xlsx)</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table data-title="Visor_H3_Historial_Hexagono_1994_2026" data-label="Historial 1994–2026 del hexágono H3 seleccionado">
-            <thead><tr><th>Año</th><th>TST obs (°C)</th><th>TST* 520 m (°C)<button type="button" class="cit-info-btn" data-tip="Temperatura superficial ajustada a una cota común (520 m s. n. m.) para no confundir relieve cordillerano con calor urbano." aria-label="Ayuda TST*" aria-expanded="false">i</button></th><th>SUHI irrig. (°C)<button type="button" class="cit-info-btn" data-tip="Diferencia frente al valle agrícola regado (°C). Positivo = más cálido que cultivos irrigados." aria-label="Ayuda SUHI irrigado" aria-expanded="false">i</button></th><th>SUHI secano (°C)<button type="button" class="cit-info-btn" data-tip="Diferencia frente a cerros áridos sin riego (°C). En verano diurno suele ser negativo en zonas con árboles." aria-label="Ayuda SUHI secano" aria-expanded="false">i</button></th><th>NDVI<button type="button" class="cit-info-btn" data-tip="Índice de vigor vegetal (−1 a +1; mayor = más vegetación activa)." aria-label="Ayuda NDVI" aria-expanded="false">i</button></th><th>NDBI<button type="button" class="cit-info-btn" data-tip="Índice de área edificada y suelo mineral desnudo." aria-label="Ayuda NDBI" aria-expanded="false">i</button></th><th>MNDWI<button type="button" class="cit-info-btn" data-tip="Índice de agua y humedad superficial (más alto = más humedad)." aria-label="Ayuda MNDWI" aria-expanded="false">i</button></th><th>Albedo<button type="button" class="cit-info-btn" data-tip="Fracción de radiación solar reflejada (0 = absorbe todo; 1 = refleja todo)." aria-label="Ayuda Albedo" aria-expanded="false">i</button></th><th>Imp. (%)<button type="button" class="cit-info-btn" data-tip="Proxy espectral Landsat de superficie sellada relativa; sensible a humedad y cambio de sensor (no equivale a catastro predial)." aria-label="Ayuda Impermeable" aria-expanded="false">i</button></th></tr></thead>
+            <thead><tr><th>Año</th><th>TST obs (°C)</th><th>TST* 520 m (°C)</th><th>SUHI irrig. (°C)</th><th>SUHI secano (°C)</th><th>NDVI</th><th>NDBI</th><th>MNDWI</th><th>Albedo</th><th>Imp. (%)</th></tr></thead>
             <tbody id="tblHexHistBody"></tbody>
           </table>
         </div>
@@ -347,12 +350,13 @@
               <option value="poblacion">Orden: mayor población Censo 2024</option>
               <option value="ipmt">Orden: mayor prioridad IPMT</option>
             </select>
+            <a href="#tabDiccionarioVisor" onclick="activarTablaVisor('tabDiccionarioVisor');return false;" style="font-size:0.75rem;color:var(--cit-navy);font-weight:600;">Ver siglas →</a>
             <button type="button" class="btn-xls btn-sm" onclick="exportarHexFiltradosExcel()">Excel (.xlsx)</button>
           </div>
         </div>
         <div class="table-wrap">
           <table data-title="Visor_H3_Ranking_Hexagonos" data-label="Ranking histórico de hexágonos H3 (1985–2026)">
-            <thead><tr><th>ID H3<button type="button" class="cit-info-btn" data-tip="Identificador hexadecimal único de 64 bits del sistema espacial jerárquico H3 (Uber Engineering, h3geo.org) en resolución 8 (~64 ha y seis vecinos equidistantes)." aria-label="Ayuda ID H3" aria-expanded="false">i</button></th><th>Comuna</th><th>Cota (m)</th><th>Pob. 2024</th><th>TST* 1994 (°C)</th><th>TST* 2026 (°C)</th><th>ΔTST* 94→26 (°C)</th><th>SUHI 2026 (°C)</th><th>Quiebre 42a<button type="button" class="cit-info-btn" data-tip="Año mediano de salto brusco según la prueba de Pettitt (1985–2026); 'n.s.' = sin cambio significativo (p ≥ 0,05)." aria-label="Ayuda Quiebre 42a" aria-expanded="false">i</button></th><th>Salto Pettitt (°C)<button type="button" class="cit-info-btn" data-tip="Cambio térmico (°C) después frente a antes del año de quiebre detectado en 42 años." aria-label="Ayuda Salto Pettitt" aria-expanded="false">i</button></th><th>Vel. 42a (°C/déc)<button type="button" class="cit-info-btn" data-tip="Tendencia intraurbana de 42 años (°C/década) respecto de la mediana del Gran Santiago." aria-label="Ayuda Vel. 42a" aria-expanded="false">i</button></th><th>SUHI Inv. (°C)<button type="button" class="cit-info-btn" data-tip="Exceso superficial diurno promedio de invierno (JJA, 1985–2026) frente al valle regado." aria-label="Ayuda SUHI Inv." aria-expanded="false">i</button></th><th>IPMT<button type="button" class="cit-info-btn" data-tip="Índice de Prioridad de Mitigación Territorial (0–100): combina calor (40 %), exposición censal (35 %) y déficit biofísico (25 %)." aria-label="Ayuda IPMT" aria-expanded="false">i</button></th></tr></thead>
+            <thead><tr><th>ID H3</th><th>Comuna</th><th>Cota (m)</th><th>Pob. 2024</th><th>TST* 1994 (°C)</th><th>TST* 2026 (°C)</th><th>ΔTST* 94→26 (°C)</th><th>SUHI 2026 (°C)</th><th>Quiebre 42a</th><th>Salto Pettitt (°C)</th><th>Vel. 42a (°C/déc)</th><th>SUHI Inv. (°C)</th><th>IPMT</th></tr></thead>
             <tbody id="tblExploradorBody"></tbody>
           </table>
         </div>
@@ -360,12 +364,15 @@
 
       <div id="tabComunasHist" role="tabpanel" class="tab-panel">
         <div class="table-export-bar no-print" style="margin-top:0;">
-          <span class="table-export-meta">Evolución histórica comunal (medias H3 Res 8 · 1994–2026 · clic en una fila filtra la comuna en el mapa)</span>
-          <button type="button" class="btn-xls btn-sm" onclick="exportarComunasVisorExcel()">Excel (.xlsx)</button>
+          <span class="table-export-meta">Síntesis comunal 1994→2026 (10 indicadores en pantalla; Excel incluye las 7 fechas y derivadas completas · clic filtra el mapa)</span>
+          <div style="display:flex;gap:0.55rem;align-items:center;">
+            <a href="#tabDiccionarioVisor" onclick="activarTablaVisor('tabDiccionarioVisor');return false;" style="font-size:0.75rem;color:var(--cit-navy);font-weight:600;">Ver siglas en Diccionario →</a>
+            <button type="button" class="btn-xls btn-sm" onclick="exportarComunasVisorExcel()">Excel (.xlsx)</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table data-title="Visor_H3_Consolidado_Comunal" data-label="Consolidado histórico comunal H3 (1994–2026)">
-            <thead><tr><th>Comuna</th><th>N.º H3</th><th>Pob. 2024</th><th>TST* 1994 (°C)</th><th>TST* 2002 (°C)</th><th>TST* 2011 (°C)</th><th>TST* 2014 (°C)</th><th>TST* 2017 (°C)</th><th>TST* 2022 (°C)</th><th>TST* 2026 (°C)</th><th>Δ94→26 (°C)</th><th>SUHI 2026 (°C)</th><th>Vel. 30 m (°C/déc)</th><th>Acel. (°C/déc²)<button type="button" class="cit-info-btn" data-tip="Cambio de ritmo (°C/déc²): positivo = calentamiento se aceleró en 2020–2025 frente a 2014–2019." aria-label="Ayuda Aceleración" aria-expanded="false">i</button></th><th>∂T/∂NDVI (°C)<button type="button" class="cit-info-btn" data-tip="Enfriamiento local (°C) observado por cada +0,10 de verdor NDVI dentro del mismo vecindario H3 a 30 m." aria-label="Ayuda sensibilidad verde" aria-expanded="false">i</button></th><th>Imp. 2026 (%)</th><th>IPMT</th></tr></thead>
+            <thead><tr><th>Comuna</th><th>Pob. 2024</th><th>TST* 1994 (°C)</th><th>TST* 2026 (°C)</th><th>Δ94→26 (°C)</th><th>SUHI 2026 (°C)</th><th>Vel. 30 m (°C/déc)</th><th>∂T/∂NDVI (°C)</th><th>Imp. 2026 (%)</th><th>IPMT</th></tr></thead>
             <tbody id="tblComunasVisorBody"></tbody>
           </table>
         </div>
@@ -402,9 +409,9 @@
   <script defer src="data_visor/visor_h3_bundle.js?v=f0898d94c6"></script>
   <script defer src="data_visor/comunas_y_dicc_mini.js?v=c0668edcb5"></script>
   <script defer src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
-  <script defer src="assets/cit_ui_kit.js?v=a1ff518713"></script>
+  <script defer src="assets/cit_ui_kit.js?v=80983970fd"></script>
   <script defer src="assets/cit_ficha_comunal.js?v=1b649902d5"></script>
   <script defer src="assets/esquemas_hero.js?v=2ce9c71bcd"></script>
-  <script defer src="assets/visor_app.js?v=e1b33d3f74"></script>
+  <script defer src="assets/visor_app.js?v=d3146510d3"></script>
 </body>
 </html>

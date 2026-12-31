@@ -307,10 +307,13 @@
     },
   };
 
+  let curArchKey = 'oasis_area_ha';
+
   window.renderOlasArchipielagos = function (metricKey) {
     const s = O.serie_42a || [];
     if (!s.length || typeof Plotly === 'undefined') return;
-    const mk = metricKey || (document.getElementById('selOlasArchY') || {}).value || 'oasis_area_ha';
+    const mk = metricKey || curArchKey || 'oasis_area_ha';
+    curArchKey = mk;
     const m = ARCH_META[mk] || ARCH_META.oasis_area_ha;
     const sub = mk === 'tst520_noche_urb' ? s.filter(r => r[mk] != null) : s;
     const hoverFmt = mk === 'tst520_noche_urb' ? '%{y:.2f} °C' : '%{y:,.0f} ha';
@@ -347,8 +350,6 @@
   };
 
   window.seleccionarArchCard = function (metricKey) {
-    const sel = document.getElementById('selOlasArchY');
-    if (sel) sel.value = metricKey;
     window.renderOlasArchipielagos(metricKey);
   };
 
@@ -422,7 +423,7 @@
           <td class="num">${tripleHtml}</td>
         </tr>`;
       }).join('');
-      const metaEl = tb.closest('.olas-table-block')?.querySelector('.table-export-meta');
+      const metaEl = tb.closest('.olas-table-acc, .olas-table-block')?.querySelector('.table-export-meta');
       if (metaEl) {
         metaEl.textContent = `${rows.length} filas visibles · 8 columnas · descarga Excel con diccionario incluido`;
       }

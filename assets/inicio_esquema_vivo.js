@@ -532,17 +532,18 @@
     mountCarouselControls();
     applySlide(SLIDES[0].mode, SLIDES[0].node, !reduceMotion);
 
-    // Actualizar chip NOAA desde data_visor/live_noaa.json (si está disponible)
+    // Actualizar lectura NOAA desde data_visor/live_noaa.json (si está disponible)
     if (typeof fetch === 'function' && window.location.protocol !== 'file:') {
       fetch(`data_visor/live_noaa.json?t=${Math.floor(Date.now() / 1800000)}`, { cache: 'no-store' })
         .then(r => (r.ok ? r.json() : null))
         .then(n => {
           if (!n || typeof n.oni_anom_c !== 'number') return;
-          const chip = document.querySelector('.inicio-enso-chip');
-          if (!chip) return;
           const sgn = n.oni_anom_c >= 0 ? '+' : '−';
           const v = `${sgn}${Math.abs(n.oni_anom_c).toFixed(2).replace('.', ',')} °C`;
-          chip.textContent = `NOAA · ${n.fase || 'ENOS'} ${v}`;
+          const pulseEl = document.getElementById('homePulseNoaaVal');
+          if (pulseEl) pulseEl.textContent = `${n.fase || 'ENOS'} ${v}`;
+          const chip = document.querySelector('.inicio-enso-chip');
+          if (chip) chip.textContent = `NOAA · ${n.fase || 'ENOS'} ${v}`;
         })
         .catch(() => {});
     }

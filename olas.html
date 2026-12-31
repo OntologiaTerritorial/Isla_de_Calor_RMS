@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=05d814fdb0" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=cdad0bb9de" />
 </head>
 <body>
   <a href="#main-olas" class="skip-link">Ir al módulo de olas de calor</a>
@@ -141,8 +141,7 @@
           </div>
           <div class="olas-split">
             <div class="olas-visual-col">
-              <div class="chart-card">
-                <h4>Series oficiales DMC 1961–2025 (cuenca interior vs. cordillera y litoral)</h4>
+              <div class="chart-card" data-chart-title="Series oficiales DMC 1961–2025 (cuenca interior vs. cordillera y litoral)">
                 <div id="chartOlasDmcOficial" class="chart-box"></div>
                 <p class="fig-caption">Fuente: Portal oficial de Cambio Climático DMC (1961–2025). Consejo: haga clic sobre cualquier estación en la leyenda para aislar u ocultar su curva, o use <strong>Ampliar</strong> y <strong>PNG</strong> arriba a la derecha.</p>
               </div>
@@ -170,8 +169,7 @@
           </div>
           <div class="olas-split olas-split-even">
             <div class="olas-visual-col">
-              <div class="chart-card">
-                <h4>Olas diurnas promedio al año según la línea base elegida (Quinta Normal)</h4>
+              <div class="chart-card" data-chart-title="Olas diurnas promedio al año según la línea base elegida (Quinta Normal)">
                 <div id="chartOlasShiftingBase" class="chart-box-mid"></div>
                 <p class="fig-caption">Comparación con umbral P90 armónico diario (rachas ≥ 3 días consecutivos sobre el percentil 90 de cada día del año calendario).</p>
               </div>
@@ -187,18 +185,18 @@
               </div>
             </aside>
           </div>
-          <div class="olas-table-block">
-            <div class="olas-table-head">
-              <h4>Resumen cuantitativo por línea base en Quinta Normal</h4>
+          <details class="olas-table-acc">
+            <summary>Ver cuadro numérico por línea base en Quinta Normal (3 normales + descarga Excel)</summary>
+            <div class="olas-table-acc-body">
+              <p class="olas-col-glossary"><strong>Cómo leer las columnas:</strong> <em>P90 DJF</em> es el umbral promedio de verano (diciembre a febrero) sobre el cual un día califica como extremo; <em>Días/año</em> suma los días en ola durante 2010–2025; <em>Grados-día (°C·d)</em> acumula cuántos grados por encima del umbral P90 se registraron durante esas olas.</p>
+              <div class="table-wrap" style="margin:0;">
+                <table data-title="Cuadro_Shifting_Baseline_DMC" data-label="Desplazamiento de umbral P90 y olas diurnas en Quinta Normal">
+                  <thead><tr><th>Línea base</th><th class="num">P90 DJF (°C)</th><th class="num">Olas/año (1961–2009)</th><th class="num">Olas/año (2010–2025)</th><th class="num">Días en ola/año</th><th class="num">Grados-día (°C·d)</th></tr></thead>
+                  <tbody id="tblShiftingBaseBody"></tbody>
+                </table>
+              </div>
             </div>
-            <p class="olas-col-glossary"><strong>Cómo leer las columnas:</strong> <em>P90 DJF</em> es el umbral promedio de verano (diciembre a febrero) sobre el cual un día califica como extremo; <em>Días/año</em> suma los días en ola durante 2010–2025; <em>Grados-día (°C·d)</em> acumula cuántos grados por encima del umbral P90 se registraron durante esas olas.</p>
-            <div class="table-wrap" style="margin:0;">
-              <table data-title="Cuadro_Shifting_Baseline_DMC" data-label="Desplazamiento de umbral P90 y olas diurnas en Quinta Normal">
-                <thead><tr><th>Línea base</th><th class="num">P90 DJF (°C)</th><th class="num">Olas/año (1961–2009)</th><th class="num">Olas/año (2010–2025)</th><th class="num">Días en ola/año</th><th class="num">Grados-día (°C·d)</th></tr></thead>
-                <tbody id="tblShiftingBaseBody"></tbody>
-              </table>
-            </div>
-          </div>
+          </details>
         </article>
       </div>
     </section>
@@ -219,8 +217,7 @@
           </div>
           <div class="olas-split olas-split-even">
             <div class="olas-visual-col">
-              <div class="chart-card">
-                <h4>CLUHI mediana en aire (520 m) según franja horaria y tipo de ola</h4>
+              <div class="chart-card" data-chart-title="CLUHI mediana en aire (520 m) según franja horaria y tipo de ola">
                 <div id="chartOlasSinergiaCluhi" class="chart-box-mid"></div>
                 <p class="fig-caption">Diferencia mediana de temperatura del aire (urbano − rural irrigado, ajustada a 520 m). Barras: basal sin ola (<em>n</em> = 758), ola diurna (<em>n</em> = 95) y ola nocturna (<em>n</em> = 36).</p>
               </div>
@@ -238,29 +235,29 @@
             </aside>
           </div>
 
-          <div class="olas-table-block">
-            <div class="olas-table-head">
-              <h4>Pruebas estadísticas no paramétricas de amplificación CLUHI (520 m)</h4>
-            </div>
-            <p class="olas-col-glossary"><strong>Cómo leer las columnas:</strong> <em>Basal</em> es la mediana en días sin ola (<em>n</em> = 758); <em>En ola</em> es la mediana durante eventos DMC; <em>Δ</em> mide el salto adicional de la isla de calor; <em>Cliff δ</em> cuantifica el tamaño del efecto (entre −1 y +1; valores cercanos a +0,30 indican separación moderada); <em>Sig.</em> reporta el valor <em>p</em> de Mann–Whitney (en negrita si <em>p</em> &lt; 0,05). Se muestran las 10 combinaciones principales (incluidas las filas nocturnas de ola compuesta); las dos filas diurnas no significativas de ola compuesta (media y máxima) se conservan íntegras en el CSV descargable.</p>
-            <div class="table-wrap" style="margin:0;">
-              <table data-title="Cuadro_Sinergia_CLUHI_Olas" data-label="Prueba Mann–Whitney y Cliff's delta de amplificación CLUHI bajo olas DMC">
-                <thead><tr><th>Franja horaria</th><th>Tipo de ola DMC</th><th class="num">Días (n)</th><th class="num">Basal (°C)</th><th class="num">En ola (°C)</th><th class="num">Δ isla (°C)</th><th class="num">Cliff δ</th><th class="num">Sig.</th></tr></thead>
-                <tbody id="tblSinergiaCluhiBody"></tbody>
-              </table>
-            </div>
-            <details class="tech-note" style="margin:0.75rem 0 0 0;">
-              <summary>Control meteorológico por viento y humedad relativa (madrugada 00–05 h)</summary>
-              <div class="tech-note-body">
-                <p>Para comprobar que la amplificación nocturna no sea un simple efecto secundario de noches sin viento, se estratificaron los 1.004 días estivales según velocidad del viento y humedad relativa:</p>
-                <ul>
-                  <li><strong>Viento calmo (≤ 2,5 m/s):</strong> la CLUHI de madrugada pasa de +2,17 °C a +2,70 °C (<strong>Δ = +0,52 °C</strong>, <em>p</em> = 0,00016; <em>n</em> = 77 días en ola).</li>
-                  <li><strong>Viento moderado (&gt; 2,5 m/s):</strong> la amplificación se mantiene en <strong>+0,59 °C</strong> (+1,94 a +2,53 °C, <em>p</em> = 0,034; <em>n</em> = 18 días en ola).</li>
-                  <li><strong>Humedad relativa:</strong> 85 de los 95 días en ola diurna ocurren con aire seco (HR ≤ 50 %), donde el salto es significativo (+2,44 a +2,70 °C, <strong>Δ = +0,26 °C</strong>, <em>p</em> = 0,012); en aire más húmedo (HR &gt; 50 %, solo 10 días) la muestra no alcanza significancia (<em>p</em> = 0,603).</li>
-                </ul>
+          <details class="olas-table-acc">
+            <summary>Ver pruebas estadísticas Mann–Whitney, Cliff δ y control por viento y humedad (10 filas + Excel)</summary>
+            <div class="olas-table-acc-body">
+              <p class="olas-col-glossary"><strong>Cómo leer las columnas:</strong> <em>Basal</em> es la mediana en días sin ola (<em>n</em> = 758); <em>En ola</em> es la mediana durante eventos DMC; <em>Δ</em> mide el salto adicional de la isla de calor; <em>Cliff δ</em> cuantifica el tamaño del efecto (entre −1 y +1; valores cercanos a +0,30 indican separación moderada); <em>Sig.</em> reporta el valor <em>p</em> de Mann–Whitney (en negrita si <em>p</em> &lt; 0,05). Se muestran las 10 combinaciones principales (incluidas las filas nocturnas de ola compuesta); las dos filas diurnas no significativas de ola compuesta (media y máxima) se conservan íntegras en el CSV descargable.</p>
+              <div class="table-wrap" style="margin:0;">
+                <table data-title="Cuadro_Sinergia_CLUHI_Olas" data-label="Prueba Mann–Whitney y Cliff's delta de amplificación CLUHI bajo olas DMC">
+                  <thead><tr><th>Franja horaria</th><th>Tipo de ola DMC</th><th class="num">Días (n)</th><th class="num">Basal (°C)</th><th class="num">En ola (°C)</th><th class="num">Δ isla (°C)</th><th class="num">Cliff δ</th><th class="num">Sig.</th></tr></thead>
+                  <tbody id="tblSinergiaCluhiBody"></tbody>
+                </table>
               </div>
-            </details>
-          </div>
+              <details class="tech-note" style="margin:0.75rem 0 0 0;">
+                <summary>Control meteorológico por viento y humedad relativa (madrugada 00–05 h)</summary>
+                <div class="tech-note-body">
+                  <p>Para comprobar que la amplificación nocturna no sea un simple efecto secundario de noches sin viento, se estratificaron los 1.004 días estivales según velocidad del viento y humedad relativa:</p>
+                  <ul>
+                    <li><strong>Viento calmo (≤ 2,5 m/s):</strong> la CLUHI de madrugada pasa de +2,17 °C a +2,70 °C (<strong>Δ = +0,52 °C</strong>, <em>p</em> = 0,00016; <em>n</em> = 77 días en ola).</li>
+                    <li><strong>Viento moderado (&gt; 2,5 m/s):</strong> la amplificación se mantiene en <strong>+0,59 °C</strong> (+1,94 a +2,53 °C, <em>p</em> = 0,034; <em>n</em> = 18 días en ola).</li>
+                    <li><strong>Humedad relativa:</strong> 85 de los 95 días en ola diurna ocurren con aire seco (HR ≤ 50 %), donde el salto es significativo (+2,44 a +2,70 °C, <strong>Δ = +0,26 °C</strong>, <em>p</em> = 0,012); en aire más húmedo (HR &gt; 50 %, solo 10 días) la muestra no alcanza significancia (<em>p</em> = 0,603).</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </details>
         </article>
       </div>
     </section>
@@ -278,22 +275,19 @@
             <div class="olas-card-title-wrap">
               <h3>Días en ola diurna DMC frente a respuesta satelital (1985–2026)</h3>
             </div>
-            <label class="olas-control-inline" for="selOlasArchY">Variable territorial (eje izquierdo)
-              <select id="selOlasArchY" class="cit-select" onchange="renderOlasArchipielagos(this.value)">
-                <option value="oasis_area_ha" selected>Oasis frescos / islas de frío (ha)</option>
-                <option value="max4c_area_ha">Polos extremos ≥ +4 °C (ha)</option>
-                <option value="int_area_ha">Núcleos internos críticos ≥ +2 °C (ha)</option>
-                <option value="tst520_noche_urb">MODIS noche urbano (°C, 2000–2026)</option>
-              </select>
-            </label>
+          </div>
+
+          <div class="olas-mini-tabs olas-mini-tabs-top no-print" role="group" aria-label="Cambiar variable satelital del gráfico">
+            <button type="button" class="olas-mini-tab is-active" data-arch-key="oasis_area_ha" onclick="seleccionarArchCard('oasis_area_ha')">Oasis frescos (r = −0,438)</button>
+            <button type="button" class="olas-mini-tab" data-arch-key="max4c_area_ha" onclick="seleccionarArchCard('max4c_area_ha')">Polos ≥ +4 °C (r = +0,425)</button>
+            <button type="button" class="olas-mini-tab" data-arch-key="int_area_ha" onclick="seleccionarArchCard('int_area_ha')">Núcleos ≥ +2 °C (r = +0,418)</button>
+            <button type="button" class="olas-mini-tab" data-arch-key="tst520_noche_urb" onclick="seleccionarArchCard('tst520_noche_urb')">MODIS noche (r = +0,472)</button>
           </div>
 
           <div class="olas-split">
             <div class="olas-visual-col">
-              <div class="chart-card">
-                <h4>Días en ola diurna DMC (barras) frente a variable territorial seleccionada (línea)</h4>
+              <div class="chart-card" data-chart-title="Días en ola diurna DMC frente a respuesta satelital (1985–2026)">
                 <div id="chartOlasArch42a" class="chart-box"></div>
-                <p id="olasArchNote" class="fig-caption"></p>
               </div>
             </div>
             <aside class="olas-guide is-cool" aria-label="Guía de lectura del gráfico de archipiélagos 42 años">
@@ -307,13 +301,6 @@
                 <p>Cuando las barras ámbar repuntan en veranos secos y cálidos (como 2017, 2019, 2022 o 2026), la línea azul de oasis frescos cae hacia <strong>17.000–18.000 ha</strong>, frente a las 25.000–27.000 ha de fines de los ochenta. Incluso tras descontar la tendencia secular de 42 años, la contracción sigue siendo directa y significativa: <strong>r = −0,381 (p = 0,0181)</strong> frente a días en ola y <strong>r = −0,438 (p = 0,0059)</strong> frente a grados-día sobre P90.</p>
               </div>
             </aside>
-          </div>
-
-          <div class="olas-mini-tabs no-print" role="group" aria-label="Cambiar variable satelital del gráfico">
-            <button type="button" class="olas-mini-tab is-active" data-arch-key="oasis_area_ha" onclick="seleccionarArchCard('oasis_area_ha')">Oasis frescos (r = −0,438)</button>
-            <button type="button" class="olas-mini-tab" data-arch-key="max4c_area_ha" onclick="seleccionarArchCard('max4c_area_ha')">Polos ≥ +4 °C (r = +0,425)</button>
-            <button type="button" class="olas-mini-tab" data-arch-key="int_area_ha" onclick="seleccionarArchCard('int_area_ha')">Núcleos ≥ +2 °C (r = +0,418)</button>
-            <button type="button" class="olas-mini-tab" data-arch-key="tst520_noche_urb" onclick="seleccionarArchCard('tst520_noche_urb')">MODIS noche (r = +0,472)</button>
           </div>
 
           <details class="tech-note" style="margin:0.85rem 0 0 0;">
@@ -343,8 +330,7 @@
 
           <div class="olas-split">
             <div class="olas-visual-col">
-              <div class="chart-card">
-                <h4>Top 12 comunas con mayor población en riesgo compuesto y triple (Censo 2024)</h4>
+              <div class="chart-card" data-chart-title="Top 12 comunas con mayor población en riesgo compuesto y triple (Censo 2024)">
                 <div id="chartOlasCompuestoComunas" class="chart-box-tall"></div>
                 <p class="fig-caption">Barras horizontales apiladas por comuna: la suma del segmento carmesí y el segmento ámbar equivale al total comunal en riesgo compuesto.</p>
               </div>
@@ -373,26 +359,29 @@
             </div>
           </div>
 
-          <div class="olas-table-block">
-            <div class="olas-table-head">
-              <h4>Tabla comunal completa de riesgo compuesto (52 comunas)</h4>
-              <div class="olas-filter-tools no-print">
-                <div class="mode-switch" role="group" aria-label="Filtro rápido de comunas">
-                  <button type="button" class="mode-btn active" data-com-mode="top15" onclick="setModoTablaComunas('top15', this)">Top 15</button>
-                  <button type="button" class="mode-btn" data-com-mode="triple" onclick="setModoTablaComunas('triple', this)">Con riesgo triple (4)</button>
-                  <button type="button" class="mode-btn" data-com-mode="all" onclick="setModoTablaComunas('all', this)">Todas (52)</button>
+          <details class="olas-table-acc">
+            <summary>Ver tabla completa de las 52 comunas, filtros y descarga Excel</summary>
+            <div class="olas-table-acc-body">
+              <div class="olas-table-head">
+                <h4>Tabla comunal completa de riesgo compuesto (52 comunas)</h4>
+                <div class="olas-filter-tools no-print">
+                  <div class="mode-switch" role="group" aria-label="Filtro rápido de comunas">
+                    <button type="button" class="mode-btn active" data-com-mode="top15" onclick="setModoTablaComunas('top15', this)">Top 15</button>
+                    <button type="button" class="mode-btn" data-com-mode="triple" onclick="setModoTablaComunas('triple', this)">Con riesgo triple (4)</button>
+                    <button type="button" class="mode-btn" data-com-mode="all" onclick="setModoTablaComunas('all', this)">Todas (52)</button>
+                  </div>
+                  <input id="inpFiltroOlasCom" type="search" class="cit-input cit-input-compact" placeholder="Buscar comuna..." oninput="filtrarTablaCompuesto()" style="width:185px;" aria-label="Buscar comuna en la tabla" />
                 </div>
-                <input id="inpFiltroOlasCom" type="search" class="cit-input cit-input-compact" placeholder="Buscar comuna..." oninput="filtrarTablaCompuesto()" style="width:185px;" aria-label="Buscar comuna en la tabla" />
+              </div>
+              <p class="olas-col-glossary"><strong>Guía de columnas y conciliación de escalas H3:</strong> <em>ΔTST olas</em> = salto mediano entre los cortes de olas altas (2017, 2022, 2026) y basales (1994, 2002, 2011); <em>MODIS n.</em> = exceso nocturno frente al valle irrigado; <em>Isla HH (R8)</em> = habitantes en macroceldas H3 R8 (~64 ha) con presencia de isla crítica (631.458 hab. sobre 7.452.559 cubiertos en 13.227 H3 R8; el conteo estricto en malla fina H3 R9 de ~9 ha del Cap. 6 registra 400.684 hab. en 52 comunas y 251.239 en Gran Santiago sobre 7.457.644 hab. del Censo 2024); <em>Compuesto</em> = R8 HH con salto ≥ +3,69 °C; <em>Vuln.</em> = niños (0–5) y mayores (60+); <em>Triple</em> = subconjunto con MODIS noche ≥ +2,0 °C.</p>
+              <div class="table-wrap" style="max-height:390px;margin:0;">
+                <table data-title="Cuadro_Riesgo_Compuesto_52_Comunas" data-label="Riesgo compuesto por comuna: islas HH (R8), respuesta a olas DMC y MODIS noche">
+                  <thead><tr><th>Comuna</th><th class="num">Pob. 2024 (R8, hab.)</th><th class="num">ΔTST olas (°C)</th><th class="num">MODIS noche (°C)</th><th class="num">Isla HH (R8, hab.)</th><th class="num">Compuesto (hab.)</th><th class="num">Vulnerables (hab.)</th><th class="num">Riesgo triple (hab.)</th></tr></thead>
+                  <tbody id="tblOlasCompuestoBody"></tbody>
+                </table>
               </div>
             </div>
-            <p class="olas-col-glossary"><strong>Guía de columnas y conciliación de escalas H3:</strong> <em>ΔTST olas</em> = salto mediano entre los cortes de olas altas (2017, 2022, 2026) y basales (1994, 2002, 2011); <em>MODIS n.</em> = exceso nocturno frente al valle irrigado; <em>Isla HH (R8)</em> = habitantes en macroceldas H3 R8 (~64 ha) con presencia de isla crítica (631.458 hab. sobre 7.452.559 cubiertos en 13.227 H3 R8; el conteo estricto en malla fina H3 R9 de ~9 ha del Cap. 6 registra 400.684 hab. en 52 comunas y 251.239 en Gran Santiago sobre 7.457.644 hab. del Censo 2024); <em>Compuesto</em> = R8 HH con salto ≥ +3,69 °C; <em>Vuln.</em> = niños (0–5) y mayores (60+); <em>Triple</em> = subconjunto con MODIS noche ≥ +2,0 °C.</p>
-            <div class="table-wrap" style="max-height:390px;margin:0;">
-              <table data-title="Cuadro_Riesgo_Compuesto_52_Comunas" data-label="Riesgo compuesto por comuna: islas HH (R8), respuesta a olas DMC y MODIS noche">
-                <thead><tr><th>Comuna</th><th class="num">Pob. 2024 (R8, hab.)</th><th class="num">ΔTST olas (°C)</th><th class="num">MODIS noche (°C)</th><th class="num">Isla HH (R8, hab.)</th><th class="num">Compuesto (hab.)</th><th class="num">Vulnerables (hab.)</th><th class="num">Riesgo triple (hab.)</th></tr></thead>
-                <tbody id="tblOlasCompuestoBody"></tbody>
-              </table>
-            </div>
-          </div>
+          </details>
         </article>
 
         <article class="olas-feature-card is-amber">
@@ -422,11 +411,11 @@
   <div id="citToast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="assets/cit_ui_kit.js?v=a1ff518713"></script>
-  <script src="assets/observatorio_data.js?v=7f2285a7fb"></script>
+  <script src="assets/cit_ui_kit.js?v=80983970fd"></script>
+  <script src="assets/observatorio_data.js?v=26eeb5b8f7"></script>
   <script src="assets/observatorio_olas_data.js?v=f0f7430f19"></script>
   <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
   <script src="assets/esquemas_hero.js?v=2ce9c71bcd"></script>
-  <script src="assets/olas_app.js?v=850abca6f7"></script>
+  <script src="assets/olas_app.js?v=451051f217"></script>
 </body>
 </html>

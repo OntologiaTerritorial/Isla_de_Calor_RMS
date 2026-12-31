@@ -971,14 +971,16 @@
     document.getElementById('tblComunasVisorBody').innerHTML = rows.map(cm => {
       const cls = String(cm.cod_com) === String(codSel) ? 'row-link row-selected' : 'row-link';
       const action = `document.getElementById('selComunaVisor').value='${cm.cod_com}';aplicarFiltroComuna();`;
+      const t94 = cm.tst520 && cm.tst520.length ? cm.tst520[0] : null;
+      const t26 = cm.tst520 && cm.tst520.length ? cm.tst520[cm.tst520.length - 1] : null;
       return `<tr class="${cls}" tabindex="0" onclick="${action}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${action}}">
         <td><strong>${esc(titleEs(cm.nom_com))}</strong> <button type="button" class="link-ficha no-print" onclick="event.stopPropagation();abrirFichaComunal('${cm.cod_com}')" title="Abrir ficha comunal imprimible de 1 página">Ficha</button></td>
-        <td class="mono">${fmtInt(cm.n_hex)}</td><td class="mono">${fmtInt(cm.pob)}</td>
-        ${cm.tst520.map(v => `<td class="mono">${fmt(v, 1)}</td>`).join('')}
+        <td class="mono">${fmtInt(cm.pob)}</td>
+        <td class="mono">${fmt(t94, 1)}</td>
+        <td class="mono">${fmt(t26, 1)}</td>
         <td class="mono"><strong>${fmt(cm.dt94_26, 2)}</strong></td>
         <td class="mono">${fmt(cm.suhi[cm.suhi.length - 1], 1)}</td>
         <td class="mono">${fmt(cm.vel_intra, 2)}</td>
-        <td class="mono">${fmt(cm.acel, 1)}</td>
         <td class="mono">${fmt(cm.pend_ndvi, 2)}</td>
         <td class="mono">${cm.imp26 !== null && cm.imp26 !== undefined && isFinite(cm.imp26) ? `${fmt(cm.imp26, 1)} %` : '—'}</td>
         <td class="mono">${fmt(cm.ipmt, 1)}</td>
