@@ -1873,16 +1873,6 @@ svg[data-interactive-fig="1"] .cit-zone-hint { font-size: 11px; fill: #003865; }
 .visor-detail-band > .card { margin-bottom: 0; }
 .visor-panel > .chart-card { background: var(--cit-surface); border-color: var(--cit-border); border-top: 1px solid var(--cit-border); }
 
-/* Medida tipográfica legible (~74ch) para prosa continua de Monografía */
-.chapter .card > p,
-.chapter .card > ul:not(.findings-list):not(.apa-list),
-.chapter .card > ol,
-.chapter .chap-brief,
-.chapter .callout {
-  max-width: 74ch;
-}
-.chapter .findings-list li { max-width: 82ch; }
-
 /* Guion didáctico en dos carriles (En 3 ideas + Profundización técnica desplegable) */
 .chap-brief {
   margin: 0.9rem 0 1.2rem 0;
