@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=c4cb2e54a4" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=05d814fdb0" />
 </head>
 <body>
   <a href="#main-olas" class="skip-link">Ir al módulo de olas de calor</a>
@@ -37,63 +37,70 @@
     <div class="home-hero-inner">
       <div class="home-hero-copy">
         <span class="home-kicker">Dirección Meteorológica de Chile × Isla de Calor · 1961–2026</span>
-        <h1>Olas de calor en Santiago: qué son y cómo las amplifica la ciudad</h1>
-        <p class="home-lead">Una ola de calor ocurre cuando la temperatura supera durante tres o más días seguidos el umbral extremo de cada fecha (percentil 90 histórico). Aquí se comparan 65 años de registros oficiales con la respuesta diurna y nocturna de la ciudad.</p>
+        <h1>Olas de calor en Santiago: qué son y cómo las cambia la ciudad</h1>
+        <p class="home-lead">Una ola de calor ocurre cuando el termómetro supera durante tres o más días seguidos el límite habitual de esa época del año. Aquí se muestra cómo aumentaron en 65 años y por qué la ciudad atrapa más calor durante la noche.</p>
         <div class="home-cta-row no-print">
           <a href="#bloque-dmc" class="home-cta-primary">Ver series DMC (65 años) ↓</a>
           <a href="monografia.html?cap=sec5" class="home-cta-secondary">Síntesis narrativa (Cap. 5) →</a>
         </div>
       </div>
-      <div class="hero-mini-stage" aria-label="Esquema interactivo: qué es una ola de calor y diferencia día y madrugada">
+      <div id="olasHeroStage" class="hero-mini-stage" aria-label="Carrusel interactivo: qué es una ola de calor y qué pasa de día y de noche">
         <div class="hero-mini-head">
           <span class="hero-mini-title">¿Qué es una ola de calor?</span>
-          <div class="inicio-mode-bar" role="group" aria-label="Turno de la ola de calor">
-            <button type="button" class="inicio-mode-btn active" data-olas-hero="dia" aria-pressed="true" onclick="setOlasHeroModo('dia', this)">De tarde (diurna)</button>
-            <button type="button" class="inicio-mode-btn" data-olas-hero="noche" aria-pressed="false" onclick="setOlasHeroModo('noche', this)">De madrugada (nocturna)</button>
+          <div class="hero-mini-controls">
+            <div class="inicio-mode-bar" role="group" aria-label="Pasos del esquema de olas de calor">
+              <button type="button" class="inicio-mode-btn active" data-olas-hero="que" aria-pressed="true" onclick="setOlasHeroModo('que')">1. Qué es</button>
+              <button type="button" class="inicio-mode-btn" data-olas-hero="tarde" aria-pressed="false" onclick="setOlasHeroModo('tarde')">2. De tarde</button>
+              <button type="button" class="inicio-mode-btn" data-olas-hero="noche" aria-pressed="false" onclick="setOlasHeroModo('noche')">3. De noche</button>
+            </div>
+            <button type="button" id="btnOlasHeroToggle" class="hero-play-btn" aria-pressed="false" title="Pausar carrusel">⏸</button>
           </div>
         </div>
-        <svg viewBox="0 0 640 250" role="img" aria-label="Esquema de siete días mostrando cómo tres días seguidos sobre el umbral P90 definen una ola de calor">
+        <svg viewBox="0 0 640 272" role="img" aria-label="Esquema de siete días explicando qué es una ola de calor y cómo reacciona la ciudad de tarde y de noche">
           <defs>
             <linearGradient id="olasSkyGrad" x1="0" y1="0" x2="0" y2="1">
               <stop id="olasSky1" offset="0%" stop-color="#152236"/>
               <stop id="olasSky2" offset="100%" stop-color="#233852"/>
             </linearGradient>
           </defs>
-          <rect x="0" y="0" width="640" height="250" rx="10" fill="url(#olasSkyGrad)"/>
-          <!-- Zona sombreada de los 3 días en ola (Días 3, 4 y 5) -->
-          <rect x="195" y="42" width="230" height="174" rx="6" fill="rgba(239,68,68,0.13)" stroke="rgba(248,113,113,0.32)" stroke-dasharray="4 3"/>
-          <text id="olasBadgeTxt" x="310" y="32" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700" font-family="Roboto,sans-serif">≥ 3 tardes seguidas sobre P90 = Ola de calor DMC</text>
-          <!-- Línea horizontal umbral P90 -->
-          <line x1="36" y1="130" x2="606" y2="130" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="6 4"/>
-          <text id="olasUmbralTxt" x="44" y="122" fill="#fde68a" font-size="10.2" font-weight="600" font-family="Roboto,sans-serif">Umbral P90 · 32,2 °C</text>
+          <rect x="0" y="0" width="640" height="272" rx="10" fill="url(#olasSkyGrad)"/>
+          <!-- Zona sombreada de los 3 días en ola (Mié, Jue, Vie) -->
+          <rect x="195" y="44" width="234" height="190" rx="6" fill="rgba(239,68,68,0.13)" stroke="rgba(248,113,113,0.34)" stroke-dasharray="4 3"/>
+          <text id="olasBadgeTxt" x="312" y="32" text-anchor="middle" fill="#fde68a" font-size="11.8" font-weight="700" font-family="Roboto,sans-serif">3 o más días seguidos arriba = Ola de calor</text>
+          <!-- Línea horizontal de referencia -->
+          <line x1="36" y1="138" x2="606" y2="138" stroke="#fbbf24" stroke-width="1.7" stroke-dasharray="6 4"/>
+          <text id="olasUmbralTxt" x="44" y="129" fill="#fde68a" font-size="10.2" font-weight="600" font-family="Roboto,sans-serif">Límite de la fecha</text>
           <!-- Eje inferior de 7 días -->
-          <line x1="36" y1="216" x2="606" y2="216" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
+          <line x1="36" y1="234" x2="606" y2="234" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
           <g font-family="JetBrains Mono,monospace" font-size="10" fill="#cbd5e1" text-anchor="middle">
-            <text x="72" y="234">Día 1</text><text x="152" y="234">Día 2</text>
-            <text x="232" y="234" fill="#fca5a5" font-weight="700">Día 3</text>
-            <text x="310" y="234" fill="#fca5a5" font-weight="700">Día 4</text>
-            <text x="388" y="234" fill="#fca5a5" font-weight="700">Día 5</text>
-            <text x="472" y="234">Día 6</text><text x="562" y="234">Día 7</text>
+            <text x="72" y="253">Lun</text><text x="152" y="253">Mar</text>
+            <text x="234" y="253" fill="#fca5a5" font-weight="700">Mié</text>
+            <text x="312" y="253" fill="#fca5a5" font-weight="700">Jue</text>
+            <text x="390" y="253" fill="#fca5a5" font-weight="700">Vie</text>
+            <text x="476" y="253">Sáb</text><text x="562" y="253">Dom</text>
           </g>
-          <!-- Curva valle rural (referencia punteada) y ciudad urbana (sólida) -->
-          <path id="olasCurveRur" d="M 55 190 C 105 186, 130 166, 175 142 C 215 120, 250 100, 300 88 C 345 80, 385 92, 435 108 C 485 124, 520 160, 585 182" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round"/>
-          <path id="olasCurveUrb" d="M 55 186 C 105 182, 130 162, 175 138 C 215 116, 250 96, 300 84 C 345 76, 385 88, 435 104 C 485 120, 520 156, 585 178" fill="none" stroke="#f87171" stroke-width="3" stroke-linecap="round"/>
-          <!-- Flecha de brecha nocturna (visible solo en modo noche) -->
+          <!-- Curva campo/valle rural (punteada) y ciudad (sólida) -->
+          <path id="olasCurveRur" d="M 55 198 C 105 196, 138 176, 178 148 C 218 122, 255 98, 310 88 C 362 80, 405 94, 448 118 C 492 142, 530 178, 588 194" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-dasharray="6 4" stroke-linecap="round" opacity="0" style="transition:opacity 0.25s ease;"/>
+          <path id="olasCurveUrb" d="M 55 198 C 105 196, 138 176, 178 148 C 218 122, 255 98, 310 88 C 362 80, 405 94, 448 118 C 492 142, 530 178, 588 194" fill="none" stroke="#f87171" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Flecha de brecha nocturna (visible solo en paso 3) -->
           <g id="olasGapGroup" opacity="0" style="transition:opacity 0.25s ease;">
-            <line x1="310" y1="89" x2="310" y2="149" stroke="#fde68a" stroke-width="1.8"/>
-            <polygon points="310,85 306,93 314,93" fill="#fde68a"/>
-            <polygon points="310,153 306,145 314,145" fill="#fde68a"/>
-            <rect x="318" y="106" width="166" height="22" rx="4" fill="rgba(7,17,30,0.86)" stroke="rgba(253,230,138,0.45)"/>
-            <text x="401" y="121" text-anchor="middle" fill="#fde68a" font-size="10.2" font-weight="700" font-family="Roboto,sans-serif">+0,58 a +1,98 °C extra urbano</text>
+            <line x1="312" y1="92" x2="312" y2="158" stroke="#fde68a" stroke-width="1.8"/>
+            <polygon points="312,87 308,95 316,95" fill="#fde68a"/>
+            <polygon points="312,163 308,155 316,155" fill="#fde68a"/>
+            <rect x="322" y="114" width="184" height="24" rx="5" fill="rgba(7,17,30,0.9)" stroke="rgba(253,230,138,0.48)"/>
+            <text x="414" y="130" text-anchor="middle" fill="#fde68a" font-size="10.4" font-weight="700" font-family="Roboto,sans-serif">Ciudad +0,6 a +2,0 °C más cálida</text>
           </g>
-          <!-- Leyenda mínima abajo a la izquierda dentro del área -->
-          <g font-family="Roboto,sans-serif" font-size="10" fill="#e2e8f0">
-            <line x1="44" y1="62" x2="66" y2="62" stroke="#f87171" stroke-width="3"/><text x="72" y="65">Santiago urbano</text>
-            <line x1="44" y1="78" x2="66" y2="78" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/><text x="72" y="81">Valle rural irrigado</text>
+          <!-- Leyenda limpia arriba a la izquierda -->
+          <g font-family="Roboto,sans-serif" font-size="10.2" fill="#e2e8f0">
+            <line x1="44" y1="62" x2="66" y2="62" stroke="#f87171" stroke-width="3"/><text id="olasLegUrbTxt" x="72" y="65">Temperatura diaria</text>
+            <g id="olasLegRur" opacity="0" style="transition:opacity 0.25s ease;">
+              <line x1="44" y1="80" x2="66" y2="80" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 3"/><text x="72" y="83">Campo / valle agrícola</text>
+            </g>
           </g>
-          <text id="olasDayTag" x="320" y="206" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="Roboto,sans-serif">Tarde: ciudad y valle suben juntos (+0,05 °C · sin amplificación urbana)</text>
+          <text id="olasDayTag" x="320" y="223" text-anchor="middle" fill="#cbd5e1" font-size="10.2" font-family="Roboto,sans-serif">Solo 1 de cada 10 días históricos supera la línea amarilla</text>
         </svg>
-        <p id="olasHeroSummary" class="inicio-mode-summary">Durante la tarde, la radiación solar calienta de manera similar a la ciudad y al valle agrícola: sube todo el piso regional, pero la brecha urbana casi no cambia.</p>
+        <div class="hero-prog-track" aria-hidden="true"><div id="olasHeroProg" class="hero-prog-fill"></div></div>
+        <p id="olasHeroSummary" class="inicio-mode-summary hero-mini-summary">Un solo día muy caluroso no basta. Hay ola de calor cuando la temperatura supera por tres o más días seguidos lo normal para esa época del año (incluso en primavera u otoño).</p>
       </div>
     </div>
   </section>
@@ -415,11 +422,11 @@
   <div id="citToast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="assets/cit_ui_kit.js?v=6af54a580d"></script>
-  <script src="assets/observatorio_data.js?v=c55beffe7b"></script>
+  <script src="assets/cit_ui_kit.js?v=a1ff518713"></script>
+  <script src="assets/observatorio_data.js?v=7f2285a7fb"></script>
   <script src="assets/observatorio_olas_data.js?v=f0f7430f19"></script>
   <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
-  <script src="assets/esquemas_hero.js?v=79de8d4db3"></script>
+  <script src="assets/esquemas_hero.js?v=2ce9c71bcd"></script>
   <script src="assets/olas_app.js?v=850abca6f7"></script>
 </body>
 </html>

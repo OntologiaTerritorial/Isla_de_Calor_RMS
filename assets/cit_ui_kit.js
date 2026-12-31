@@ -446,6 +446,24 @@
     attachPlotToolbars();
     setTimeout(attachPlotToolbars, 1200);
   }
+
+  window.cerrarMonoHeroMenu = function () {
+    const pop = document.getElementById('monoHeroMenu');
+    const btn = document.getElementById('btnMonoHeroMenu');
+    if (pop) pop.classList.remove('is-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  };
+  window.toggleMonoHeroMenu = function (ev) {
+    if (ev) ev.stopPropagation();
+    const pop = document.getElementById('monoHeroMenu');
+    const btn = document.getElementById('btnMonoHeroMenu');
+    if (!pop) return;
+    const on = pop.classList.toggle('is-open');
+    if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  };
+  document.addEventListener('click', () => window.cerrarMonoHeroMenu());
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.cerrarMonoHeroMenu(); });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initScrollTopButton);
   else initScrollTopButton();
 })();

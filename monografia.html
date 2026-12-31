@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=c4cb2e54a4" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=05d814fdb0" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Ir al contenido principal</a>
@@ -56,11 +56,26 @@
       </div>
       <div class="editorial-hero-right no-print">
         <a href="https://doi.org/10.5281/zenodo.25769693" target="_blank" rel="noopener noreferrer" class="doi-pill" title="Registro permanente citable en Zenodo (Concept DOI)">DOI · 10.5281/zenodo.25769693 ↗</a>
-        <div class="hero-actions">
-          <button type="button" id="btnOpenMapQuick" class="btn btn-sm btn-dark" onclick="irACapitulo('sec2', true, 'sec2MapAnchor')">Mapa regional</button>
-          <button type="button" class="btn btn-sm" onclick="copiarApa()">Copiar cita (APA 7)</button>
-          <button type="button" class="btn-xls btn-sm" onclick="descargarLibroExcelMultihoja()">Excel (.xlsx)</button>
-          <button type="button" class="btn btn-sm" onclick="imprimirLibroCompleto()">Imprimir / PDF</button>
+        <div class="mono-menu-wrap" onclick="event.stopPropagation()">
+          <button type="button" id="btnMonoHeroMenu" class="mono-menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="monoHeroMenu" onclick="toggleMonoHeroMenu(event)">Acciones y exportación ▾</button>
+          <div id="monoHeroMenu" class="mono-menu-pop" role="menu">
+            <button type="button" id="btnOpenMapQuick" class="mono-menu-item" role="menuitem" onclick="cerrarMonoHeroMenu();irACapitulo('sec2', true, 'sec2MapAnchor')">
+              <strong>Mapa regional y estaciones</strong>
+              <span>Saltar al mapa de cuenca y red DMC (Cap. 2)</span>
+            </button>
+            <button type="button" class="mono-menu-item" role="menuitem" onclick="cerrarMonoHeroMenu();copiarApa()">
+              <strong>Copiar cita oficial (APA 7)</strong>
+              <span>Referencia completa con Concept DOI Zenodo</span>
+            </button>
+            <button type="button" class="mono-menu-item" role="menuitem" onclick="cerrarMonoHeroMenu();descargarLibroExcelMultihoja()">
+              <strong>Descargar libro Excel (.xlsx)</strong>
+              <span>Todas las matrices históricas y diccionario</span>
+            </button>
+            <button type="button" class="mono-menu-item" role="menuitem" onclick="cerrarMonoHeroMenu();imprimirLibroCompleto()">
+              <strong>Imprimir o guardar en PDF</strong>
+              <span>Versión completa de los nueve capítulos</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1867,10 +1882,10 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>window.CIT_OVERLAY_V = '20261226v24';</script>
-  <script src="assets/observatorio_data.js?v=c55beffe7b"></script>
+  <script src="assets/observatorio_data.js?v=7f2285a7fb"></script>
   <script src="assets/observatorio_enos_ipcc_data.js?v=a642b8d885"></script>
   <script src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
-  <script src="assets/cit_ui_kit.js?v=6af54a580d"></script>
+  <script src="assets/cit_ui_kit.js?v=a1ff518713"></script>
   <script src="assets/cit_zoom_imagenes.js?v=53967eded0"></script>
   <script src="assets/cit_figuras_interactivas.js?v=84775a29b5"></script>
   <script src="assets/cit_ficha_comunal.js?v=1b649902d5"></script>

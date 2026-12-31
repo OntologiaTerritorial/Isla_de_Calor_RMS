@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="assets/observatorio.css?v=c4cb2e54a4" />
+  <link rel="stylesheet" href="assets/observatorio.css?v=05d814fdb0" />
 </head>
 <body>
   <a href="#main-visor" class="skip-link">Ir al mapa y controles del visor</a>
@@ -50,19 +50,22 @@
           <a href="monografia.html?cap=sec2" class="home-cta-secondary">Calibración 520 m y H3 (Cap. 2) →</a>
         </div>
       </div>
-      <div class="hero-mini-stage" aria-label="Esquema interactivo: qué permite visualizar el visor H3">
+      <div id="visorHeroStage" class="hero-mini-stage" aria-label="Carrusel interactivo: qué permite visualizar el visor H3">
         <div class="hero-mini-head">
           <span class="hero-mini-title">¿Qué permite ver este visor?</span>
-          <div class="inicio-mode-bar" role="group" aria-label="Funciones principales del visor H3">
-            <button type="button" class="inicio-mode-btn active" data-visor-hero="mide" aria-pressed="true" onclick="setVisorHeroModo('mide')">1. Qué mide</button>
-            <button type="button" class="inicio-mode-btn" data-visor-hero="cambio" aria-pressed="false" onclick="setVisorHeroModo('cambio')">2. Cambio 40 años</button>
-            <button type="button" class="inicio-mode-btn" data-visor-hero="compara" aria-pressed="false" onclick="setVisorHeroModo('compara')">3. Comparar A y B</button>
+          <div class="hero-mini-controls">
+            <div class="inicio-mode-bar" role="group" aria-label="Funciones principales del visor H3">
+              <button type="button" class="inicio-mode-btn active" data-visor-hero="mide" aria-pressed="true" onclick="setVisorHeroModo('mide')">1. Qué mide</button>
+              <button type="button" class="inicio-mode-btn" data-visor-hero="cambio" aria-pressed="false" onclick="setVisorHeroModo('cambio')">2. Cambio 40 años</button>
+              <button type="button" class="inicio-mode-btn" data-visor-hero="compara" aria-pressed="false" onclick="setVisorHeroModo('compara')">3. Comparar A y B</button>
+            </div>
+            <button type="button" id="btnVisorHeroToggle" class="hero-play-btn" aria-pressed="false" title="Pausar carrusel">⏸</button>
           </div>
         </div>
-        <svg viewBox="0 0 640 245" role="img" aria-label="Esquema de una celda hexagonal H3 con sus seis vecinos y sus vistas principales">
-          <rect x="0" y="0" width="640" height="245" rx="10" fill="#0c1829"/>
+        <svg viewBox="0 0 640 272" role="img" aria-label="Esquema de una celda hexagonal H3 con sus seis vecinos y sus vistas principales">
+          <rect x="0" y="0" width="640" height="272" rx="10" fill="#0c1829"/>
           <!-- Columna izquierda: racimo de 7 hexágonos H3 (1 central + 6 vecinos equidistantes) -->
-          <g transform="translate(132,90) scale(0.84)">
+          <g transform="translate(132,100) scale(0.88)">
             <polygon points="-19,-69 19,-69 38,-36 19,-3 -19,-3 -38,-36" fill="rgba(59,110,156,0.16)" stroke="rgba(148,163,184,0.42)" stroke-width="1.1"/>
             <polygon id="vhHexNeighborB" points="40,-35 78,-35 97,-2 78,31 40,31 21,-2" fill="rgba(59,110,156,0.16)" stroke="rgba(148,163,184,0.42)" stroke-width="1.1"/>
             <polygon points="40,33 78,33 97,66 78,99 40,99 21,66" fill="rgba(59,110,156,0.16)" stroke="rgba(148,163,184,0.42)" stroke-width="1.1"/>
@@ -74,66 +77,67 @@
             <text id="vhHexLabelA" x="0" y="36" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="JetBrains Mono,monospace">H3</text>
             <text id="vhHexLabelB" x="59" y="2" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700" font-family="JetBrains Mono,monospace" opacity="0">A</text>
           </g>
-          <text x="132" y="232" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono,monospace">1 celda ≈ 64 ha · 6 vecinos iguales</text>
+          <text x="132" y="254" text-anchor="middle" fill="#94a3b8" font-size="9.6" font-family="JetBrains Mono,monospace">1 celda ≈ 64 ha · 6 vecinos iguales</text>
 
           <!-- Línea divisoria sutil -->
-          <line x1="258" y1="26" x2="258" y2="218" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+          <line x1="258" y1="28" x2="258" y2="244" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
 
           <!-- VISTA 1: Qué mide cada hexágono (4 capas apiladas limpias) -->
           <g id="vhLayer_mide" opacity="1" style="transition:opacity 0.22s ease;">
-            <text x="282" y="42" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Roboto,sans-serif">Cada hexágono cruza cuatro capas</text>
-            <g transform="translate(282,58)">
-              <rect x="0" y="0" width="332" height="32" rx="6" fill="rgba(184,51,42,0.24)" stroke="rgba(248,113,113,0.45)"/>
-              <text x="14" y="20" fill="#fecaca" font-size="11" font-weight="700" font-family="Roboto,sans-serif">1. Calor de día</text>
-              <text x="318" y="20" text-anchor="end" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono,monospace">Landsat 30 m · 520 m</text>
+            <text x="282" y="48" fill="#e2e8f0" font-size="11.8" font-weight="700" font-family="Roboto,sans-serif">Cada hexágono cruza cuatro capas</text>
+            <g transform="translate(282,66)">
+              <rect x="0" y="0" width="332" height="35" rx="6" fill="rgba(184,51,42,0.24)" stroke="rgba(248,113,113,0.45)"/>
+              <text x="14" y="22" fill="#fecaca" font-size="11.2" font-weight="700" font-family="Roboto,sans-serif">1. Calor de día</text>
+              <text x="318" y="22" text-anchor="end" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono,monospace">Landsat 30 m · 520 m</text>
             </g>
-            <g transform="translate(282,98)">
-              <rect x="0" y="0" width="332" height="32" rx="6" fill="rgba(59,110,156,0.28)" stroke="rgba(125,211,252,0.42)"/>
-              <text x="14" y="20" fill="#bae6fd" font-size="11" font-weight="700" font-family="Roboto,sans-serif">2. Calor de noche</text>
-              <text x="318" y="20" text-anchor="end" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono,monospace">MODIS 1 km · 2000–2026</text>
+            <g transform="translate(282,110)">
+              <rect x="0" y="0" width="332" height="35" rx="6" fill="rgba(59,110,156,0.28)" stroke="rgba(125,211,252,0.42)"/>
+              <text x="14" y="22" fill="#bae6fd" font-size="11.2" font-weight="700" font-family="Roboto,sans-serif">2. Calor de noche</text>
+              <text x="318" y="22" text-anchor="end" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono,monospace">MODIS 1 km · 2000–2026</text>
             </g>
-            <g transform="translate(282,138)">
-              <rect x="0" y="0" width="332" height="32" rx="6" fill="rgba(21,128,61,0.24)" stroke="rgba(134,239,172,0.40)"/>
-              <text x="14" y="20" fill="#bbf7d0" font-size="11" font-weight="700" font-family="Roboto,sans-serif">3. Vegetación y suelo</text>
-              <text x="318" y="20" text-anchor="end" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono,monospace">NDVI · impermeable (%)</text>
+            <g transform="translate(282,154)">
+              <rect x="0" y="0" width="332" height="35" rx="6" fill="rgba(21,128,61,0.24)" stroke="rgba(134,239,172,0.40)"/>
+              <text x="14" y="22" fill="#bbf7d0" font-size="11.2" font-weight="700" font-family="Roboto,sans-serif">3. Vegetación y suelo</text>
+              <text x="318" y="22" text-anchor="end" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono,monospace">NDVI · impermeable (%)</text>
             </g>
-            <g transform="translate(282,178)">
-              <rect x="0" y="0" width="332" height="32" rx="6" fill="rgba(180,83,9,0.24)" stroke="rgba(253,224,71,0.38)"/>
-              <text x="14" y="20" fill="#fde68a" font-size="11" font-weight="700" font-family="Roboto,sans-serif">4. Exposición social</text>
-              <text x="318" y="20" text-anchor="end" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono,monospace">Censo 2024 · ficha 1 pág.</text>
+            <g transform="translate(282,198)">
+              <rect x="0" y="0" width="332" height="35" rx="6" fill="rgba(180,83,9,0.24)" stroke="rgba(253,224,71,0.38)"/>
+              <text x="14" y="22" fill="#fde68a" font-size="11.2" font-weight="700" font-family="Roboto,sans-serif">4. Exposición social</text>
+              <text x="318" y="22" text-anchor="end" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono,monospace">Censo 2024 · ficha 1 pág.</text>
             </g>
           </g>
 
           <!-- VISTA 2: Trayectoria 1994 -> 2026 -->
           <g id="vhLayer_cambio" opacity="0" style="transition:opacity 0.22s ease;">
-            <text x="282" y="42" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Roboto,sans-serif">Evolución histórica en cada celda (1985–2026)</text>
-            <line x1="292" y1="186" x2="606" y2="186" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
-            <line x1="292" y1="126" x2="606" y2="126" stroke="rgba(148,163,184,0.18)" stroke-dasharray="4 4"/>
-            <path d="M 304 166 L 354 142 L 404 128 L 454 134 L 504 114 L 554 90 L 596 98" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="282" y="48" fill="#e2e8f0" font-size="11.8" font-weight="700" font-family="Roboto,sans-serif">Evolución histórica en cada celda (1985–2026)</text>
+            <line x1="292" y1="212" x2="606" y2="212" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
+            <line x1="292" y1="146" x2="606" y2="146" stroke="rgba(148,163,184,0.18)" stroke-dasharray="4 4"/>
+            <path d="M 304 190 L 354 162 L 404 146 L 454 152 L 504 130 L 554 102 L 596 112" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             <g fill="#fde68a" stroke="#7f1d1d" stroke-width="1.5">
-              <circle cx="304" cy="166" r="4.5"/><circle cx="354" cy="142" r="4.5"/><circle cx="404" cy="128" r="4.5"/>
-              <circle cx="454" cy="134" r="4.5"/><circle cx="504" cy="114" r="4.5"/><circle cx="554" cy="90" r="4.5"/><circle cx="596" cy="98" r="5"/>
+              <circle cx="304" cy="190" r="4.5"/><circle cx="354" cy="162" r="4.5"/><circle cx="404" cy="146" r="4.5"/>
+              <circle cx="454" cy="152" r="4.5"/><circle cx="504" cy="130" r="4.5"/><circle cx="554" cy="102" r="4.5"/><circle cx="596" cy="112" r="5"/>
             </g>
-            <g font-family="JetBrains Mono,monospace" font-size="9.5" fill="#94a3b8" text-anchor="middle">
-              <text x="304" y="204">1994</text><text x="404" y="204">2011</text><text x="504" y="204">2017</text><text x="596" y="204" fill="#fde68a">2026</text>
+            <g font-family="JetBrains Mono,monospace" font-size="9.6" fill="#94a3b8" text-anchor="middle">
+              <text x="304" y="232">1994</text><text x="404" y="232">2011</text><text x="504" y="232">2017</text><text x="596" y="232" fill="#fde68a">2026</text>
             </g>
-            <text x="450" y="74" text-anchor="middle" fill="#fca5a5" font-size="10.5" font-weight="700" font-family="Roboto,sans-serif">Pulse ▶ para animar los años o elija un quiebre de 42 años</text>
+            <text x="450" y="84" text-anchor="middle" fill="#fca5a5" font-size="10.6" font-weight="700" font-family="Roboto,sans-serif">Pulse ▶ para animar los años o elija un quiebre de 42 años</text>
           </g>
 
           <!-- VISTA 3: Comparar dos barrios (A vs. B) -->
           <g id="vhLayer_compara" opacity="0" style="transition:opacity 0.22s ease;">
-            <text x="282" y="42" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="Roboto,sans-serif">Contraste directo entre dos barrios (A vs. B)</text>
-            <line x1="292" y1="186" x2="606" y2="186" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
-            <path d="M 304 128 L 364 114 L 424 100 L 484 94 L 544 82 L 596 86" fill="none" stroke="#f87171" stroke-width="3" stroke-linecap="round"/>
-            <path d="M 304 168 L 364 164 L 424 160 L 484 156 L 544 152 L 596 154" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>
-            <text x="596" y="74" text-anchor="end" fill="#fca5a5" font-size="10.2" font-weight="700" font-family="Roboto,sans-serif">B · Sector cálido / industrial</text>
-            <text x="596" y="172" text-anchor="end" fill="#7dd3fc" font-size="10.2" font-weight="700" font-family="Roboto,sans-serif">A · Parque o valle irrigado</text>
-            <g font-family="JetBrains Mono,monospace" font-size="9.5" fill="#94a3b8" text-anchor="middle">
-              <text x="304" y="204">1994</text><text x="450" y="204">Trayectoria superpuesta</text><text x="596" y="204">2026</text>
+            <text x="282" y="48" fill="#e2e8f0" font-size="11.8" font-weight="700" font-family="Roboto,sans-serif">Contraste directo entre dos barrios (A vs. B)</text>
+            <line x1="292" y1="212" x2="606" y2="212" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
+            <path d="M 304 146 L 364 130 L 424 114 L 484 106 L 544 92 L 596 96" fill="none" stroke="#f87171" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 304 190 L 364 186 L 424 182 L 484 176 L 544 172 L 596 174" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+            <text x="596" y="82" text-anchor="end" fill="#fca5a5" font-size="10.4" font-weight="700" font-family="Roboto,sans-serif">B · Sector cálido / industrial</text>
+            <text x="596" y="196" text-anchor="end" fill="#7dd3fc" font-size="10.4" font-weight="700" font-family="Roboto,sans-serif">A · Parque o valle irrigado</text>
+            <g font-family="JetBrains Mono,monospace" font-size="9.6" fill="#94a3b8" text-anchor="middle">
+              <text x="304" y="232">1994</text><text x="450" y="232">Trayectoria superpuesta</text><text x="596" y="232">2026</text>
             </g>
           </g>
         </svg>
-        <p id="visorHeroSummary" class="inicio-mode-summary">Al pulsar cualquier hexágono (~64 ha) se consulta su temperatura de día y de noche, su vegetación, el suelo sellado y cuántos residentes del Censo 2024 viven allí.</p>
+        <div class="hero-prog-track" aria-hidden="true"><div id="visorHeroProg" class="hero-prog-fill"></div></div>
+        <p id="visorHeroSummary" class="inicio-mode-summary hero-mini-summary">Al pulsar cualquier hexágono (~64 ha) se consulta su temperatura de día y de noche, su vegetación, el suelo sellado y cuántos residentes del Censo 2024 viven allí.</p>
       </div>
     </div>
   </section>
@@ -398,9 +402,9 @@
   <script defer src="data_visor/visor_h3_bundle.js?v=f0898d94c6"></script>
   <script defer src="data_visor/comunas_y_dicc_mini.js?v=c0668edcb5"></script>
   <script defer src="assets/xlsx_y_descargas.js?v=819c01cbb4"></script>
-  <script defer src="assets/cit_ui_kit.js?v=6af54a580d"></script>
+  <script defer src="assets/cit_ui_kit.js?v=a1ff518713"></script>
   <script defer src="assets/cit_ficha_comunal.js?v=1b649902d5"></script>
-  <script defer src="assets/esquemas_hero.js?v=79de8d4db3"></script>
+  <script defer src="assets/esquemas_hero.js?v=2ce9c71bcd"></script>
   <script defer src="assets/visor_app.js?v=e1b33d3f74"></script>
 </body>
 </html>
